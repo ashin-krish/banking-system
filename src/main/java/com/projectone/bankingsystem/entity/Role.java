@@ -26,5 +26,11 @@ public class Role {
     @ManyToMany(mappedBy = "roles")
     Set<AppUser> appUsers = new HashSet<>();
 
+    public Set<AppUser> getAppUsers() {
+        return appUsers;
+    }
 
+    public void setAppUsers(Set<AppUser> appUsers) {
+        this.appUsers = appUsers;
+    }
 }

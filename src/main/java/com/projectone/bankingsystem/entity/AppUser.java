@@ -3,10 +3,8 @@ package com.projectone.bankingsystem.entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-import org.hibernate.mapping.Set;
-
-import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 public class AppUser {
@@ -32,11 +30,47 @@ public class AppUser {
 
 
     @ManyToMany()
+            @JoinTable(name = "user_roles",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "role_id"))
     Set<Role> roles = new HashSet<>();
 
 
+    public @NotBlank @Size(min = 4, max = 30) String getUserName() {
+        return userName;
+    }
 
+    public void setUserName(@NotBlank @Size(min = 4, max = 30) String userName) {
+        this.userName = userName;
+    }
 
+    public @NotBlank @Size(min = 8) String getPassword() {
+        return password;
+    }
 
+    public void setPassword(@NotBlank @Size(min = 8) String password) {
+        this.password = password;
+    }
+
+    public Set<Role> getRoles() {
+        return roles;
+    }
+
+    public void setRoles(Set<Role> roles) {
+        this.roles = roles;
+    }
+
+    public void addRole(Role role)
+    {
+        roles.add(role);
+        role.getAppUsers().add(this);
+
+    }
+
+    public void removeRole(Role role)
+    {
+        roles.remove(role);
+        role.getAppUsers().remove(this);
+    }
 
 }
