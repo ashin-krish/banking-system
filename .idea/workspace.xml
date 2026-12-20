@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="f8774678-bafa-499a-a257-f8d039b21f92" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/banking-system/.gitattributes" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/banking-system/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/banking-system/.mvn/wrapper/maven-wrapper.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/banking-system/mvnw" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/banking-system/mvnw.cmd" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/banking-system/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/banking-system/src/main/java/com/projectone/bankingsystem/BankingSystemApplication.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/banking-system/src/main/resources/application.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/banking-system/src/test/java/com/projectone/bankingsystem/BankingSystemApplicationTests.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="110" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;ashin-krish&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/ashin-krish/banking-system.git&quot;,
+    &quot;accountId&quot;: &quot;ce8171eb-1b41-40b9-b570-3b01b422979e&quot;
+  }
+}</component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="customMavenHome" value="D:\maven\apache-maven-3.9.16" />
+        <option name="mavenHomeTypeForPersistence" value="CUSTOM" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.433389108925522" />
+      <entry key="MS500" value="3.7661628142010835" />
+      <entry key="S2" value="6.541655793237635" />
+      <entry key="S5" value="10.562054521024534" />
+      <entry key="S10" value="16.19224300226449" />
+      <entry key="S30" value="26.4368956560471" />
+      <entry key="S60" value="31.528701843966136" />
+      <entry key="M2" value="35.21302170491857" />
+      <entry key="M5" value="40.51702079379747" />
+      <entry key="M10" value="54.746219995638995" />
+      <entry key="M15" value="69.92358288251513" />
+      <entry key="M30" value="100.84667660918706" />
+      <entry key="H1" value="127.31356191767404" />
+      <entry key="H2" value="144.8101080761847" />
+      <entry key="H4" value="154.89589043367755" />
+      <entry key="D1" value="164.07415212913105" />
+      <entry key="W1" value="165.7229771488862" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="1.9522199988087508E-207" />
+      <entry key="S5" value="2.071174123265095E-83" />
+      <entry key="S10" value="4.566597186761408E-42" />
+      <entry key="S30" value="1.9070880206043887E-14" />
+      <entry key="S60" value="1.7872256139873777E-7" />
+      <entry key="M2" value="5.823786661945467E-4" />
+      <entry key="M5" value="0.07652929318267938" />
+      <entry key="M10" value="0.39079087535324425" />
+      <entry key="M15" value="0.6732842062030623" />
+      <entry key="M30" value="1.1602731985606192" />
+      <entry key="H1" value="1.523286655133289" />
+      <entry key="H2" value="1.7454300300139054" />
+      <entry key="H4" value="1.8683807172005351" />
+      <entry key="D1" value="1.977436025596729" />
+      <entry key="W1" value="1.9967608664594059" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.3424390648946445" />
+      <entry key="MS500" value="3.723813904123837" />
+      <entry key="S2" value="6.52307382894105" />
+      <entry key="S5" value="10.54795665822957" />
+      <entry key="S10" value="16.178884370605243" />
+      <entry key="S30" value="26.42814980114972" />
+      <entry key="S60" value="31.523125169036874" />
+      <entry key="M2" value="35.20956993235558" />
+      <entry key="M5" value="40.590003142653586" />
+      <entry key="M10" value="55.13344303977022" />
+      <entry key="M15" value="70.59351543718705" />
+      <entry key="M30" value="102.00443537983062" />
+      <entry key="H1" value="128.8352724359954" />
+      <entry key="H2" value="146.5546507664098" />
+      <entry key="H4" value="156.76379972116104" />
+      <entry key="D1" value="166.05150545045018" />
+      <entry key="W1" value="167.71972609542615" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3NjKIWpSKT6MLAB4oI0rAL89gTu" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;Spring Boot.BankingSystemApplication.executor&quot;: &quot;Run&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;feature/spring-boot-migration&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/banking-system&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;MavenSettings&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RunManager">
+    <configuration name="BankingSystemApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="banking-system" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.projectone.bankingsystem.BankingSystemApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-63390994e64e-intellij.indexing.shared.core-IU-262.8665.258" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.8665.258" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="f8774678-bafa-499a-a257-f8d039b21f92" name="Changes" comment="" />
+      <created>1797754956654</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1797754956654</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
