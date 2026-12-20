@@ -33,7 +33,8 @@ public class CustomerProfile {
     private String gender;
 
 @NotNull
-@OneToOne(mappedBy = "customerProfile")
+@OneToOne()
+@JoinColumn(name = "customer_Id",nullable = false,unique = true)
     private Customer customer;
 
     public @NotBlank @Size(max = 255) String getAddress() {

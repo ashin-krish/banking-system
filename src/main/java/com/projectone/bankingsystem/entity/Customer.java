@@ -2,10 +2,7 @@ package com.projectone.bankingsystem.entity;
 
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Past;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -30,21 +27,20 @@ public class Customer
 
     @NotBlank
     @Size(min = 5,max = 20)
-    private String LastName;
+    private String lastName;
 
     @NotBlank
     @Email
     private String email;
 
 
-    @NotBlank
+    @NotNull
     @Past
     private LocalDate dob;
 
     private LocalDateTime createdAt;
 
-    @OneToOne()
-    @JoinColumn(name = "customer_id")
+    @OneToOne(mappedBy = "customer",cascade = CascadeType.PERSIST)
     private CustomerProfile customerProfile;
 
 
@@ -57,11 +53,11 @@ public class Customer
     }
 
     public @NotBlank @Size(min = 5, max = 20) String getLastName() {
-        return LastName;
+        return lastName;
     }
 
     public void setLastName(@NotBlank @Size(min = 5, max = 20) String lastName) {
-        LastName = lastName;
+        this.lastName = lastName;
     }
 
     public @NotBlank @Email String getEmail() {
@@ -84,6 +80,7 @@ public class Customer
         return createdAt;
     }
 
+    @PrePersist
     public void setCreatedAt()
     {
        createdAt = LocalDateTime.now();
@@ -100,6 +97,7 @@ public class Customer
     public void addCustomerProfile(CustomerProfile customerProfileAdd)
     {
         setCustomerProfile(customerProfileAdd);
-
+        customerProfileAdd.setCustomer(this);
     }
+
 }
