@@ -1,6 +1,8 @@
 package com.projectone.bankingsystem.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -19,12 +21,13 @@ public class Role {
     public Long getId() {
         return id;
     }
-
+    @NotBlank
+    @Size(min = 8,max = 20)
     @Column(nullable = false,unique = true)
     private String name;
 
     @ManyToMany(mappedBy = "roles")
-    Set<AppUser> appUsers = new HashSet<>();
+   private Set<AppUser> appUsers = new HashSet<>();
 
     public Set<AppUser> getAppUsers() {
         return appUsers;

@@ -22,18 +22,18 @@ public class AppUser {
 
     @NotBlank
      @Size(min = 4,max = 30)
-    String userName;
+    @Column(nullable = false,unique = true)
+   private String userName;
 
     @NotBlank
-            @Size(min = 8)
-    String password;
+    @Size(min = 8)
+    @Column(nullable = false)
+   private String password;
 
 
     @ManyToMany()
-            @JoinTable(name = "user_roles",
-            joinColumns = @JoinColumn(name = "user_id"),
-            inverseJoinColumns = @JoinColumn(name = "role_id"))
-    Set<Role> roles = new HashSet<>();
+    @JoinTable(name = "user_roles", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "role_id"))
+    private   Set<Role> roles = new HashSet<>();
 
 
     public @NotBlank @Size(min = 4, max = 30) String getUserName() {
