@@ -6,6 +6,8 @@ import jakarta.validation.constraints.*;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class Customer
@@ -40,8 +42,11 @@ public class Customer
 
     private LocalDateTime createdAt;
 
-    @OneToOne(mappedBy = "customer",cascade = CascadeType.PERSIST)
+    @OneToOne(mappedBy = "customer",cascade = CascadeType.ALL)
     private CustomerProfile customerProfile;
+
+    @OneToMany(mappedBy = "customer")
+    private List<BankAccount> bankAccounts = new ArrayList<>();
 
 
     public @NotBlank @Size(min = 5, max = 20) String getFirstName() {
