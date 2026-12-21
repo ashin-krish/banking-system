@@ -2,8 +2,10 @@ package com.projectone.bankingsystem.entity;
 
 import com.projectone.bankingsystem.enums.TransactionType;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -21,28 +23,30 @@ public class Transaction
         return id;
     }
 
-    @NotNull
+    @NotBlank
      @Column(nullable = false,unique = true)
-    String transactionReference;
+   private String transactionReference;
 
     @NotNull
      @Column(nullable = false,precision = 17,scale = 2)
-    BigDecimal amount;
+      @DecimalMin(value = "0.01",message = " Amount must be greater than zero ")
+   private BigDecimal amount;
 
     @NotNull
     @Enumerated(EnumType.STRING)
-    TransactionType transactionType;
+   private TransactionType transactionType;
 
 
     @NotBlank
-    String description;
+    @Size(max = 255)
+    private String description;
 
-    @NotNull
-    LocalDateTime createdAt;
+    @Column(nullable = false)
+   private LocalDateTime createdAt;
 
     @ManyToOne
-    @JoinColumn(name = "bank_Account_ID")
-    BankAccount account;
+    @JoinColumn(name = "bank_Account_ID",nullable = false)
+    private BankAccount account;
 
     public @NotNull String getTransactionReference() {
         return transactionReference;
