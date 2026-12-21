@@ -30,9 +30,16 @@ public class AppUser {
     @Column(nullable = false)
    private String password;
 
-    @OneToOne
+    @OneToOne(mappedBy = "appUserField")
     private Customer customer;
 
+    public Customer getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
+    }
 
     @ManyToMany()
     @JoinTable(name = "user_roles", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "role_id"))

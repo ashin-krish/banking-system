@@ -44,6 +44,17 @@ public class Customer
     @OneToMany(mappedBy = "customer")
     private List<BankAccount> bankAccounts = new ArrayList<>();
 
+    @OneToOne
+    @JoinColumn(name = "app_user_id",nullable = false,unique = true)
+    private AppUser appUserField;
+
+    public AppUser getAppUserField() {
+        return appUserField;
+    }
+
+    public void setAppUserField(AppUser appUser) {
+        this.appUserField = appUser;
+    }
 
     public @NotBlank @Size(min = 5, max = 20) String getFirstName() {
         return firstName;
@@ -105,6 +116,13 @@ public class Customer
     {
         bankAccounts.add(bankAccount);
         bankAccount.setCustomer(this);
+    }
+
+    public void addAppUser(AppUser appUser)
+    {
+        setAppUserField(appUser);
+        appUser.setCustomer(this);
+
     }
 
 }
