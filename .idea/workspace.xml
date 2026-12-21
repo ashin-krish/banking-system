@@ -7,12 +7,16 @@
     <list default="true" id="f8774678-bafa-499a-a257-f8d039b21f92" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/projectone/bankingsystem/repository/AppUserRepo.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/projectone/bankingsystem/repository/AppUserRepo.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/projectone/bankingsystem/repository/RoleRepo.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/projectone/bankingsystem/repository/RoleRepo.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="DatabaseLocalColorSettings">
+    <colors>
+      <entry key="1d426d08-d5ca-4790-92a1-097249011297" value="" />
+    </colors>
   </component>
   <component name="EmbeddingIndexingInfo">
     <option name="cachedIndexableFilesCount" value="21" />
@@ -55,61 +59,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="9.965853238509611E-14" />
-      <entry key="MS500" value="0.002510168633690345" />
-      <entry key="S2" value="0.22538707806032" />
-      <entry key="S5" value="0.6252463420530845" />
-      <entry key="S10" value="1.0441496779706227" />
-      <entry key="S30" value="2.4879153464196646" />
-      <entry key="S60" value="6.102968301037574" />
-      <entry key="M2" value="15.568705450498065" />
-      <entry key="M5" value="33.66156476066775" />
-      <entry key="M10" value="44.97795002085896" />
-      <entry key="M15" value="49.757575155056536" />
-      <entry key="M30" value="58.53348090147641" />
-      <entry key="H1" value="96.09592891170466" />
-      <entry key="H2" value="215.28292847311846" />
-      <entry key="H4" value="409.5828248748695" />
-      <entry key="D1" value="796.3706868631581" />
-      <entry key="W1" value="902.6668795093608" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000000000000004" />
+      <entry key="S10" value="1.0000000470899282" />
+      <entry key="S30" value="1.0149518343007942" />
+      <entry key="S60" value="1.3997120137263375" />
+      <entry key="M2" value="3.256478246567485" />
+      <entry key="M5" value="9.695509464390653" />
+      <entry key="M10" value="20.18008589657551" />
+      <entry key="M15" value="29.774779221694043" />
+      <entry key="M30" value="52.41611071904898" />
+      <entry key="H1" value="94.07739194054503" />
+      <entry key="H2" value="204.78259844179226" />
+      <entry key="H4" value="399.9350554294737" />
+      <entry key="D1" value="825.5485300518936" />
+      <entry key="W1" value="948.4305364935784" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.016885127055326" />
-      <entry key="MS500" value="1.5592414150944198" />
-      <entry key="S2" value="2.4007078486841316" />
-      <entry key="S5" value="2.763669682618625" />
-      <entry key="S10" value="3.155989688308889" />
-      <entry key="S30" value="4.747728222082979" />
-      <entry key="S60" value="6.926825066731776" />
-      <entry key="M2" value="10.828318820443862" />
-      <entry key="M5" value="17.352027724921577" />
-      <entry key="M10" value="21.339756300178415" />
-      <entry key="M15" value="23.03546080984664" />
-      <entry key="M30" value="26.795666796893485" />
-      <entry key="H1" value="45.80997466089928" />
-      <entry key="H2" value="101.13871920524724" />
-      <entry key="H4" value="179.814559407785" />
-      <entry key="D1" value="314.9009712876573" />
-      <entry key="W1" value="348.92123133084243" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="6.693606935660465E-156" />
+      <entry key="S2" value="1.6552737143667452E-39" />
+      <entry key="S5" value="3.8271649436741463E-16" />
+      <entry key="S10" value="3.074742417456759E-8" />
+      <entry key="S30" value="0.010525817279011706" />
+      <entry key="S60" value="0.3147688094406599" />
+      <entry key="M2" value="1.9149444254369195" />
+      <entry key="M5" value="6.632779710531967" />
+      <entry key="M10" value="11.674679729262271" />
+      <entry key="M15" value="15.609987688692103" />
+      <entry key="M30" value="24.8309267430114" />
+      <entry key="H1" value="43.958446615539756" />
+      <entry key="H2" value="94.94801092403681" />
+      <entry key="H4" value="175.39615306266384" />
+      <entry key="D1" value="328.1034821872118" />
+      <entry key="W1" value="368.67560513594276" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.2735962432289879" />
-      <entry key="MS500" value="0.9137977359198338" />
-      <entry key="S2" value="1.9788757017566223" />
-      <entry key="S5" value="2.8665888404947637" />
-      <entry key="S10" value="3.7765356308535423" />
-      <entry key="S30" value="6.895611138921573" />
-      <entry key="S60" value="12.730371472980815" />
-      <entry key="M2" value="26.15772962522318" />
-      <entry key="M5" value="50.86920337305215" />
-      <entry key="M10" value="66.23198228952656" />
-      <entry key="M15" value="72.73215547917421" />
-      <entry key="M30" value="85.29455000920018" />
-      <entry key="H1" value="141.8784438464385" />
-      <entry key="H2" value="316.3935821829913" />
-      <entry key="H4" value="589.3732969938176" />
-      <entry key="D1" value="1111.2647833409058" />
-      <entry key="W1" value="1251.5870259980031" />
+      <entry key="MS100" value="0.9460576467255959" />
+      <entry key="MS500" value="0.9889709163809315" />
+      <entry key="S2" value="0.9972312513520695" />
+      <entry key="S5" value="0.998891579263681" />
+      <entry key="S10" value="0.999445710067958" />
+      <entry key="S30" value="1.0247686895785368" />
+      <entry key="S60" value="1.706435344869069" />
+      <entry key="M2" value="5.146433205997995" />
+      <entry key="M5" value="16.291820417784454" />
+      <entry key="M10" value="31.821198918775828" />
+      <entry key="M15" value="45.353647962229026" />
+      <entry key="M30" value="77.220621299406" />
+      <entry key="H1" value="138.01175717206792" />
+      <entry key="H2" value="299.7050169295091" />
+      <entry key="H4" value="575.3080024198898" />
+      <entry key="D1" value="1153.6448880310904" />
+      <entry key="W1" value="1317.1050007302172" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -121,33 +125,38 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
-    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
-    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
-    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;Spring Boot.BankingSystemApplication.executor&quot;: &quot;Run&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;feature/spring-boot-migration&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;D:/banking-system&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;MavenSettings&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Spring Boot.BankingSystemApplication.executor": "Run",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "feature/spring-boot-migration",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "D:/banking-system",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "MavenSettings",
+    "to.speed.mode.migration.done": "true"
+  },
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "mysql"
+    ]
   }
-}</component>
+}]]></component>
   <component name="RunManager">
     <configuration name="BankingSystemApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <envs>
