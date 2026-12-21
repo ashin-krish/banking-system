@@ -8,6 +8,8 @@ import jakarta.validation.constraints.Pattern;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class BankAccount {
@@ -15,9 +17,6 @@ public class BankAccount {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    public void setId(Long id) {
-        this.id = id;
-    }
 
     public Long getId() {
         return id;
@@ -40,10 +39,21 @@ public class BankAccount {
 
     LocalDateTime createdAt;
 
+  @OneToOne
+  @JoinColumn(name = "customer")
+  private AppUser appUser;
 
     @ManyToOne
-    @JoinColumn(name = "customer_Id",nullable = false)
+    @JoinColumn(name = "customer_id",nullable = false)
     private Customer customer;
+
+    @OneToMany(mappedBy = "account")
+    private List<Transaction> transactions = new ArrayList<>();
+
+    public List<Transaction> getTransactions() {
+        return transactions;
+    }
+
 
     public @NotBlank String getAccountNumber() {
         return accountNumber;
@@ -73,8 +83,9 @@ public class BankAccount {
         return createdAt;
     }
 
-    public void setCreatedAt(LocalDateTime createdAt) {
-        this.createdAt = createdAt;
+    @PrePersist
+    public void setCreatedAt() {
+        createdAt = LocalDateTime.now();
     }
 
     public Customer getCustomer() {
@@ -84,4 +95,11 @@ public class BankAccount {
     public void setCustomer(Customer customer) {
         this.customer = customer;
     }
+
+    public void addTransaction(Transaction transaction)
+    {
+        transactions.add(transaction);
+        transaction.setAccount(this);
+    }
+
 }

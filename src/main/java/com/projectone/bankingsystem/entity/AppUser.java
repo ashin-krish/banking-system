@@ -30,6 +30,9 @@ public class AppUser {
     @Column(nullable = false)
    private String password;
 
+    @OneToOne
+    private Customer customer;
+
 
     @ManyToMany()
     @JoinTable(name = "user_roles", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "role_id"))
