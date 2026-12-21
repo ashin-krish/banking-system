@@ -16,9 +16,7 @@ public class Customer
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+
 
     public Long getId() {
         return id;
@@ -77,7 +75,7 @@ public class Customer
         return dob;
     }
 
-    public void setDob(@NotBlank @Past LocalDate dob) {
+    public void setDob(@NotNull @Past LocalDate dob) {
         this.dob = dob;
     }
 
@@ -103,6 +101,12 @@ public class Customer
     {
         setCustomerProfile(customerProfileAdd);
         customerProfileAdd.setCustomer(this);
+    }
+
+    public void addBankAccount(BankAccount bankAccount)
+    {
+        bankAccounts.add(bankAccount);
+        bankAccount.setCustomer(this);
     }
 
 }
