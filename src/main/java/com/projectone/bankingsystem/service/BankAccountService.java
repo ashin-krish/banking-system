@@ -2,6 +2,8 @@ package com.projectone.bankingsystem.service;
 
 import com.projectone.bankingsystem.entity.BankAccount;
 import com.projectone.bankingsystem.entity.Customer;
+import com.projectone.bankingsystem.entity.Transaction;
+import com.projectone.bankingsystem.enums.TransactionType;
 import com.projectone.bankingsystem.exception.*;
 import com.projectone.bankingsystem.repository.BankAccountRepo;
 import com.projectone.bankingsystem.repository.CustomerRepo;
@@ -18,11 +20,13 @@ public class BankAccountService
 
     BankAccountRepo bankAccountRepo;
     CustomerRepo customerRepo;
+    TransactionService transactionService;
 
-    BankAccountService(BankAccountRepo bankAccountRepo,CustomerRepo customerRepo)
+    BankAccountService(BankAccountRepo bankAccountRepo,CustomerRepo customerRepo,TransactionService transactionService)
     {
         this.bankAccountRepo=bankAccountRepo;
         this.customerRepo = customerRepo;
+        this.transactionService=transactionService;
     }
 
 
@@ -73,6 +77,15 @@ public class BankAccountService
         }
 
         account.setBalance(account.getBalance().add(amount));
+
+        Transaction transaction = new Transaction();
+
+        transaction.setAmount(amount);
+        transaction.setTransactionType(TransactionType.DEPOSIT);
+        transaction.setDescription("Cash deposit");
+        account.addTransaction(transaction);
+
+        transactionService.addTransaction(transaction);
 
         return bankAccountRepo.save(account);
 

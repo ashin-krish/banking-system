@@ -30,7 +30,7 @@ public class TransactionService
 
     }
 
-    @Transactional(propagation = Propagation.REQUIRED)
+    @Transactional()
     public Transaction addTransaction(Transaction transaction)
     {
         if(transaction == null)
@@ -59,6 +59,7 @@ public class TransactionService
 
     private String generateTransactionReference()
     {
+
         String date = LocalDate.now().toString();
         String uniqueId = UUID.randomUUID()
                 .toString()
