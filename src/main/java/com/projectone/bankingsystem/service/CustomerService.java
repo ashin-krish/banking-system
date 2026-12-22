@@ -1,9 +1,12 @@
 package com.projectone.bankingsystem.service;
 
 import com.projectone.bankingsystem.entity.Customer;
+import com.projectone.bankingsystem.exception.CustomerNotFoundException;
 import com.projectone.bankingsystem.exception.EmailAlreadyExistsException;
 import com.projectone.bankingsystem.repository.CustomerRepo;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
 
 @Service
 public class CustomerService
@@ -22,7 +25,15 @@ public class CustomerService
         }
 
         return customerRepo.save(customer);
-
     }
+
+    public Customer findCustomerById(Long id)
+    {
+        Customer customer = customerRepo.findById(id).orElseThrow(() -> new CustomerNotFoundException("Customer Not Found"));
+
+        return customer;
+    }
+
+    public List<Customer> getAll
 
 }
