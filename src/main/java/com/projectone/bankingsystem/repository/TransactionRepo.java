@@ -1,11 +1,13 @@
 package com.projectone.bankingsystem.repository;
 
 import com.projectone.bankingsystem.entity.Transaction;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface TransactionRepo extends JpaRepository<Transaction,Long>
 {
@@ -22,5 +24,8 @@ public interface TransactionRepo extends JpaRepository<Transaction,Long>
 
     @Query(" select distinct t from Transaction t left join fetch t.account ")
     List<Transaction> getTransactionWithBankAccount();
+
+    @EntityGraph(attributePaths = {"account"})
+    Optional<Transaction> findWithAccountById(Long id);
 
 }
