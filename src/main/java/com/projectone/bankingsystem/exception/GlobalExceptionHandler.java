@@ -36,5 +36,14 @@ public class GlobalExceptionHandler
                 .body(e.getMessage());
     }
 
+    @ExceptionHandler(InvalidTransactionAmountException.class)
+    public ResponseEntity<String> handleBankNotFoundException(InvalidTransactionAmountException e)
+    {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(e.getMessage());
+    }
+
+
+
 
 }
