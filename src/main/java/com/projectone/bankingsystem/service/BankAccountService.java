@@ -130,6 +130,50 @@ public class BankAccountService
         return bankAccountRepo.save(account);
     }
 
+    @Transactional
+    public void transferMoney(Long fromId,Long toId,BigDecimal amount)
+    {
+        if (fromId.equals(toId)) {
+            throw new IllegalArgumentException(
+                    "Cannot transfer money to the same account"
+            );
+        }
+
+        if(amount == null || amount.compareTo(BigDecimal.ZERO) <=0)
+        {
+            throw new InvalidTransactionAmountException("Transfer amount must be greater than zero");
+        }
+
+        BankAccount fromAccount = bankAccountRepo.findById(fromId).orElseThrow(() -> new
+                BankAccountNotFoundException("Bank Account Does Not Exist"));
+
+        BankAccount toAccount = bankAccountRepo.findById(toId).orElseThrow(() -> new
+                BankAccountNotFoundException("Bank Account Does Not Exist"));
+
+        if (amount.compareTo(fromAccount.getBalance()) > 0)
+        {
+            throw new InsufficientBalanceException(" Insufficient Balance");
+        }
+
+        fromAccount.setBalance(fromAccount.getBalance().subtract(amount));
+        Transaction debitTransaction = new Transaction();
+        debitTransaction.setAmount(amount);
+        debitTransaction.setTransactionType(TransactionType.TRANSFER_DEBIT);
+        debitTransaction.setDescription(" Transfer Debit ");
+        fromAccount.addTransaction(debitTransaction);
+        transactionService.addTransaction(debitTransaction);
+
+        toAccount.setBalance(toAccount.getBalance().add(amount));
+
+        Transaction creditTransaction = new Transaction();
+
+        creditTransaction.setAmount(amount);
+        creditTransaction.setTransactionType(TransactionType.TRANSFER_CREDIT);
+        creditTransaction.setDescription("Transfer Credit ");
+        toAccount.addTransaction(creditTransaction);
+        transactionService.addTransaction(creditTransaction);
+    }
+
 
 
 
