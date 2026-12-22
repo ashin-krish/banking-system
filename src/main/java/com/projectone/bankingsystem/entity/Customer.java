@@ -114,6 +114,14 @@ public class Customer
         customerProfileAdd.setCustomer(this);
     }
 
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setActive(boolean active) {
+        isActive = active;
+    }
+
     public void addBankAccount(BankAccount bankAccount)
     {
         bankAccounts.add(bankAccount);

@@ -6,6 +6,7 @@ import com.projectone.bankingsystem.exception.CustomerNotFoundException;
 import com.projectone.bankingsystem.exception.EmailAlreadyExistsException;
 import com.projectone.bankingsystem.repository.CustomerRepo;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -56,6 +57,15 @@ public class CustomerService
         customer.setEmail(customerUpdateDto.getEmail());
 
         return customerRepo.save(customer);
+    }
+
+    @Transactional
+    public void deactivateCustomer(Long id)
+    {
+        Customer customer = customerRepo.findById(id).orElseThrow(() -> new CustomerNotFoundException("Customer Not Found "));
+
+        customer.setActive(false);
+
     }
 
 }
