@@ -1,6 +1,7 @@
 package com.projectone.bankingsystem.repository;
 
 import com.projectone.bankingsystem.entity.BankAccount;
+import com.projectone.bankingsystem.entity.Customer;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -18,6 +19,14 @@ public interface BankAccountRepo extends JpaRepository<BankAccount,Long>
      and c.lastName = :lastName
   """ )
     List<BankAccount> getBankAccountByName(@Param("firstName") String firstName,
+
                                            @Param("lastName") String lastName);
+
+    @Query(" select b from BankAccount b join fetch b.customer c where c.id = :customerId")
+    List<BankAccount> getBankAccountWithCustomerId(@Param("customerId") Long customerId);
+
+    @Query("select distinct b from BankAccount b left join fetch b.transactions ")
+    List<BankAccount> getBankAccountWithTransactionId();
+
 
 }
