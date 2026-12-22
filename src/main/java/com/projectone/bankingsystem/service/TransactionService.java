@@ -3,6 +3,7 @@ package com.projectone.bankingsystem.service;
 import com.projectone.bankingsystem.entity.Transaction;
 import com.projectone.bankingsystem.exception.BankAccountNotFoundException;
 import com.projectone.bankingsystem.exception.InvalidTransactionAmountException;
+import com.projectone.bankingsystem.exception.TransactionNotFoundException;
 import com.projectone.bankingsystem.repository.BankAccountRepo;
 import com.projectone.bankingsystem.repository.TransactionRepo;
 import org.springframework.stereotype.Service;
@@ -59,7 +60,9 @@ public class TransactionService
 
     public Transaction getTransactionById(Long id)
     {
-        Transaction transaction = transactionRepo.findById(id).orElseThrow(() )
+       return transactionRepo.findById(id).orElseThrow(() -> new TransactionNotFoundException(" Transaction Not Found "));
+
+
     }
 
 
