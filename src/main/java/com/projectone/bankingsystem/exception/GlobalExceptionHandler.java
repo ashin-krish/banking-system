@@ -29,5 +29,12 @@ public class GlobalExceptionHandler
                 .body(e.getMessage());
     }
 
+    @ExceptionHandler(BankAccountNotFoundException.class)
+    public ResponseEntity<String> handleBankNotFoundException(BankAccountNotFoundException e)
+    {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(e.getMessage());
+    }
+
 
 }

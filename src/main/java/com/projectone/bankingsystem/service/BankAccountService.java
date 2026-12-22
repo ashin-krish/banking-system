@@ -2,12 +2,15 @@ package com.projectone.bankingsystem.service;
 
 import com.projectone.bankingsystem.entity.BankAccount;
 import com.projectone.bankingsystem.entity.Customer;
+import com.projectone.bankingsystem.exception.BankAccountNotFoundException;
 import com.projectone.bankingsystem.exception.CustomerNotFoundException;
 import com.projectone.bankingsystem.exception.InactiveCustomerException;
 import com.projectone.bankingsystem.repository.BankAccountRepo;
 import com.projectone.bankingsystem.repository.CustomerRepo;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 public class BankAccountService
@@ -41,7 +44,18 @@ public class BankAccountService
 
     public BankAccount getBankAccountById(Long id)
     {
-        BankAccount account =
+        return bankAccountRepo.findById(id).orElseThrow(() ->
+                new BankAccountNotFoundException(" Bank Account Does Not Exists "));
+
+    }
+
+    public List<BankAccount> getAccountsByCustomerId(Long id)
+    {
+        Customer customer = customerRepo.findById(id).orElseThrow(() ->
+            new CustomerNotFoundException(" Customer Does Not Exists "));
+
+        return bankAccountRepo.getBankAccountByCustomerId(customer.getId());
+
     }
 
 
