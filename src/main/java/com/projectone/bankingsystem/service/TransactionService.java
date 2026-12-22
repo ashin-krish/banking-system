@@ -82,7 +82,12 @@ public class TransactionService
 
 public List<Transaction> getTransactionByType(TransactionType transactionType)
 {
+    if(transactionType == null)
+    {
+        throw new IllegalArgumentException(" Transaction type should not be empty ");
+    }
 
+    return transactionRepo.getTransactionByTransactionType(transactionType);
 }
 
 
