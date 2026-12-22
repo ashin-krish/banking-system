@@ -115,6 +115,17 @@ public class BankAccountService
         }
 
         account.setBalance(account.getBalance().subtract(amount));
+        Transaction transaction = new Transaction();
+
+        transaction.setAmount(amount);
+        transaction.setTransactionType(TransactionType.WITHDRAWAL);
+        transaction.setDescription("Cash Withdraw");
+
+        account.addTransaction(transaction);
+
+        transactionService.addTransaction(transaction);
+
+
 
         return bankAccountRepo.save(account);
     }
