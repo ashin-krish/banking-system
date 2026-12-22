@@ -1,6 +1,8 @@
 package com.projectone.bankingsystem.repository;
 
+import com.projectone.bankingsystem.entity.BankAccount;
 import com.projectone.bankingsystem.entity.Transaction;
+import com.projectone.bankingsystem.enums.TransactionType;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -27,5 +29,8 @@ public interface TransactionRepo extends JpaRepository<Transaction,Long>
 
     @EntityGraph(attributePaths = {"account"})
     Optional<Transaction> findWithAccountById(Long id);
+
+    List<Transaction> getTransactionByTransactionType(TransactionType transactionType);
+
 
 }
