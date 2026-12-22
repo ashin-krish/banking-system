@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -62,8 +63,14 @@ public class TransactionService
     {
        return transactionRepo.findById(id).orElseThrow(() -> new TransactionNotFoundException(" Transaction Not Found "));
 
-
     }
+
+    public List<Transaction> getAllTransaction()
+    {
+        return transactionRepo.findAll();
+    }
+
+
 
 
 
