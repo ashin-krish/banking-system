@@ -44,7 +44,7 @@ public class Transaction
    private LocalDateTime createdAt;
 
     @ManyToOne
-    @JoinColumn(name = "bank_Account_ID",nullable = false)
+    @JoinColumn(name = "bank_account_id",nullable = false)
     private BankAccount account;
 
     public @NotNull String getTransactionReference() {
