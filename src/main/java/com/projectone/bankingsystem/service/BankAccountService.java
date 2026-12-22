@@ -5,6 +5,7 @@ import com.projectone.bankingsystem.entity.Customer;
 import com.projectone.bankingsystem.exception.BankAccountNotFoundException;
 import com.projectone.bankingsystem.exception.CustomerNotFoundException;
 import com.projectone.bankingsystem.exception.InactiveCustomerException;
+import com.projectone.bankingsystem.exception.InvalidTransactionAmountException;
 import com.projectone.bankingsystem.repository.BankAccountRepo;
 import com.projectone.bankingsystem.repository.CustomerRepo;
 import jakarta.validation.constraints.NotNull;
@@ -61,13 +62,17 @@ public class BankAccountService
     }
 
     @Transactional
-    public BankAccount deposit(@NotNull BigDecimal amount, Long accountId)
+    public BankAccount deposit(BigDecimal amount, Long accountId)
     {
+        if (amount == null) {
+            throw new InvalidTransactionAmountException("Amount cannot be null");
+        }
+
         BankAccount account = bankAccountRepo.findById(accountId).orElseThrow(() -> new BankAccountNotFoundException("Bank account not found"));
 
         if(amount.compareTo(BigDecimal.ZERO) <= 0)
         {
-            throw new IllegalArgumentException("Deposit amount must be greater than zero");
+            throw new InvalidTransactionAmountException("Deposit amount must be greater than zero");
         }
 
         account.setBalance(account.getBalance().add(amount));
