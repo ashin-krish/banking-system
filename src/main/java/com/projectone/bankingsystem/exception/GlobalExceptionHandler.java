@@ -22,5 +22,12 @@ public class GlobalExceptionHandler
                 .body(e.getMessage());
     }
 
+    @ExceptionHandler(InactiveCustomerException.class)
+    public ResponseEntity<String> handleInactiveCustomerException(InactiveCustomerException e)
+    {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                .body(e.getMessage());
+    }
+
 
 }
