@@ -15,10 +15,5 @@ public class GlobalExceptionHandler
                 .body(e.getMessage());
     }
 
-    @ExceptionHandler(CustomerAlreadyExistsException.class)
-    public ResponseEntity<String> handleCustomerAlreadyExistsException(CustomerAlreadyExistsException e)
-    {
-        return ResponseEntity.status(HttpStatus.CONFLICT)
-                .body(e.getMessage());
-    }
+
 }
