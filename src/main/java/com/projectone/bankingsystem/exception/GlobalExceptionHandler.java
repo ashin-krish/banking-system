@@ -50,6 +50,13 @@ public class GlobalExceptionHandler
                 .body(e.getMessage());
     }
 
+    @ExceptionHandler(TransactionNotFoundException.class)
+    public ResponseEntity<String> handleBankNotFoundException(TransactionNotFoundException e)
+    {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(e.getMessage());
+    }
+
 
 
 

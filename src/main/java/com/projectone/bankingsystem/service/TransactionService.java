@@ -57,6 +57,11 @@ public class TransactionService
         return "TXN-" + date + "-" + uniqueId;
     }
 
+    public Transaction getTransactionById(Long id)
+    {
+        Transaction transaction = transactionRepo.findById(id).orElseThrow(() )
+    }
+
 
 
 }
