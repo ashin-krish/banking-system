@@ -1,6 +1,7 @@
 package com.projectone.bankingsystem.service;
 
 import com.projectone.bankingsystem.entity.Customer;
+import com.projectone.bankingsystem.exception.CustomerAlreadyExistsException;
 import com.projectone.bankingsystem.exception.EmailAlreadyExistsException;
 import com.projectone.bankingsystem.repository.CustomerRepo;
 import org.springframework.stereotype.Service;
@@ -29,9 +30,10 @@ public class CustomerService
 
         if(isCustomerExists)
         {
-
+            throw new CustomerAlreadyExistsException(" Customer Already Exists ");
         }
 
+        return customerRepo.save(customer);
 
 
     }
