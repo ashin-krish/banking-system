@@ -2,8 +2,14 @@ package com.projectone.bankingsystem.repository;
 
 import com.projectone.bankingsystem.entity.Transaction;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import java.util.List;
 
 public interface TransactionRepo extends JpaRepository<Transaction,Long>
 {
+    @Query("select t from Transaction t join t.account a where a.id = :accountId")
+    List<Transaction> findTransactionById(@Param("accountId") Long accountId);
 
 }
