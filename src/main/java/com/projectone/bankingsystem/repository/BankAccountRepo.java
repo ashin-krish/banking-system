@@ -32,6 +32,6 @@ public interface BankAccountRepo extends JpaRepository<BankAccount,Long>
 
 
     @EntityGraph(attributePaths = {"customer"})
-    Optional<BankAccount> findById(Long id);
+    Optional<BankAccount> findWithCustomerById(Long id);
 
 }
