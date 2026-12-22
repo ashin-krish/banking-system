@@ -38,10 +38,10 @@ public class Customer
 
     private LocalDateTime createdAt;
 
-    @OneToOne(mappedBy = "customer",cascade = CascadeType.ALL)
+    @OneToOne(mappedBy = "customer",cascade = {CascadeType.PERSIST,CascadeType.MERGE},orphanRemoval = true)
     private CustomerProfile customerProfile;
 
-    @OneToMany(mappedBy = "customer")
+    @OneToMany(mappedBy = "customer",cascade = CascadeType.PERSIST)
     private List<BankAccount> bankAccounts = new ArrayList<>();
 
     @OneToOne

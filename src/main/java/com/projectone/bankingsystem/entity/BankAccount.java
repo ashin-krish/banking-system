@@ -47,7 +47,7 @@ public class BankAccount {
     @JoinColumn(name = "customer_id",nullable = false)
     private Customer customer;
 
-    @OneToMany(mappedBy = "account")
+    @OneToMany(mappedBy = "account",cascade = CascadeType.PERSIST)
     private List<Transaction> transactions = new ArrayList<>();
 
     public List<Transaction> getTransactions() {
