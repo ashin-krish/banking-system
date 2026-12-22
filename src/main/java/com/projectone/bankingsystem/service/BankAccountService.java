@@ -7,9 +7,11 @@ import com.projectone.bankingsystem.exception.CustomerNotFoundException;
 import com.projectone.bankingsystem.exception.InactiveCustomerException;
 import com.projectone.bankingsystem.repository.BankAccountRepo;
 import com.projectone.bankingsystem.repository.CustomerRepo;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -55,6 +57,22 @@ public class BankAccountService
             new CustomerNotFoundException(" Customer Does Not Exists "));
 
         return bankAccountRepo.getBankAccountByCustomerId(customer.getId());
+
+    }
+
+    @Transactional
+    public BankAccount deposit(@NotNull BigDecimal amount, Long accountId)
+    {
+        BankAccount account = bankAccountRepo.findById(accountId).orElseThrow(() -> new BankAccountNotFoundException("Bank account not found"));
+
+        if(amount.compareTo(BigDecimal.ZERO) <= 0)
+        {
+            throw new IllegalArgumentException("Deposit amount must be greater than zero");
+        }
+
+        account.setBalance(account.getBalance().add(amount));
+
+        return bankAccountRepo.save(account);
 
     }
 
