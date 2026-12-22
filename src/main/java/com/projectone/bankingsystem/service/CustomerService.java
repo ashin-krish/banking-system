@@ -1,5 +1,6 @@
 package com.projectone.bankingsystem.service;
 
+import com.projectone.bankingsystem.dto.CustomerUpdateDto;
 import com.projectone.bankingsystem.entity.Customer;
 import com.projectone.bankingsystem.exception.CustomerNotFoundException;
 import com.projectone.bankingsystem.exception.EmailAlreadyExistsException;
@@ -40,6 +41,21 @@ public class CustomerService
         return customerRepo.findAll();
     }
 
-    public Customer updateCustomer()
+    public Customer updateCustomer(Long id, CustomerUpdateDto customerUpdateDto)
+    {
+        Customer customer = customerRepo.findById(id).orElseThrow(() -> new CustomerNotFoundException(" Customer Not Found "));
+
+        customer.setFirstName(customerUpdateDto.getFirstName());
+        customer.setLastName(customerUpdateDto.getLastName());
+
+        if(customerRepo.existsByEmailAndIdNot(customerUpdateDto.getEmail(),id))
+        {
+            throw new EmailAlreadyExistsException(" Email Already Registered ");
+        }
+
+        customer.setEmail(customerUpdateDto.getEmail());
+
+        return customerRepo.save(customer);
+    }
 
 }

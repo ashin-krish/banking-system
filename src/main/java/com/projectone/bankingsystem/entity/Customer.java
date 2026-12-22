@@ -38,6 +38,8 @@ public class Customer
 
     private LocalDateTime createdAt;
 
+    private boolean isActive = true;
+
     @OneToOne(mappedBy = "customer",cascade = {CascadeType.PERSIST,CascadeType.MERGE},orphanRemoval = true)
     private CustomerProfile customerProfile;
 
