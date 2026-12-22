@@ -17,4 +17,6 @@ public interface CustomerRepo extends JpaRepository<Customer,Long>
             "bankAccounts.transactions"})
     Optional<Customer> getCustomerAndTransactionWithId(Long id);
 
+    boolean existsByEmail(String email);
+
 }
