@@ -10,6 +10,14 @@ import java.util.List;
 public interface TransactionRepo extends JpaRepository<Transaction,Long>
 {
     @Query("select t from Transaction t join t.account a where a.id = :accountId")
-    List<Transaction> findTransactionById(@Param("accountId") Long accountId);
+    List<Transaction> findTransactionsByAccountId(@Param("accountId") Long accountId);
+
+    @Query("""
+        select t from Transaction t 
+        join t.account a 
+        join a.customer c 
+        where c.id = :customerId
+""")
+    List<Transaction> getTransactionByCustomerId(@Param("customerId") Long customerId);
 
 }
