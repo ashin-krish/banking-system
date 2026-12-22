@@ -2,10 +2,7 @@ package com.projectone.bankingsystem.service;
 
 import com.projectone.bankingsystem.entity.BankAccount;
 import com.projectone.bankingsystem.entity.Customer;
-import com.projectone.bankingsystem.exception.BankAccountNotFoundException;
-import com.projectone.bankingsystem.exception.CustomerNotFoundException;
-import com.projectone.bankingsystem.exception.InactiveCustomerException;
-import com.projectone.bankingsystem.exception.InvalidTransactionAmountException;
+import com.projectone.bankingsystem.exception.*;
 import com.projectone.bankingsystem.repository.BankAccountRepo;
 import com.projectone.bankingsystem.repository.CustomerRepo;
 import jakarta.validation.constraints.NotNull;
@@ -79,6 +76,34 @@ public class BankAccountService
 
         return bankAccountRepo.save(account);
 
+    }
+
+
+    @Transactional
+    public BankAccount withdraw(BigDecimal amount,Long id)
+    {
+        if(amount == null)
+        {
+            throw new InvalidTransactionAmountException("Amount Should Not Be Null");
+        }
+
+        if(amount.compareTo(BigDecimal.ZERO) <=0 )
+        {
+            throw new InvalidTransactionAmountException(
+                    "Withdrawal amount must be greater than zero"
+            );
+        }
+
+        BankAccount account = bankAccountRepo.findById(id).orElseThrow(() -> new BankAccountNotFoundException("Bank account Not Found"));
+
+        if(amount.compareTo(account.getBalance()) > 0)
+        {
+            throw  new InsufficientBalanceException(" Insufficient Balance");
+        }
+
+        account.setBalance(account.getBalance().subtract(amount));
+
+        return bankAccountRepo.save(account);
     }
 
 

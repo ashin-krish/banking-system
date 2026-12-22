@@ -43,6 +43,14 @@ public class GlobalExceptionHandler
                 .body(e.getMessage());
     }
 
+    @ExceptionHandler(InsufficientBalanceException.class)
+    public ResponseEntity<String> handleBankNotFoundException(InsufficientBalanceException e)
+    {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(e.getMessage());
+    }
+
+
 
 
 
