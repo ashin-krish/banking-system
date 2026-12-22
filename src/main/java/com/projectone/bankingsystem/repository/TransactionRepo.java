@@ -20,4 +20,7 @@ public interface TransactionRepo extends JpaRepository<Transaction,Long>
 """)
     List<Transaction> getTransactionByCustomerId(@Param("customerId") Long customerId);
 
+    @Query(" select distinct t from Transaction t left join fetch t.account ")
+    List<Transaction> getTransactionWithBankAccount();
+
 }
