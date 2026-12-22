@@ -6,6 +6,7 @@ import com.projectone.bankingsystem.exception.EmailAlreadyExistsException;
 import com.projectone.bankingsystem.repository.CustomerRepo;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -34,6 +35,9 @@ public class CustomerService
         return customer;
     }
 
-    public List<Customer> getAll
+    public List<Customer> getAllCustomers()
+    {
+        return customerRepo.findAll();
+    }
 
 }
