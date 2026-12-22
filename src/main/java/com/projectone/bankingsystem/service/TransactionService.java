@@ -1,6 +1,8 @@
 package com.projectone.bankingsystem.service;
 
+import com.projectone.bankingsystem.entity.BankAccount;
 import com.projectone.bankingsystem.entity.Transaction;
+import com.projectone.bankingsystem.enums.TransactionType;
 import com.projectone.bankingsystem.exception.BankAccountNotFoundException;
 import com.projectone.bankingsystem.exception.InvalidTransactionAmountException;
 import com.projectone.bankingsystem.exception.TransactionNotFoundException;
@@ -65,10 +67,24 @@ public class TransactionService
 
     }
 
-    public List<Transaction> getAllTransaction()
+    public List<Transaction> getAllTransactions()
     {
         return transactionRepo.findAll();
     }
+
+    public List<Transaction> getTransactionsByAccountId(Long accountId)
+    {
+        bankAccountRepo.findById(accountId).orElseThrow(() -> new
+                BankAccountNotFoundException(" Bank Account Not Found "));
+
+        return transactionRepo.findTransactionsByAccountId(accountId);
+    }
+
+public List<Transaction> getTransactionByType(TransactionType transactionType)
+{
+
+}
+
 
 
 
