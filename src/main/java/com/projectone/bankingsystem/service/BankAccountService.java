@@ -7,7 +7,6 @@ import com.projectone.bankingsystem.enums.TransactionType;
 import com.projectone.bankingsystem.exception.*;
 import com.projectone.bankingsystem.repository.BankAccountRepo;
 import com.projectone.bankingsystem.repository.CustomerRepo;
-import jakarta.validation.constraints.NotNull;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -69,7 +68,7 @@ public class BankAccountService
             throw new InvalidTransactionAmountException("Amount cannot be null");
         }
 
-        BankAccount account = bankAccountRepo.findById(accountId).orElseThrow(() -> new BankAccountNotFoundException("Bank account not found"));
+        BankAccount account = bankAccountRepo.getBankAccountWithLock(accountId).orElseThrow(() -> new BankAccountNotFoundException("Bank account not found"));
 
         if(amount.compareTo(BigDecimal.ZERO) <= 0)
         {
@@ -107,7 +106,7 @@ public class BankAccountService
             );
         }
 
-        BankAccount account = bankAccountRepo.findById(id).orElseThrow(() -> new BankAccountNotFoundException("Bank account Not Found"));
+        BankAccount account = bankAccountRepo.getBankAccountWithLock(id).orElseThrow(() -> new BankAccountNotFoundException("Bank account Not Found"));
 
         if(amount.compareTo(account.getBalance()) > 0)
         {
@@ -133,6 +132,10 @@ public class BankAccountService
     @Transactional
     public void transferMoney(Long fromId,Long toId,BigDecimal amount)
     {
+        if (fromId == null || toId == null) {
+            throw new IllegalArgumentException("Account IDs cannot be null");
+        }
+
         if (fromId.equals(toId)) {
             throw new IllegalArgumentException(
                     "Cannot transfer money to the same account"
@@ -144,11 +147,17 @@ public class BankAccountService
             throw new InvalidTransactionAmountException("Transfer amount must be greater than zero");
         }
 
-        BankAccount fromAccount = bankAccountRepo.findById(fromId).orElseThrow(() -> new
+        Long firstId = Math.min(fromId,toId);
+        Long secondId = Math.max(fromId,toId);
+
+        BankAccount firstAccount = bankAccountRepo.getBankAccountWithLock(firstId).orElseThrow(() -> new
                 BankAccountNotFoundException("Bank Account Does Not Exist"));
 
-        BankAccount toAccount = bankAccountRepo.findById(toId).orElseThrow(() -> new
+        BankAccount secondAccount = bankAccountRepo.getBankAccountWithLock(secondId).orElseThrow(() -> new
                 BankAccountNotFoundException("Bank Account Does Not Exist"));
+
+       BankAccount fromAccount = fromId.equals(firstId) ? firstAccount : secondAccount;
+       BankAccount toAccount = toId.equals(firstId) ? firstAccount : secondAccount;
 
         if (amount.compareTo(fromAccount.getBalance()) > 0)
         {

@@ -1,7 +1,6 @@
 package com.projectone.bankingsystem.repository;
 
 import com.projectone.bankingsystem.entity.BankAccount;
-import com.projectone.bankingsystem.entity.Customer;
 import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -38,6 +37,6 @@ public interface BankAccountRepo extends JpaRepository<BankAccount,Long>
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select b from BankAccount b where b.id = :accountId")
-    BankAccount getBankAccountWithLock(@Param("accountId") Long id);
+    Optional<BankAccount> getBankAccountWithLock(@Param("accountId") Long id);
 
 }
