@@ -51,8 +51,9 @@ public class BankAccountService
 
         customer.addBankAccount(bankAccount);
 
-        bankAccountRepo.save(bankAccount);
-        return BankAccountMapper.toDto(bankAccount);
+        BankAccount savedAccount = bankAccountRepo.save(bankAccount);
+
+        return BankAccountMapper.toDto(savedAccount);
 
     }
 
@@ -89,6 +90,11 @@ public class BankAccountService
             throw new InvalidTransactionAmountException("Deposit amount must be greater than zero");
         }
 
+        if (accountId == null) {
+            throw new IllegalArgumentException("Account ID cannot be null");
+        }
+
+
         BankAccount account = bankAccountRepo.getBankAccountWithLock(accountId).orElseThrow(() -> new BankAccountNotFoundException("Bank account not found"));
 
         account.setBalance(account.getBalance().add(amount));
@@ -120,6 +126,10 @@ public class BankAccountService
             throw new InvalidTransactionAmountException(
                     "Withdrawal amount must be greater than zero"
             );
+        }
+
+        if (id == null) {
+            throw new IllegalArgumentException("Account ID cannot be null");
         }
 
         BankAccount account = bankAccountRepo.getBankAccountWithLock(id).orElseThrow(() -> new BankAccountNotFoundException("Bank account Not Found"));
