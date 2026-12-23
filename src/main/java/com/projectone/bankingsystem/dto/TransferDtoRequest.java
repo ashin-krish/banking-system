@@ -10,15 +10,15 @@ import java.math.BigDecimal;
 public class TransferDtoRequest
 {
     @NotNull
-    Long fromAccountId;
+   private Long fromAccountId;
 
     @NotNull
-    Long toAccountId;
+   private Long toAccountId;
 
     @NotNull
     @DecimalMin(value = "0.01")
     @Positive
-    BigDecimal amount;
+   private BigDecimal amount;
 
     public TransferDtoRequest() {
     }
