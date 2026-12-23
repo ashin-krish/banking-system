@@ -1,5 +1,6 @@
 package com.projectone.bankingsystem.service;
 
+import com.projectone.bankingsystem.dto.BankAccountResponseDto;
 import com.projectone.bankingsystem.dto.TransferResponseDto;
 import com.projectone.bankingsystem.entity.BankAccount;
 import com.projectone.bankingsystem.entity.Customer;
@@ -7,6 +8,7 @@ import com.projectone.bankingsystem.entity.Transaction;
 import com.projectone.bankingsystem.enums.Status;
 import com.projectone.bankingsystem.enums.TransactionType;
 import com.projectone.bankingsystem.exception.*;
+import com.projectone.bankingsystem.mapper.BankAccountMapper;
 import com.projectone.bankingsystem.repository.BankAccountRepo;
 import com.projectone.bankingsystem.repository.CustomerRepo;
 import org.springframework.stereotype.Service;
@@ -14,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -61,35 +64,40 @@ public class BankAccountService
 
     }
 
-    public BankAccount getBankAccountById(Long id)
+    public BankAccountResponseDto getBankAccountById(Long id)
     {
-        return bankAccountRepo.findById(id).orElseThrow(() ->
+        BankAccount account = bankAccountRepo.findById(id).orElseThrow(() ->
                 new BankAccountNotFoundException(" Bank Account Does Not Exists "));
+
+        return BankAccountMapper.toDto(account);
 
     }
 
-    public List<BankAccount> getAccountsByCustomerId(Long id)
+    public List<BankAccountResponseDto> getAccountsByCustomerId(Long id)
     {
         Customer customer = customerRepo.findById(id).orElseThrow(() ->
             new CustomerNotFoundException(" Customer Does Not Exists "));
 
-        return bankAccountRepo.getBankAccountByCustomerId(customer.getId());
+        List<BankAccount> bankAccounts = bankAccountRepo.getBankAccountByCustomerId(customer.getId());
 
+        return bankAccounts.stream()
+                .map(BankAccountMapper::toDto)
+                .toList();
     }
 
     @Transactional
-    public BankAccount deposit(BigDecimal amount, Long accountId)
+    public BankAccountResponseDto deposit(BigDecimal amount, Long accountId)
     {
         if (amount == null) {
             throw new InvalidTransactionAmountException("Amount cannot be null");
         }
 
-        BankAccount account = bankAccountRepo.getBankAccountWithLock(accountId).orElseThrow(() -> new BankAccountNotFoundException("Bank account not found"));
-
         if(amount.compareTo(BigDecimal.ZERO) <= 0)
         {
             throw new InvalidTransactionAmountException("Deposit amount must be greater than zero");
         }
+
+        BankAccount account = bankAccountRepo.getBankAccountWithLock(accountId).orElseThrow(() -> new BankAccountNotFoundException("Bank account not found"));
 
         account.setBalance(account.getBalance().add(amount));
 
@@ -102,13 +110,13 @@ public class BankAccountService
 
         transactionService.addTransaction(transaction);
 
-        return bankAccountRepo.save(account);
+        return BankAccountMapper.toDto(account);
 
     }
 
 
     @Transactional
-    public BankAccount withdraw(BigDecimal amount,Long id)
+    public BankAccountResponseDto withdraw(BigDecimal amount,Long id)
     {
         if(amount == null)
         {
@@ -141,8 +149,7 @@ public class BankAccountService
         transactionService.addTransaction(transaction);
 
 
-
-        return bankAccountRepo.save(account);
+        return BankAccountMapper.toDto(account);
     }
 
     @Transactional
