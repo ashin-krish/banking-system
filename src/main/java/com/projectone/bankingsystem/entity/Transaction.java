@@ -43,6 +43,8 @@ public class Transaction
     @Column(nullable = false)
    private LocalDateTime createdAt;
 
+    private String transferReference;
+
     @ManyToOne
     @JoinColumn(name = "bank_account_id",nullable = false)
     private BankAccount account;
@@ -95,4 +97,6 @@ public class Transaction
     public void setAccount(BankAccount account) {
         this.account = account;
     }
+
+
 }

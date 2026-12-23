@@ -1,8 +1,10 @@
 package com.projectone.bankingsystem.service;
 
+import com.projectone.bankingsystem.dto.TransferResponseDto;
 import com.projectone.bankingsystem.entity.BankAccount;
 import com.projectone.bankingsystem.entity.Customer;
 import com.projectone.bankingsystem.entity.Transaction;
+import com.projectone.bankingsystem.enums.Status;
 import com.projectone.bankingsystem.enums.TransactionType;
 import com.projectone.bankingsystem.exception.*;
 import com.projectone.bankingsystem.repository.BankAccountRepo;
@@ -130,7 +132,7 @@ public class BankAccountService
     }
 
     @Transactional
-    public void transferMoney(Long fromId,Long toId,BigDecimal amount)
+    public TransferResponseDto transferMoney(Long fromId, Long toId, BigDecimal amount)
     {
         if (fromId == null || toId == null) {
             throw new IllegalArgumentException("Account IDs cannot be null");
@@ -181,6 +183,15 @@ public class BankAccountService
         creditTransaction.setDescription("Transfer Credit ");
         toAccount.addTransaction(creditTransaction);
         transactionService.addTransaction(creditTransaction);
+
+       return new TransferResponseDto(
+                creditTransaction.getTransactionReference(),
+                fromId,
+                toId,
+                amount,
+                Status.SUCCESS
+        );
+
     }
 
 

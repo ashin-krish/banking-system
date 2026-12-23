@@ -34,4 +34,6 @@ public interface TransactionRepo extends JpaRepository<Transaction,Long>
 
     List<Transaction> getTransactionByTransactionTypeAndAccountId(TransactionType transactionType, Long accountId);
 
+    Transaction getTransactionByTransactionReference(String transactionReference);
+
 }

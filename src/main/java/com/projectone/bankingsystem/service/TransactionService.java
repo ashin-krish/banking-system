@@ -68,6 +68,12 @@ public class TransactionService
         return "TXN-" + date + "-" + uniqueId;
     }
 
+    private String generateTransferReference()
+    {
+        return "TFR" + UUID.randomUUID().toString().substring(0,8).toUpperCase();
+    }
+
+
     public Transaction getTransactionById(Long id)
     {
        return transactionRepo.findById(id).orElseThrow(() -> new TransactionNotFoundException(" Transaction Not Found "));
