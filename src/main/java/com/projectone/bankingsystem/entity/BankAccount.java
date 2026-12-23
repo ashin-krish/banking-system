@@ -22,6 +22,10 @@ public class BankAccount {
         return id;
     }
 
+    public void setId(Long id) {
+        this.id = id;
+    }
+
     @NotBlank
     @Column(unique = true,nullable = false)
     @Pattern(regexp = "^[0-9]{12}$",

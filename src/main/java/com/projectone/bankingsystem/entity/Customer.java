@@ -135,6 +135,10 @@ public class Customer
 
     }
 
+    public void setId(Long id) {
+        this.id = id;
+    }
+
     public Customer(String firstName, String lastName, String email, LocalDate dob) {
         this.firstName = firstName;
         this.lastName = lastName;
