@@ -13,8 +13,8 @@ public class TransactionResponseDto
    private TransactionType transactionType;
    private String description;
    private LocalDateTime createdAt;
-    private String transferReference;
     private Long accountId;
+    private String transferReference;
 
 
     public Long getId() {
@@ -68,15 +68,15 @@ public class TransactionResponseDto
     public TransactionResponseDto() {
     }
 
-    public TransactionResponseDto(Long id, String transactionReference, BigDecimal amount, TransactionType transactionType, String description, LocalDateTime createdAt, String transferReference, Long accountId) {
+    public TransactionResponseDto(Long id, String transactionReference, BigDecimal amount, TransactionType transactionType, String description, LocalDateTime createdAt, Long accountId, String transferReference) {
         this.id = id;
         this.transactionReference = transactionReference;
         this.amount = amount;
         this.transactionType = transactionType;
         this.description = description;
         this.createdAt = createdAt;
-        this.transferReference = transferReference;
         this.accountId = accountId;
+        this.transferReference = transferReference;
     }
 
     public String getTransferReference() {
