@@ -1,9 +1,11 @@
 package com.projectone.bankingsystem.service;
 
+import com.projectone.bankingsystem.dto.CustomerResponseDto;
 import com.projectone.bankingsystem.dto.CustomerUpdateDto;
 import com.projectone.bankingsystem.entity.Customer;
 import com.projectone.bankingsystem.exception.CustomerNotFoundException;
 import com.projectone.bankingsystem.exception.EmailAlreadyExistsException;
+import com.projectone.bankingsystem.mapper.CustomerMapper;
 import com.projectone.bankingsystem.repository.CustomerRepo;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,28 +23,35 @@ public class CustomerService
         this.customerRepo=customerRepo;
     }
 
-    public Customer addCustomer(Customer customer)
+    public CustomerResponseDto addCustomer(Customer customer)
     {
         if (customerRepo.existsByEmail(customer.getEmail())) {
             throw new EmailAlreadyExistsException("Email already registered");
         }
 
-        return customerRepo.save(customer);
+        Customer savedCustomer = customerRepo.save(customer);
+        return CustomerMapper.toDto(savedCustomer);
     }
 
-    public Customer findCustomerById(Long id)
+    public CustomerResponseDto findCustomerById(Long id)
     {
         Customer customer = customerRepo.findById(id).orElseThrow(() -> new CustomerNotFoundException("Customer Not Found"));
 
-        return customer;
+        return CustomerMapper.toDto(customer);
     }
 
-    public List<Customer> getAllCustomers()
+    public List<CustomerResponseDto> getAllCustomers()
     {
-        return customerRepo.findAll();
+
+        List<Customer> customers = customerRepo.findAll();
+
+        return customers.stream()
+                .map(CustomerMapper::toDto)
+                .toList();
     }
 
-    public Customer updateCustomer(Long id, CustomerUpdateDto customerUpdateDto)
+    @Transactional
+    public CustomerResponseDto updateCustomer(Long id, CustomerUpdateDto customerUpdateDto)
     {
         Customer customer = customerRepo.findById(id).orElseThrow(() -> new CustomerNotFoundException(" Customer Not Found "));
 
@@ -56,7 +65,7 @@ public class CustomerService
 
         customer.setEmail(customerUpdateDto.getEmail());
 
-        return customerRepo.save(customer);
+        return CustomerMapper.toDto(customer);
     }
 
     @Transactional
