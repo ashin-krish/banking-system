@@ -6,7 +6,7 @@ import java.math.BigDecimal;
 
 public class TransferResponseDto
 {
-    private String transactionReference;
+    private String transferReference;
 
     private Long fromAccountId;
 
@@ -16,8 +16,8 @@ public class TransferResponseDto
 
    private Status status;
 
-    public TransferResponseDto(String transactionReference, Long fromAccountId, Long toAccountId, BigDecimal amount, Status status) {
-        this.transactionReference = transactionReference;
+    public TransferResponseDto(String transferReference, Long fromAccountId, Long toAccountId, BigDecimal amount, Status status) {
+        this.transferReference = transferReference;
         this.fromAccountId = fromAccountId;
         this.toAccountId = toAccountId;
         this.amount = amount;
@@ -27,12 +27,12 @@ public class TransferResponseDto
     public TransferResponseDto() {
     }
 
-    public String getTransactionReference() {
-        return transactionReference;
+    public String getTransferReference() {
+        return transferReference;
     }
 
-    public void setTransactionReference(String transactionReference) {
-        this.transactionReference = transactionReference;
+    public void setTransferReference(String transferReference) {
+        this.transferReference = transferReference;
     }
 
     public Long getFromAccountId() {

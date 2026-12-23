@@ -32,7 +32,7 @@ public class BankAccountService
         this.transactionService=transactionService;
     }
 
-    public String generateTransactionReference()
+    private String generateTransactionReference()
     {
 
         String date = LocalDate.now().toString();
@@ -202,7 +202,7 @@ public class BankAccountService
         transactionService.addTransaction(creditTransaction);
 
        return new TransferResponseDto(
-                creditTransaction.getTransactionReference(),
+                transferReference,
                 fromId,
                 toId,
                 amount,
