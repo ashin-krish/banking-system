@@ -57,16 +57,6 @@ public class TransactionService
         return transactionRepo.save(transaction);
     }
 
-    private String generateTransactionReference()
-    {
-
-        String date = LocalDate.now().toString();
-        String uniqueId = UUID.randomUUID()
-                .toString()
-                .substring(0,8)
-                .toUpperCase();
-        return "TXN-" + date + "-" + uniqueId;
-    }
 
     private String generateTransferReference()
     {

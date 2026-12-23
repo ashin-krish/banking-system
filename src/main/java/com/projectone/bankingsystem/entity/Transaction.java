@@ -98,5 +98,11 @@ public class Transaction
         this.account = account;
     }
 
+    public String getTransferReference() {
+        return transferReference;
+    }
 
+    public void setTransferReference(String transferReference) {
+        this.transferReference = transferReference;
+    }
 }

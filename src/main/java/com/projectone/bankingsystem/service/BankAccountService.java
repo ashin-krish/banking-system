@@ -13,7 +13,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class BankAccountService
@@ -29,6 +31,18 @@ public class BankAccountService
         this.customerRepo = customerRepo;
         this.transactionService=transactionService;
     }
+
+    public String generateTransactionReference()
+    {
+
+        String date = LocalDate.now().toString();
+        String uniqueId = UUID.randomUUID()
+                .toString()
+                .substring(0,8)
+                .toUpperCase();
+        return "TXN-" + date + "-" + uniqueId;
+    }
+
 
 
     @Transactional
@@ -165,12 +179,14 @@ public class BankAccountService
         {
             throw new InsufficientBalanceException(" Insufficient Balance");
         }
+        String transferReference = generateTransactionReference();
 
         fromAccount.setBalance(fromAccount.getBalance().subtract(amount));
         Transaction debitTransaction = new Transaction();
         debitTransaction.setAmount(amount);
         debitTransaction.setTransactionType(TransactionType.TRANSFER_DEBIT);
         debitTransaction.setDescription(" Transfer Debit ");
+        debitTransaction.setTransferReference(transferReference);
         fromAccount.addTransaction(debitTransaction);
         transactionService.addTransaction(debitTransaction);
 
@@ -181,6 +197,7 @@ public class BankAccountService
         creditTransaction.setAmount(amount);
         creditTransaction.setTransactionType(TransactionType.TRANSFER_CREDIT);
         creditTransaction.setDescription("Transfer Credit ");
+        creditTransaction.setTransferReference(transferReference);
         toAccount.addTransaction(creditTransaction);
         transactionService.addTransaction(creditTransaction);
 
