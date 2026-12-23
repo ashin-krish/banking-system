@@ -13,10 +13,7 @@ import com.projectone.bankingsystem.repository.BankAccountRepo;
 import com.projectone.bankingsystem.repository.CustomerRepo;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -28,28 +25,22 @@ public class BankAccountService
     CustomerRepo customerRepo;
     TransactionService transactionService;
 
-    BankAccountService(BankAccountRepo bankAccountRepo,CustomerRepo customerRepo,TransactionService transactionService)
+  public  BankAccountService(BankAccountRepo bankAccountRepo,CustomerRepo customerRepo,TransactionService transactionService)
     {
         this.bankAccountRepo=bankAccountRepo;
         this.customerRepo = customerRepo;
         this.transactionService=transactionService;
     }
 
-    private String generateTransactionReference()
+    private String generateTransferReference()
     {
-
-        String date = LocalDate.now().toString();
-        String uniqueId = UUID.randomUUID()
-                .toString()
-                .substring(0,8)
-                .toUpperCase();
-        return "TXN-" + date + "-" + uniqueId;
+        return "TFR" + UUID.randomUUID().toString().substring(0,8).toUpperCase();
     }
 
 
 
     @Transactional
-    public BankAccount addBankAccount(Long customerId,BankAccount bankAccount)
+    public BankAccountResponseDto addBankAccount(Long customerId,BankAccount bankAccount)
     {
         Customer customer = customerRepo.findById(customerId).orElseThrow(() -> new CustomerNotFoundException("customer Does Not Exist"));
 
@@ -60,7 +51,8 @@ public class BankAccountService
 
         customer.addBankAccount(bankAccount);
 
-        return bankAccountRepo.save(bankAccount);
+        bankAccountRepo.save(bankAccount);
+        return BankAccountMapper.toDto(bankAccount);
 
     }
 
@@ -186,7 +178,7 @@ public class BankAccountService
         {
             throw new InsufficientBalanceException(" Insufficient Balance");
         }
-        String transferReference = generateTransactionReference();
+        String transferReference = generateTransferReference();
 
         fromAccount.setBalance(fromAccount.getBalance().subtract(amount));
         Transaction debitTransaction = new Transaction();

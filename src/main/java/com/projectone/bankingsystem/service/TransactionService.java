@@ -63,6 +63,16 @@ public class TransactionService
         return "TFR" + UUID.randomUUID().toString().substring(0,8).toUpperCase();
     }
 
+    private String generateTransactionReference()
+    {
+
+        String date = LocalDate.now().toString();
+        String uniqueId = UUID.randomUUID()
+                .toString()
+                .substring(0,8)
+                .toUpperCase();
+        return "TXN-" + date + "-" + uniqueId;
+    }
 
     public Transaction getTransactionById(Long id)
     {
