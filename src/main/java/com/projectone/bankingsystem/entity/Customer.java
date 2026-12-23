@@ -135,4 +135,10 @@ public class Customer
 
     }
 
+    public Customer(String firstName, String lastName, String email, LocalDate dob) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.email = email;
+        this.dob = dob;
+    }
 }

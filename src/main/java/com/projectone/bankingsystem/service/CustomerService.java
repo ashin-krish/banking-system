@@ -1,5 +1,6 @@
 package com.projectone.bankingsystem.service;
 
+import com.projectone.bankingsystem.dto.CreateCustomerDto;
 import com.projectone.bankingsystem.dto.CustomerResponseDto;
 import com.projectone.bankingsystem.dto.CustomerUpdateDto;
 import com.projectone.bankingsystem.entity.Customer;
@@ -23,8 +24,10 @@ public class CustomerService
         this.customerRepo=customerRepo;
     }
 
-    public CustomerResponseDto addCustomer(Customer customer)
+    public CustomerResponseDto addCustomer(CreateCustomerDto  dto)
     {
+        Customer customer = CustomerMapper.toEntity(dto);
+
         if (customerRepo.existsByEmail(customer.getEmail())) {
             throw new EmailAlreadyExistsException("Email already registered");
         }

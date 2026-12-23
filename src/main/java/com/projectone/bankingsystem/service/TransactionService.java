@@ -1,17 +1,17 @@
 package com.projectone.bankingsystem.service;
 
 
+import com.projectone.bankingsystem.dto.TransactionResponseDto;
 import com.projectone.bankingsystem.entity.Transaction;
 import com.projectone.bankingsystem.enums.TransactionType;
 import com.projectone.bankingsystem.exception.BankAccountNotFoundException;
 import com.projectone.bankingsystem.exception.InvalidTransactionAmountException;
 import com.projectone.bankingsystem.exception.TransactionNotFoundException;
+import com.projectone.bankingsystem.mapper.TransactionMapper;
 import com.projectone.bankingsystem.repository.BankAccountRepo;
 import com.projectone.bankingsystem.repository.TransactionRepo;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
@@ -31,7 +31,7 @@ public class TransactionService
     }
 
     @Transactional()
-    public Transaction addTransaction(Transaction transaction)
+    public TransactionResponseDto addTransaction(Transaction transaction)
     {
         if(transaction == null)
         {
@@ -54,14 +54,12 @@ public class TransactionService
 
         transaction.setTransactionReference(generateTransactionReference());
 
-        return transactionRepo.save(transaction);
+        Transaction savedTransaction = transactionRepo.save(transaction);
+
+        return TransactionMapper.toDto(savedTransaction);
     }
 
 
-    private String generateTransferReference()
-    {
-        return "TFR" + UUID.randomUUID().toString().substring(0,8).toUpperCase();
-    }
 
     private String generateTransactionReference()
     {
@@ -74,36 +72,52 @@ public class TransactionService
         return "TXN-" + date + "-" + uniqueId;
     }
 
-    public Transaction getTransactionById(Long id)
+    public TransactionResponseDto getTransactionById(Long id)
     {
-       return transactionRepo.findById(id).orElseThrow(() -> new TransactionNotFoundException(" Transaction Not Found "));
+        Transaction transaction = transactionRepo.findById(id).orElseThrow(() -> new TransactionNotFoundException(" Transaction Not Found "));
+
+        return TransactionMapper.toDto(transaction);
 
     }
 
-    public List<Transaction> getAllTransactions()
+    public List<TransactionResponseDto> getAllTransactions()
     {
-        return transactionRepo.findAll();
+
+        List<Transaction> transactions = transactionRepo.findAll();
+
+        return transactions.stream()
+                .map(TransactionMapper::toDto)
+                .toList();
     }
 
-    public List<Transaction> getTransactionsByAccountId(Long accountId)
+    public List<TransactionResponseDto> getTransactionsByAccountId(Long accountId)
     {
         bankAccountRepo.findById(accountId).orElseThrow(() -> new
                 BankAccountNotFoundException(" Bank Account Not Found "));
 
-        return transactionRepo.findTransactionsByAccountId(accountId);
+        List<Transaction> transactions = transactionRepo.findTransactionsByAccountId(accountId);
+
+        return transactions.stream()
+                .map(TransactionMapper::toDto)
+                .toList();
     }
 
-public List<Transaction> getTransactionByType(TransactionType transactionType)
+public List<TransactionResponseDto> getTransactionByType(TransactionType transactionType)
 {
     if(transactionType == null)
     {
         throw new IllegalArgumentException(" Transaction type should not be empty ");
     }
 
-    return transactionRepo.getTransactionByTransactionType(transactionType);
+    List<Transaction> transactions = transactionRepo.getTransactionByTransactionType(transactionType);
+
+    return transactions.stream()
+            .map(TransactionMapper::toDto)
+            .toList();
+
 }
 
-public List<Transaction> getTransactionByTypeAndAccountId(Long accountId,TransactionType transactionType)
+public List<TransactionResponseDto> getTransactionByTypeAndAccountId(Long accountId,TransactionType transactionType)
 {
     bankAccountRepo.findById(accountId).orElseThrow(() -> new BankAccountNotFoundException("BankAccount Not Found "));
 
@@ -112,13 +126,13 @@ public List<Transaction> getTransactionByTypeAndAccountId(Long accountId,Transac
         throw new IllegalArgumentException(" Transaction Type should not be null ");
     }
 
-    return transactionRepo.getTransactionByTransactionTypeAndAccountId(transactionType,accountId);
+    List<Transaction> transactions = transactionRepo.getTransactionByTransactionTypeAndAccountId(transactionType, accountId);
+
+    return transactions.stream()
+            .map(TransactionMapper::toDto)
+            .toList();
 
 }
-
-
-
-
 
 
 }
