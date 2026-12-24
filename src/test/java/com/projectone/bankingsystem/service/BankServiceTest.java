@@ -1,10 +1,12 @@
 package com.projectone.bankingsystem.service;
 
 import com.projectone.bankingsystem.dto.BankAccountResponseDto;
+import com.projectone.bankingsystem.dto.TransferResponseDto;
 import com.projectone.bankingsystem.entity.BankAccount;
 import com.projectone.bankingsystem.entity.Customer;
 import com.projectone.bankingsystem.entity.Transaction;
 import com.projectone.bankingsystem.enums.AccountType;
+import com.projectone.bankingsystem.enums.Status;
 import com.projectone.bankingsystem.exception.*;
 import com.projectone.bankingsystem.repository.BankAccountRepo;
 import com.projectone.bankingsystem.repository.CustomerRepo;
@@ -21,8 +23,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 public class BankServiceTest {
@@ -373,6 +374,31 @@ public class BankServiceTest {
 
         assertThrows(InsufficientBalanceException.class,() ->
                 bankAccountService.transferMoney(fromAccount.getId(),2L,new BigDecimal("30000")));
+    }
+
+    @Test
+    void transferMoney_IfSuccess_return_BankResponseDto()
+    {
+        BankAccount fromAccount = new BankAccount();
+        fromAccount.setId(1L);
+        fromAccount.setBalance(new BigDecimal("1000"));
+        BankAccount toAccount = new BankAccount();
+        toAccount.setId(2L);
+        toAccount.setBalance(new BigDecimal("1000"));
+
+        when(bankAccountRepo.getBankAccountWithLock(1L)).thenReturn(Optional.of(fromAccount));
+        when(bankAccountRepo.getBankAccountWithLock(2L)).thenReturn(Optional.of(toAccount));
+
+        TransferResponseDto dto = bankAccountService.transferMoney(1L,2L,new BigDecimal("500"));
+
+        assertNotNull(dto);
+        assertEquals(new BigDecimal("500"),dto.getAmount());
+        assertEquals(1L,dto.getFromAccountId());
+        assertEquals(2L,dto.getToAccountId());
+        assertEquals(Status.SUCCESS,dto.getStatus());
+        assertEquals(new BigDecimal("500"), fromAccount.getBalance());
+        assertEquals(new BigDecimal("1500"), toAccount.getBalance());
+        verify(transactionService,times(2)).addTransaction(any(Transaction.class));
     }
 
 
