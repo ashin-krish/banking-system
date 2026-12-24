@@ -173,6 +173,17 @@ public class BankServiceTest {
 
     }
 
+    @Test
+    void  depositMoney_WhenAccountDoesNotExist_ThrowBankAccountNotFoundExist()
+    {
+        when(bankAccountRepo.getBankAccountWithLock(1L)).thenReturn(Optional.empty());
+
+        assertThrows(BankAccountNotFoundException.class,() ->
+                bankAccountService.deposit(new BigDecimal("23"),1L));
+
+
+    }
+
 
     @Test
     void depositMoney_IfSuccess_Return_BankAccountResponseDto()
@@ -229,6 +240,7 @@ public class BankServiceTest {
 
      assertNotNull(dto);
      assertEquals(new BigDecimal("500"),dto.getBalance());
+     verify(transactionService).addTransaction(any(Transaction.class));
     }
 
     @Test
@@ -268,6 +280,19 @@ public class BankServiceTest {
         assertThrows(InsufficientBalanceException.class,() ->
                 bankAccountService.withdraw(new BigDecimal("20000"),1L));
     }
+
+
+    @Test
+    void  withDrawMoney_WhenAccountDoesNotExist_ThrowBankAccountNotFoundExist()
+    {
+        when(bankAccountRepo.getBankAccountWithLock(1L)).thenReturn(Optional.empty());
+
+        assertThrows(BankAccountNotFoundException.class,() ->
+                bankAccountService.withdraw(new BigDecimal("23"),1L));
+
+
+    }
+
 
 
 
