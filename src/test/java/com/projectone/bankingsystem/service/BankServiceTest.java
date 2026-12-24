@@ -10,7 +10,6 @@ import com.projectone.bankingsystem.exception.CustomerNotFoundException;
 import com.projectone.bankingsystem.exception.InactiveCustomerException;
 import com.projectone.bankingsystem.repository.BankAccountRepo;
 import com.projectone.bankingsystem.repository.CustomerRepo;
-import com.projectone.bankingsystem.repository.TransactionRepo;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -191,6 +190,24 @@ public class BankServiceTest {
         assertNotNull(dto);
         assertEquals(new BigDecimal("2000"),dto.getBalance());
         verify(transactionService).addTransaction(any(Transaction.class));
+
+    }
+
+    @Test
+    void depositMoney_WhenAccountIdIsNull_ThrowsIllegalArgumentException()
+    {
+
+
+        assertThrows(IllegalArgumentException.class,() ->
+                bankAccountService.deposit(new BigDecimal("900"),null));
+
+    }
+
+    @Test
+    void depositMoney_whenAmountIsNull_ThrowsInvalidTransactionException()
+    {
+        assertThrows(IllegalArgumentException.class,() ->
+                bankAccountService.deposit(null,1L));
 
     }
 

@@ -60,61 +60,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.1016305507831541E-5" />
-      <entry key="MS500" value="0.10195468666737621" />
-      <entry key="S2" value="0.5650905262099633" />
-      <entry key="S5" value="0.8147786001715165" />
-      <entry key="S10" value="1.083702107524199" />
-      <entry key="S30" value="1.8747091379533298" />
-      <entry key="S60" value="2.350016728940989" />
-      <entry key="M2" value="2.9923937267915925" />
-      <entry key="M5" value="5.343059128233793" />
-      <entry key="M10" value="9.85709033432981" />
-      <entry key="M15" value="16.63129726349582" />
-      <entry key="M30" value="42.494969690313624" />
-      <entry key="H1" value="89.51507580549814" />
-      <entry key="H2" value="174.15727868472035" />
-      <entry key="H4" value="378.61958113051037" />
-      <entry key="D1" value="2013.2283121003882" />
-      <entry key="W1" value="3238.318498170845" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="3.677931822797255E-71" />
+      <entry key="S2" value="2.4626414417979272E-18" />
+      <entry key="S5" value="9.077722718320291E-8" />
+      <entry key="S10" value="3.1801214056423723E-4" />
+      <entry key="S30" value="0.09914359966684747" />
+      <entry key="S60" value="0.5955900275450499" />
+      <entry key="M2" value="1.9544881914840668" />
+      <entry key="M5" value="5.623373902899683" />
+      <entry key="M10" value="11.551892410111632" />
+      <entry key="M15" value="17.83044392820745" />
+      <entry key="M30" value="40.28962668310685" />
+      <entry key="H1" value="86.12725684316212" />
+      <entry key="H2" value="171.48342004317686" />
+      <entry key="H4" value="373.5803730471394" />
+      <entry key="D1" value="2011.647930564568" />
+      <entry key="W1" value="3257.9611961905307" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.000000000006034" />
-      <entry key="MS500" value="1.0057032626594602" />
-      <entry key="S2" value="1.2864672268835136" />
-      <entry key="S5" value="1.901906595048407" />
-      <entry key="S10" value="3.050443727932223" />
-      <entry key="S30" value="5.7885886312640045" />
-      <entry key="S60" value="7.293907527669205" />
-      <entry key="M2" value="9.09408902445904" />
-      <entry key="M5" value="16.378598469682295" />
-      <entry key="M10" value="29.269808767083305" />
-      <entry key="M15" value="40.109044607625954" />
-      <entry key="M30" value="64.9149670819817" />
-      <entry key="H1" value="105.43922911484479" />
-      <entry key="H2" value="178.61893558817468" />
-      <entry key="H4" value="325.50412500568444" />
-      <entry key="D1" value="1212.7439141558807" />
-      <entry key="W1" value="1796.3236802064862" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000000040499752" />
+      <entry key="S2" value="1.0108189952252655" />
+      <entry key="S5" value="1.2408139706983656" />
+      <entry key="S10" value="1.6907795976244997" />
+      <entry key="S30" value="2.5850353713249534" />
+      <entry key="S60" value="3.9817993770953226" />
+      <entry key="M2" value="7.286675661214403" />
+      <entry key="M5" value="13.952199622777588" />
+      <entry key="M10" value="22.38968263898869" />
+      <entry key="M15" value="31.443421545147526" />
+      <entry key="M30" value="57.40418304378862" />
+      <entry key="H1" value="101.6083593828315" />
+      <entry key="H2" value="178.35422586444642" />
+      <entry key="H4" value="327.21740573344323" />
+      <entry key="D1" value="1224.1467711860248" />
+      <entry key="W1" value="1820.7983006367233" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.023683071460344304" />
-      <entry key="MS500" value="0.48319562301811203" />
-      <entry key="S2" value="1.1713278813035901" />
-      <entry key="S5" value="2.0364034261489055" />
-      <entry key="S10" value="3.5779401775737263" />
-      <entry key="S30" value="7.363425764769727" />
-      <entry key="S60" value="9.467488741929612" />
-      <entry key="M2" value="11.98202089188816" />
-      <entry key="M5" value="21.64744603809419" />
-      <entry key="M10" value="39.05542701594373" />
-      <entry key="M15" value="56.67144759172458" />
-      <entry key="M30" value="107.34955921344934" />
-      <entry key="H1" value="194.90060667238802" />
-      <entry key="H2" value="352.7267918271973" />
-      <entry key="H4" value="704.0781020503016" />
-      <entry key="D1" value="3225.9457259817686" />
-      <entry key="W1" value="5034.636642509519" />
+      <entry key="MS100" value="3.1026407609985654E-7" />
+      <entry key="MS500" value="0.04992824530200961" />
+      <entry key="S2" value="0.4779370890085835" />
+      <entry key="S5" value="0.9049575221855252" />
+      <entry key="S10" value="1.4191090374594997" />
+      <entry key="S30" value="2.5080103437454815" />
+      <entry key="S60" value="4.417738093303835" />
+      <entry key="M2" value="9.091995070833539" />
+      <entry key="M5" value="19.468497999245304" />
+      <entry key="M10" value="33.86226856460589" />
+      <entry key="M15" value="49.20338450366226" />
+      <entry key="M30" value="97.63264138787376" />
+      <entry key="H1" value="187.6807652409011" />
+      <entry key="H2" value="349.787255172722" />
+      <entry key="H4" value="700.7514462327582" />
+      <entry key="D1" value="3235.7678268884724" />
+      <entry key="W1" value="5078.753866426629" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -132,6 +132,7 @@
     "JUnit.BankServiceTest.addBankAccount_WhenCustomerDoesNotExist_ThrowsCustomerNotFoundException.executor": "Run",
     "JUnit.BankServiceTest.addBankAccount_WhenCustomerIsInActive_ThrowsInActiveCustomerException.executor": "Run",
     "JUnit.BankServiceTest.depositMoney_IfSuccess_Return_BankAccountResponseDto.executor": "Run",
+    "JUnit.BankServiceTest.depositMoney_WhenAccountIdIsNull_ThrowsIllegalArgumentException.executor": "Run",
     "JUnit.BankServiceTest.getAccountByCustomerId_whenCustomerDoesNotExist_ThrowCustomerDoesNotFoundException.executor": "Run",
     "JUnit.BankServiceTest.getAllAccountByCustomerId_IfSuccess_Return_ListOfBankAccounts.executor": "Run",
     "JUnit.BankServiceTest.getBankAccountById_WhenAccountDoesNotExist_ThrowsException.executor": "Run",
@@ -167,7 +168,7 @@
     ]
   }
 }]]></component>
-  <component name="RunManager" selected="JUnit.BankServiceTest.depositMoney_IfSuccess_Return_BankAccountResponseDto">
+  <component name="RunManager" selected="JUnit.BankServiceTest.depositMoney_WhenAccountIdIsNull_ThrowsIllegalArgumentException">
     <configuration name="BankServiceTest.addBankAccount_IfSuccess_ReturnsDto" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="banking-system" />
       <extension name="coverage">
@@ -200,7 +201,7 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="BankServiceTest.getAccountByCustomerId_whenCustomerDoesNotExist_ThrowCustomerDoesNotFoundException" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="BankServiceTest.depositMoney_WhenAccountIdIsNull_ThrowsIllegalArgumentException" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="banking-system" />
       <extension name="coverage">
         <pattern>
@@ -210,7 +211,7 @@
       </extension>
       <option name="PACKAGE_NAME" value="com.projectone.bankingsystem.service" />
       <option name="MAIN_CLASS_NAME" value="com.projectone.bankingsystem.service.BankServiceTest" />
-      <option name="METHOD_NAME" value="getAccountByCustomerId_whenCustomerDoesNotExist_ThrowCustomerDoesNotFoundException" />
+      <option name="METHOD_NAME" value="depositMoney_WhenAccountIdIsNull_ThrowsIllegalArgumentException" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -263,18 +264,18 @@
     <list>
       <item itemvalue="JUnit.BankServiceTest.addBankAccount_IfSuccess_ReturnsDto" />
       <item itemvalue="JUnit.BankServiceTest.depositMoney_IfSuccess_Return_BankAccountResponseDto" />
-      <item itemvalue="JUnit.BankServiceTest.getAccountByCustomerId_whenCustomerDoesNotExist_ThrowCustomerDoesNotFoundException" />
+      <item itemvalue="JUnit.BankServiceTest.depositMoney_WhenAccountIdIsNull_ThrowsIllegalArgumentException" />
       <item itemvalue="JUnit.BankServiceTest.getBankAccountById_WhenAccountDoesNotExist_ThrowsException" />
       <item itemvalue="JUnit.BankServiceTest.getBankAccountById_WhenAccountExists_ReturnsDto" />
       <item itemvalue="Spring Boot.BankingSystemApplication" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.BankServiceTest.depositMoney_WhenAccountIdIsNull_ThrowsIllegalArgumentException" />
         <item itemvalue="JUnit.BankServiceTest.depositMoney_IfSuccess_Return_BankAccountResponseDto" />
         <item itemvalue="JUnit.BankServiceTest.addBankAccount_IfSuccess_ReturnsDto" />
         <item itemvalue="JUnit.BankServiceTest.getBankAccountById_WhenAccountDoesNotExist_ThrowsException" />
         <item itemvalue="JUnit.BankServiceTest.getBankAccountById_WhenAccountExists_ReturnsDto" />
-        <item itemvalue="JUnit.BankServiceTest.getAccountByCustomerId_whenCustomerDoesNotExist_ThrowCustomerDoesNotFoundException" />
       </list>
     </recent_temporary>
   </component>
@@ -298,21 +299,5 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/com/projectone/bankingsystem/service/BankAccountService.java</url>
-          <line>97</line>
-          <option name="timeStamp" value="1" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/com/projectone/bankingsystem/service/BankAccountService.java</url>
-          <line>108</line>
-          <option name="timeStamp" value="2" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
   </component>
 </project>
