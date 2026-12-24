@@ -14,6 +14,7 @@ import com.projectone.bankingsystem.repository.CustomerRepo;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
@@ -438,6 +439,56 @@ public class BankServiceTest {
 
        assertThrows(InvalidTransactionAmountException.class,() ->
               bankAccountService.deposit(depositAmount,1L) );
+
+    }
+
+
+    @ParameterizedTest
+    @CsvSource({"1,2,100",
+                "1,2,500",
+                "2,3,1000"})
+    void checkTestUsingCsvSource(Long fromId,Long toId,String amount)
+    {
+        BigDecimal money = new BigDecimal(amount);
+
+        BankAccount fromAccount = new BankAccount();
+        BankAccount toAccount = new BankAccount();
+
+        fromAccount.setId(fromId);
+        toAccount.setId(toId);
+        fromAccount.setBalance(new BigDecimal("1000"));
+        toAccount.setBalance(new BigDecimal("1000"));
+
+        when(bankAccountRepo.getBankAccountWithLock(fromId)).thenReturn(Optional.of(fromAccount));
+        when(bankAccountRepo.getBankAccountWithLock(toId)).thenReturn(Optional.of(toAccount));
+
+        TransferResponseDto dto = bankAccountService.transferMoney(fromId,toId,money);
+
+        assertEquals(fromId,dto.getFromAccountId());
+        assertEquals(toId,dto.getToAccountId());
+        assertEquals(fromAccount.getBalance(),new BigDecimal("1000").subtract(money));
+        assertEquals(toAccount.getBalance(),new BigDecimal("1000").add(money));
+        assertEquals(Status.SUCCESS,dto.getStatus());
+
+        ArgumentCaptor<Transaction> captor = ArgumentCaptor.forClass(Transaction.class);
+
+        verify(transactionService,times(2)).addTransaction(captor.capture());
+
+        List<Transaction> transactions = captor.getAllValues();
+
+
+        Transaction debt = transactions.getFirst();
+        Transaction cred = transactions.get(1);
+
+        assertEquals(TransactionType.TRANSFER_DEBIT,debt.getTransactionType());
+        assertEquals(TransactionType.TRANSFER_CREDIT,cred.getTransactionType());
+        assertEquals(money, debt.getAmount());
+        assertEquals(money, cred.getAmount());
+
+        assertEquals(fromAccount, debt.getAccount());
+        assertEquals(toAccount, cred.getAccount());
+
+
 
     }
 
