@@ -3,6 +3,7 @@ package com.projectone.bankingsystem.service;
 import com.projectone.bankingsystem.dto.CreateCustomerDto;
 import com.projectone.bankingsystem.dto.CustomerResponseDto;
 import com.projectone.bankingsystem.entity.Customer;
+import com.projectone.bankingsystem.exception.CustomerNotFoundException;
 import com.projectone.bankingsystem.exception.EmailAlreadyExistsException;
 import com.projectone.bankingsystem.repository.CustomerRepo;
 import org.junit.jupiter.api.Test;
@@ -90,6 +91,16 @@ public class CustomerServiceTest
 
 
     }
+
+    @Test
+    void getCustomerById_whenCustomerDoesNotExist_ThrowCustomerNotFoundException()
+    {
+        when(customerRepo.findById(1L)).thenReturn(Optional.empty());
+
+        assertThrows(CustomerNotFoundException.class,() ->
+                customerService.findCustomerById(1L));
+    }
+
 
 
 }
