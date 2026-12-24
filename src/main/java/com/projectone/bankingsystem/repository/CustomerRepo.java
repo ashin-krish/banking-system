@@ -13,10 +13,10 @@ public interface CustomerRepo extends JpaRepository<Customer,Long>
     @Query("select distinct c from Customer c left join fetch c.bankAccounts")
     List<Customer> getCustomerWithBankAccount();
 
-    @EntityGraph(attributePaths = {"bankAccounts" ,
+    /*@EntityGraph(attributePaths = {"bankAccounts" ,
             "bankAccounts.transactions"})
     Optional<Customer> getCustomerAndTransactionWithId(Long id);
-
+*/
     boolean existsByEmail(String email);
 
     boolean existsByEmailAndIdNot(String email, Long id);

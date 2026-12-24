@@ -2,9 +2,14 @@ package com.projectone.bankingsystem.service;
 
 import com.projectone.bankingsystem.dto.BankAccountResponseDto;
 import com.projectone.bankingsystem.entity.BankAccount;
+import com.projectone.bankingsystem.entity.Customer;
 import com.projectone.bankingsystem.enums.AccountType;
+import com.projectone.bankingsystem.exception.BankAccountNotFoundException;
+import com.projectone.bankingsystem.exception.CustomerNotFoundException;
+import com.projectone.bankingsystem.exception.InactiveCustomerException;
 import com.projectone.bankingsystem.mapper.BankAccountMapper;
 import com.projectone.bankingsystem.repository.BankAccountRepo;
+import com.projectone.bankingsystem.repository.CustomerRepo;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -12,24 +17,28 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.when;
 
-@ExtendWith((MockitoExtension.class))
-public class BankServiceTest
-{
+@ExtendWith(MockitoExtension.class)
+public class BankServiceTest {
     @Mock
     BankAccountRepo bankAccountRepo;
+
+    @Mock
+    CustomerRepo customerRepo;
 
     @InjectMocks
     BankAccountService bankAccountService;
 
+    @InjectMocks
+    CustomerService customerService;
+
     @Test
-    void testBankAccountById()
-    {
+    void getBankAccountById_WhenAccountExists_ReturnsDto() {
         BankAccount bankAccount = new BankAccount();
 
         bankAccount.setId(1L);
@@ -43,12 +52,76 @@ public class BankServiceTest
         BankAccountResponseDto dto = bankAccountService.getBankAccountById(1L);
 
         assertNotNull(dto);
-        assertEquals(1L,dto.getId());
-        assertEquals(new BigDecimal("1000"),dto.getBalance());
+        assertEquals(1L, dto.getId());
+        assertEquals(new BigDecimal("1000"), dto.getBalance());
 
     }
 
+    @Test
+    void getBankAccountById_WhenAccountDoesNotExist_ThrowsException() {
+        when(bankAccountRepo.findById(1L)).thenReturn(Optional.empty());
 
+
+        assertThrows(BankAccountNotFoundException.class, () -> bankAccountService.getBankAccountById(1L)
+        );
+
+    }
+
+    @Test
+    void addBankAccount_IfSuccess_ReturnsDto() {
+        BankAccount bankAccount = new BankAccount();
+
+        bankAccount.setAccountType(AccountType.SAVINGS);
+        bankAccount.setAccountNumber("Acc-009");
+        bankAccount.setBalance(new BigDecimal("1000"));
+        bankAccount.setId(1L);
+
+        Customer customer = new Customer("Ash", "krish", "ashin@gmail.com",
+                LocalDate.of(2024, 12, 18));
+
+        customer.setId(1L);
+
+        when(customerRepo.findById(1L)).thenReturn(Optional.of(customer));
+
+        when(bankAccountRepo.save(bankAccount)).thenReturn(bankAccount);
+
+        BankAccountResponseDto dto = bankAccountService.addBankAccount(1L, bankAccount);
+
+        assertNotNull(dto);
+        assertEquals(1L, dto.getId());
+        assertEquals("Acc-009", dto.getAccountNumber());
+        assertEquals(new BigDecimal("1000"), dto.getBalance());
+        assertEquals(AccountType.SAVINGS, dto.getAccountType());
+
+
+    }
+
+    @Test
+    void addBankAccount_WhenCustomerDoesNotExist_ThrowsCustomerNotFoundException() {
+        when(customerRepo.findById(1L)).thenReturn(Optional.empty());
+
+        BankAccount bankAccount = new BankAccount();
+
+        assertThrows(CustomerNotFoundException.class, () -> bankAccountService.addBankAccount(1L, bankAccount));
+
+    }
+
+    @Test
+   void addBankAccount_WhenCustomerIsInActive_ThrowsInActiveCustomerException()
+    {
+
+        Customer customer = new Customer();
+        BankAccount bankAccount = new BankAccount();
+
+        customer.setActive(false);
+        customer.setId(1L);
+        when(customerRepo.findById(1L)).thenReturn(Optional.of(customer));
+
+
+        assertThrows(InactiveCustomerException.class,() ->
+                bankAccountService.addBankAccount(1L,bankAccount));
+
+    }
 
 
 }

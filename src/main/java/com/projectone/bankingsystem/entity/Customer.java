@@ -16,6 +16,10 @@ public class Customer
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    public Customer() {
+
+    }
+
     public Long getId() {
         return id;
     }
@@ -145,4 +149,5 @@ public class Customer
         this.email = email;
         this.dob = dob;
     }
+
 }
