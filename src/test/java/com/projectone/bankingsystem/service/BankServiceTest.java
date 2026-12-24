@@ -15,6 +15,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
@@ -25,6 +26,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -445,8 +447,8 @@ public class BankServiceTest {
 
     @ParameterizedTest
     @CsvSource({"1,2,100",
-                "1,2,500",
-                "2,3,1000"})
+            "1,2,500",
+            "2,3,1000"})
     void checkTestUsingCsvSource(Long fromId,Long toId,String amount)
     {
         BigDecimal money = new BigDecimal(amount);
@@ -490,10 +492,35 @@ public class BankServiceTest {
 
 
 
+
     }
 
+    @ParameterizedTest
+    @MethodSource("provideAccount")
+    void testMethodSource(BankAccount account)
+    {
+        when(bankAccountRepo.findById(account.getId())).thenReturn(Optional.of(account));
+
+        BankAccountResponseDto dto = bankAccountService.getBankAccountById(account.getId());
+
+        assertEquals(dto.getId(),account.getId());
 
 
+    }
+
+   static Stream<BankAccount>  provideAccount()
+    {
+        BankAccount account1 = new BankAccount();
+        account1.setId(1L);
+        account1.setBalance(new BigDecimal("1000"));
+
+        BankAccount account2 = new BankAccount();
+        account2.setId(2L);
+        account2.setBalance(new BigDecimal("2000"));
+
+        return Stream.of(account1,account2);
+
+    }
 
 
 
