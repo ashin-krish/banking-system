@@ -219,6 +219,22 @@ public class BankServiceTest {
                 bankAccountService.deposit(new BigDecimal("-1"),1L));
     }
 
+    @Test
+    void withDrawMoney_IfSuccess_Return_BankResponseDto()
+    {
+     BankAccount bankAccount = new BankAccount();
+     bankAccount.setId(1L);
+     bankAccount.setBalance(new BigDecimal("1000"));
+
+     when(bankAccountRepo.getBankAccountWithLock(1L)).thenReturn(Optional.of(bankAccount));
+
+     BankAccountResponseDto dto = bankAccountService.withdraw(new BigDecimal("500"),1L);
+
+     assertNotNull(dto);
+     assertEquals(new BigDecimal("500"),dto.getBalance());
+    }
+
+
 
 
 }
