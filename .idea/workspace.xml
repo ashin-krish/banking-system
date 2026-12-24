@@ -6,7 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="f8774678-bafa-499a-a257-f8d039b21f92" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/projectone/bankingsystem/service/BankServiceTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/projectone/bankingsystem/service/BankServiceTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -60,61 +59,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="3.895714805098368E-85" />
-      <entry key="S2" value="7.902526072990586E-22" />
-      <entry key="S5" value="3.759190988170808E-9" />
-      <entry key="S10" value="7.186613607242636E-5" />
-      <entry key="S30" value="0.06398816874953182" />
-      <entry key="S60" value="0.44746312252352044" />
-      <entry key="M2" value="1.7868938878007532" />
-      <entry key="M5" value="8.03691205452252" />
-      <entry key="M10" value="19.293060753149764" />
-      <entry key="M15" value="28.155691496799946" />
-      <entry key="M30" value="47.070962497939874" />
-      <entry key="H1" value="78.04401305282606" />
-      <entry key="H2" value="153.05813809015962" />
-      <entry key="H4" value="342.73705748263586" />
-      <entry key="D1" value="2072.1212484147686" />
-      <entry key="W1" value="3695.2262125115753" />
+      <entry key="MS100" value="1.2264422744237296" />
+      <entry key="MS500" value="2.90357248365539" />
+      <entry key="S2" value="6.145679393672428" />
+      <entry key="S5" value="8.759542480944793" />
+      <entry key="S10" value="10.166050065690758" />
+      <entry key="S30" value="11.360593342538396" />
+      <entry key="S60" value="11.953194320990752" />
+      <entry key="M2" value="13.276670372638822" />
+      <entry key="M5" value="19.32142029052673" />
+      <entry key="M10" value="30.466598273002436" />
+      <entry key="M15" value="39.35689397633419" />
+      <entry key="M30" value="58.4065097825773" />
+      <entry key="H1" value="89.49511115530515" />
+      <entry key="H2" value="164.521754700116" />
+      <entry key="H4" value="354.13778626899955" />
+      <entry key="D1" value="2083.518186581662" />
+      <entry key="W1" value="3707.072585650085" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0000000000026816" />
-      <entry key="MS500" value="1.0048498601313953" />
-      <entry key="S2" value="1.2976492005219962" />
-      <entry key="S5" value="2.0895114700996693" />
-      <entry key="S10" value="3.327294624743364" />
-      <entry key="S30" value="5.689182367892632" />
-      <entry key="S60" value="7.3797767664683285" />
-      <entry key="M2" value="11.11843899883495" />
-      <entry key="M5" value="22.75772662357545" />
-      <entry key="M10" value="40.258233928187444" />
-      <entry key="M15" value="55.2573737369944" />
-      <entry key="M30" value="86.3191829438472" />
-      <entry key="H1" value="123.31228676484054" />
-      <entry key="H2" value="184.33714344275566" />
-      <entry key="H4" value="319.99253798042395" />
-      <entry key="D1" value="1331.8454201538186" />
-      <entry key="W1" value="2157.010871331951" />
+      <entry key="MS100" value="6.644176680365736E-110" />
+      <entry key="MS500" value="1.4675381870472436E-22" />
+      <entry key="S2" value="4.5110678796900125E-6" />
+      <entry key="S5" value="0.013692841559383549" />
+      <entry key="S10" value="0.26934918769417526" />
+      <entry key="S30" value="2.4610739260825003" />
+      <entry key="S60" value="4.853786024193688" />
+      <entry key="M2" value="9.01700932157143" />
+      <entry key="M5" value="20.928415866876083" />
+      <entry key="M10" value="38.60632472444373" />
+      <entry key="M15" value="53.73526563711142" />
+      <entry key="M30" value="85.12201603610994" />
+      <entry key="H1" value="122.45418766506862" />
+      <entry key="H2" value="183.6946459045005" />
+      <entry key="H4" value="319.434392524437" />
+      <entry key="D1" value="1331.457960962831" />
+      <entry key="W1" value="2156.9212150770504" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="6.76322982476139E-4" />
-      <entry key="MS500" value="0.23292295387320378" />
-      <entry key="S2" value="0.8633662625808068" />
-      <entry key="S5" value="1.690760397563795" />
-      <entry key="S10" value="2.9505438532858563" />
-      <entry key="S30" value="5.515469672407419" />
-      <entry key="S60" value="7.661587214650915" />
-      <entry key="M2" value="12.77646167484339" />
-      <entry key="M5" value="30.69012673581442" />
-      <entry key="M10" value="59.453623791667205" />
-      <entry key="M15" value="83.31972087224835" />
-      <entry key="M30" value="133.3124557949024" />
-      <entry key="H1" value="201.29732924824216" />
-      <entry key="H2" value="337.3487135132177" />
-      <entry key="H4" value="662.6876000742936" />
-      <entry key="D1" value="3403.937667975693" />
-      <entry key="W1" value="5852.230435974755" />
+      <entry key="MS100" value="1.1722292213314345" />
+      <entry key="MS500" value="2.8764151361222856" />
+      <entry key="S2" value="6.1264986806921655" />
+      <entry key="S5" value="8.75649512050221" />
+      <entry key="S10" value="10.39583542262317" />
+      <entry key="S30" value="13.7152356942019" />
+      <entry key="S60" value="16.696141658626182" />
+      <entry key="M2" value="22.188200476326426" />
+      <entry key="M5" value="40.1533336353414" />
+      <entry key="M10" value="68.9790631860038" />
+      <entry key="M15" value="93.0012552041221" />
+      <entry key="M30" value="143.45184790763756" />
+      <entry key="H1" value="211.89070571317853" />
+      <entry key="H2" value="348.16997843943903" />
+      <entry key="H4" value="673.5302484253921" />
+      <entry key="D1" value="3414.9471540166132" />
+      <entry key="W1" value="5863.987152938708" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -128,6 +127,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "JUnit.All in banking-system.executor": "Run",
     "JUnit.BankServiceTest.addBankAccount_IfSuccess_ReturnsDto.executor": "Run",
     "JUnit.BankServiceTest.addBankAccount_WhenCustomerDoesNotExist_ThrowsCustomerNotFoundException.executor": "Run",
     "JUnit.BankServiceTest.addBankAccount_WhenCustomerIsInActive_ThrowsInActiveCustomerException.executor": "Run",
@@ -187,7 +187,22 @@
     ]
   }
 }]]></component>
-  <component name="RunManager" selected="JUnit.BankServiceTest.checkTestUsingCsvSource">
+  <component name="RunManager" selected="JUnit.All in banking-system">
+    <configuration name="All in banking-system" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="banking-system" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="MAIN_CLASS_NAME" value="" />
+      <option name="METHOD_NAME" value="" />
+      <option name="TEST_OBJECT" value="package" />
+      <envs>
+        <env name="DB_USERNAME" value="root" />
+        <env name="DB_PASSWORD" value="Ak@Briyani#17!@Mandi" />
+        <env name="DB_URL" value="jdbc:mysql://localhost:3306/banking_db" />
+      </envs>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="BankServiceTest.checkTestUsingCsvSource" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="banking-system" />
       <extension name="coverage">
@@ -252,22 +267,6 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="BankServiceTest.transferMoney_WhenAmountIsHigherThanBalance_throwsInsufficientBalance" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="banking-system" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="com.projectone.bankingsystem.service.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="com.projectone.bankingsystem.service" />
-      <option name="MAIN_CLASS_NAME" value="com.projectone.bankingsystem.service.BankServiceTest" />
-      <option name="METHOD_NAME" value="transferMoney_WhenAmountIsHigherThanBalance_throwsInsufficientBalance" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <configuration name="BankingSystemApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <envs>
         <env name="DB_USERNAME" value="root" />
@@ -281,20 +280,20 @@
       </method>
     </configuration>
     <list>
+      <item itemvalue="JUnit.All in banking-system" />
       <item itemvalue="JUnit.BankServiceTest.checkTestUsingCsvSource" />
       <item itemvalue="JUnit.BankServiceTest.getBankAccountById_WhenRepositoryThrowsException_ThrowsRuntimeException" />
       <item itemvalue="JUnit.BankServiceTest.testDeposit" />
       <item itemvalue="JUnit.BankServiceTest.transferMoney_IfSuccess_return_BankResponseDto" />
-      <item itemvalue="JUnit.BankServiceTest.transferMoney_WhenAmountIsHigherThanBalance_throwsInsufficientBalance" />
       <item itemvalue="Spring Boot.BankingSystemApplication" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.All in banking-system" />
         <item itemvalue="JUnit.BankServiceTest.checkTestUsingCsvSource" />
         <item itemvalue="JUnit.BankServiceTest.testDeposit" />
         <item itemvalue="JUnit.BankServiceTest.getBankAccountById_WhenRepositoryThrowsException_ThrowsRuntimeException" />
         <item itemvalue="JUnit.BankServiceTest.transferMoney_IfSuccess_return_BankResponseDto" />
-        <item itemvalue="JUnit.BankServiceTest.transferMoney_WhenAmountIsHigherThanBalance_throwsInsufficientBalance" />
       </list>
     </recent_temporary>
   </component>
