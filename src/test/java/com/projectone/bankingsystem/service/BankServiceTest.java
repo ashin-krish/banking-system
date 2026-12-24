@@ -3,12 +3,14 @@ package com.projectone.bankingsystem.service;
 import com.projectone.bankingsystem.dto.BankAccountResponseDto;
 import com.projectone.bankingsystem.entity.BankAccount;
 import com.projectone.bankingsystem.entity.Customer;
+import com.projectone.bankingsystem.entity.Transaction;
 import com.projectone.bankingsystem.enums.AccountType;
 import com.projectone.bankingsystem.exception.BankAccountNotFoundException;
 import com.projectone.bankingsystem.exception.CustomerNotFoundException;
 import com.projectone.bankingsystem.exception.InactiveCustomerException;
 import com.projectone.bankingsystem.repository.BankAccountRepo;
 import com.projectone.bankingsystem.repository.CustomerRepo;
+import com.projectone.bankingsystem.repository.TransactionRepo;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -21,6 +23,8 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -31,11 +35,16 @@ public class BankServiceTest {
     @Mock
     CustomerRepo customerRepo;
 
+    @Mock
+    TransactionService transactionService;
+
+
     @InjectMocks
     BankAccountService bankAccountService;
 
     @InjectMocks
     CustomerService customerService;
+
 
     @Test
     void getBankAccountById_WhenAccountExists_ReturnsDto() {
@@ -124,7 +133,7 @@ public class BankServiceTest {
     }
 
     @Test
-    void getAllAccountByCustomerId_IfSuccess_Return_ListOfBankAccounts()
+    void getAllAccountByCustomerId_IfSuccess_Return_ListOfBankAccountResponseDto()
     {
         Customer customer = new Customer();
 
@@ -168,6 +177,22 @@ public class BankServiceTest {
     }
 
 
+    @Test
+    void depositMoney_IfSuccess_Return_BankAccountResponseDto()
+    {
+        BankAccount bankAccount = new BankAccount();
+        bankAccount.setBalance(new BigDecimal("1000"));
+        bankAccount.setId(1L);
+
+        when(bankAccountRepo.getBankAccountWithLock(1L)).thenReturn(Optional.of(bankAccount));
+
+        BankAccountResponseDto dto = bankAccountService.deposit(new BigDecimal("1000"),1L);
+
+        assertNotNull(dto);
+        assertEquals(new BigDecimal("2000"),dto.getBalance());
+        verify(transactionService).addTransaction(any(Transaction.class));
+
+    }
 
 
 
