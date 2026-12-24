@@ -293,6 +293,23 @@ public class BankServiceTest {
 
     }
 
+    @Test
+    void transferMoney_WhenFromAccountIdIsNull_ThrowsIllegalArgumentException()
+    {
+
+        assertThrows(IllegalArgumentException.class,() ->
+                bankAccountService.transferMoney(null,2L,new BigDecimal("678")));
+
+    }
+
+    @Test
+    void transferMoney_WhenToAccountIdIsNull_ThrowsIllegalArgumentException()
+    {
+
+        assertThrows(IllegalArgumentException.class,() ->
+                bankAccountService.transferMoney(2L,null,new BigDecimal("678")));
+
+    }
 
 
 
