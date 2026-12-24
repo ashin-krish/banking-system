@@ -7,11 +7,15 @@ import com.projectone.bankingsystem.entity.Customer;
 import com.projectone.bankingsystem.entity.Transaction;
 import com.projectone.bankingsystem.enums.AccountType;
 import com.projectone.bankingsystem.enums.Status;
+import com.projectone.bankingsystem.enums.TransactionType;
 import com.projectone.bankingsystem.exception.*;
 import com.projectone.bankingsystem.repository.BankAccountRepo;
 import com.projectone.bankingsystem.repository.CustomerRepo;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -280,6 +284,8 @@ public class BankServiceTest {
 
         assertThrows(InsufficientBalanceException.class,() ->
                 bankAccountService.withdraw(new BigDecimal("20000"),1L));
+        verify(transactionService, never())
+                .addTransaction(any(Transaction.class));
     }
 
 
@@ -386,6 +392,8 @@ public class BankServiceTest {
         toAccount.setId(2L);
         toAccount.setBalance(new BigDecimal("1000"));
 
+        ArgumentCaptor<Transaction> captor = ArgumentCaptor.forClass(Transaction.class);
+
         when(bankAccountRepo.getBankAccountWithLock(1L)).thenReturn(Optional.of(fromAccount));
         when(bankAccountRepo.getBankAccountWithLock(2L)).thenReturn(Optional.of(toAccount));
 
@@ -398,9 +406,40 @@ public class BankServiceTest {
         assertEquals(Status.SUCCESS,dto.getStatus());
         assertEquals(new BigDecimal("500"), fromAccount.getBalance());
         assertEquals(new BigDecimal("1500"), toAccount.getBalance());
-        verify(transactionService,times(2)).addTransaction(any(Transaction.class));
+        verify(transactionService,times(2)).addTransaction(captor.capture());
+
+        List<Transaction> transactions = captor.getAllValues();
+
+        Transaction debitTransaction = transactions.getFirst();
+        Transaction creditTransaction = transactions.get(1);
+
+        assertEquals(TransactionType.TRANSFER_DEBIT,debitTransaction.getTransactionType());
+        assertEquals(TransactionType.TRANSFER_CREDIT,creditTransaction.getTransactionType());
+        assertEquals(new BigDecimal("500"),debitTransaction.getAmount());
+        assertEquals(new BigDecimal("500"),creditTransaction.getAmount());
+
+
     }
 
+
+    @Test
+    void getBankAccountById_WhenRepositoryThrowsException_ThrowsRuntimeException()
+    {
+        when(bankAccountRepo.findById(1L)).thenThrow(new RuntimeException("Database Connection Failure"));
+
+        assertThrows(RuntimeException.class,() ->bankAccountService.getBankAccountById(1L));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"0","-1","-90"})
+    void testDeposit(String amount)
+    {
+       BigDecimal depositAmount = new BigDecimal(amount);
+
+       assertThrows(InvalidTransactionAmountException.class,() ->
+              bankAccountService.deposit(depositAmount,1L) );
+
+    }
 
 
 
