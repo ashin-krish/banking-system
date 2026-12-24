@@ -5,10 +5,7 @@ import com.projectone.bankingsystem.entity.BankAccount;
 import com.projectone.bankingsystem.entity.Customer;
 import com.projectone.bankingsystem.entity.Transaction;
 import com.projectone.bankingsystem.enums.AccountType;
-import com.projectone.bankingsystem.exception.BankAccountNotFoundException;
-import com.projectone.bankingsystem.exception.CustomerNotFoundException;
-import com.projectone.bankingsystem.exception.InactiveCustomerException;
-import com.projectone.bankingsystem.exception.InvalidTransactionAmountException;
+import com.projectone.bankingsystem.exception.*;
 import com.projectone.bankingsystem.repository.BankAccountRepo;
 import com.projectone.bankingsystem.repository.CustomerRepo;
 import org.junit.jupiter.api.Test;
@@ -256,6 +253,20 @@ public class BankServiceTest {
     {
         assertThrows(InvalidTransactionAmountException.class,() ->
                 bankAccountService.withdraw(new BigDecimal("-1"),1L));
+    }
+
+    @Test
+    void withDrawn_WhenAmountIsHigherThanBalance_throwsInsufficientBalance()
+    {
+        BankAccount bankAccount = new BankAccount();
+
+        bankAccount.setBalance(new BigDecimal("1000"));
+        bankAccount.setId(1L);
+
+        when(bankAccountRepo.getBankAccountWithLock(1L)).thenReturn(Optional.of(bankAccount));
+
+        assertThrows(InsufficientBalanceException.class,() ->
+                bankAccountService.withdraw(new BigDecimal("20000"),1L));
     }
 
 
