@@ -251,6 +251,15 @@ public class BankServiceTest {
 
     }
 
+    @Test
+    void withDrawMoney_WhenAmountIsNegative_ThrowsInvalidTransactionException()
+    {
+        assertThrows(InvalidTransactionAmountException.class,() ->
+                bankAccountService.withdraw(new BigDecimal("-1"),1L));
+    }
+
+
+
 
 
 
