@@ -156,6 +156,19 @@ public class BankServiceTest {
 
     }
 
+    @Test
+    void getAccountByCustomerId_whenCustomerDoesNotExist_ThrowCustomerDoesNotFoundException()
+    {
+
+        when(customerRepo.findById(1L)).thenReturn(Optional.empty());
+
+        assertThrows(CustomerNotFoundException.class,() ->
+                bankAccountService.getAccountsByCustomerId(1L));
+
+    }
+
+
+
 
 
 }
