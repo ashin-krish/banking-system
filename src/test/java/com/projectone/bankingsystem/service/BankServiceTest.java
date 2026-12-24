@@ -8,6 +8,7 @@ import com.projectone.bankingsystem.enums.AccountType;
 import com.projectone.bankingsystem.exception.BankAccountNotFoundException;
 import com.projectone.bankingsystem.exception.CustomerNotFoundException;
 import com.projectone.bankingsystem.exception.InactiveCustomerException;
+import com.projectone.bankingsystem.exception.InvalidTransactionAmountException;
 import com.projectone.bankingsystem.repository.BankAccountRepo;
 import com.projectone.bankingsystem.repository.CustomerRepo;
 import org.junit.jupiter.api.Test;
@@ -206,9 +207,16 @@ public class BankServiceTest {
     @Test
     void depositMoney_whenAmountIsNull_ThrowsInvalidTransactionException()
     {
-        assertThrows(IllegalArgumentException.class,() ->
+        assertThrows(InvalidTransactionAmountException.class,() ->
                 bankAccountService.deposit(null,1L));
 
+    }
+
+    @Test
+    void depositMoney_WhenAmountIsNegative_ThrowsInvalidTransactionException()
+    {
+        assertThrows(InvalidTransactionAmountException.class,() ->
+                bankAccountService.deposit(new BigDecimal("-1"),1L));
     }
 
 

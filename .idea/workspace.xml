@@ -5,7 +5,6 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f8774678-bafa-499a-a257-f8d039b21f92" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/com/projectone/bankingsystem/service/BankServiceTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/projectone/bankingsystem/service/BankServiceTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -60,61 +59,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="3.677931822797255E-71" />
-      <entry key="S2" value="2.4626414417979272E-18" />
-      <entry key="S5" value="9.077722718320291E-8" />
-      <entry key="S10" value="3.1801214056423723E-4" />
-      <entry key="S30" value="0.09914359966684747" />
-      <entry key="S60" value="0.5955900275450499" />
-      <entry key="M2" value="1.9544881914840668" />
-      <entry key="M5" value="5.623373902899683" />
-      <entry key="M10" value="11.551892410111632" />
-      <entry key="M15" value="17.83044392820745" />
-      <entry key="M30" value="40.28962668310685" />
-      <entry key="H1" value="86.12725684316212" />
-      <entry key="H2" value="171.48342004317686" />
-      <entry key="H4" value="373.5803730471394" />
-      <entry key="D1" value="2011.647930564568" />
-      <entry key="W1" value="3257.9611961905307" />
+      <entry key="MS100" value="3.8222043186597776E-61" />
+      <entry key="MS500" value="2.5060705939184365E-12" />
+      <entry key="S2" value="0.0067496305049477" />
+      <entry key="S5" value="0.784614697965863" />
+      <entry key="S10" value="4.458823560306981" />
+      <entry key="S30" value="15.5339761417555" />
+      <entry key="S60" value="21.68814897717297" />
+      <entry key="M2" value="26.20943726521158" />
+      <entry key="M5" value="31.739135637535135" />
+      <entry key="M10" value="38.2250193653011" />
+      <entry key="M15" value="44.58455151707719" />
+      <entry key="M30" value="66.63571988142486" />
+      <entry key="H1" value="112.17409908266087" />
+      <entry key="H2" value="197.5826062675146" />
+      <entry key="H4" value="399.1725912492118" />
+      <entry key="D1" value="2037.9022860604866" />
+      <entry key="W1" value="3288.6311630648465" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000000040499752" />
-      <entry key="S2" value="1.0108189952252655" />
-      <entry key="S5" value="1.2408139706983656" />
-      <entry key="S10" value="1.6907795976244997" />
-      <entry key="S30" value="2.5850353713249534" />
-      <entry key="S60" value="3.9817993770953226" />
-      <entry key="M2" value="7.286675661214403" />
-      <entry key="M5" value="13.952199622777588" />
-      <entry key="M10" value="22.38968263898869" />
-      <entry key="M15" value="31.443421545147526" />
-      <entry key="M30" value="57.40418304378862" />
-      <entry key="H1" value="101.6083593828315" />
-      <entry key="H2" value="178.35422586444642" />
-      <entry key="H4" value="327.21740573344323" />
-      <entry key="D1" value="1224.1467711860248" />
-      <entry key="W1" value="1820.7983006367233" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000000001171845" />
+      <entry key="S5" value="1.0001065486548506" />
+      <entry key="S10" value="1.0103223103895813" />
+      <entry key="S30" value="1.2249471504135716" />
+      <entry key="S60" value="1.6460394686959823" />
+      <entry key="M2" value="3.0937027034697544" />
+      <entry key="M5" value="9.117789039592173" />
+      <entry key="M10" value="18.2708032594352" />
+      <entry key="M15" value="27.50830820878541" />
+      <entry key="M30" value="53.845458088348565" />
+      <entry key="H1" value="98.77337689879855" />
+      <entry key="H2" value="176.2936981096914" />
+      <entry key="H4" value="325.63291572024434" />
+      <entry key="D1" value="1224.6522503482204" />
+      <entry key="W1" value="1824.0551691819308" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="3.1026407609985654E-7" />
-      <entry key="MS500" value="0.04992824530200961" />
-      <entry key="S2" value="0.4779370890085835" />
-      <entry key="S5" value="0.9049575221855252" />
-      <entry key="S10" value="1.4191090374594997" />
-      <entry key="S30" value="2.5080103437454815" />
-      <entry key="S60" value="4.417738093303835" />
-      <entry key="M2" value="9.091995070833539" />
-      <entry key="M5" value="19.468497999245304" />
-      <entry key="M10" value="33.86226856460589" />
-      <entry key="M15" value="49.20338450366226" />
-      <entry key="M30" value="97.63264138787376" />
-      <entry key="H1" value="187.6807652409011" />
-      <entry key="H2" value="349.787255172722" />
-      <entry key="H4" value="700.7514462327582" />
-      <entry key="D1" value="3235.7678268884724" />
-      <entry key="W1" value="5078.753866426629" />
+      <entry key="MS100" value="4.361141220799689E-18" />
+      <entry key="MS500" value="3.37225209548569E-4" />
+      <entry key="S2" value="0.14224440495639792" />
+      <entry key="S5" value="1.233356249807662" />
+      <entry key="S10" value="5.135175650651746" />
+      <entry key="S30" value="16.618082705925143" />
+      <entry key="S60" value="23.24903649669863" />
+      <entry key="M2" value="29.23517352804805" />
+      <entry key="M5" value="40.786459471515236" />
+      <entry key="M10" value="56.43055070532688" />
+      <entry key="M15" value="72.03055083662461" />
+      <entry key="M30" value="120.4233410483262" />
+      <entry key="H1" value="210.89396927901166" />
+      <entry key="H2" value="373.82645708369006" />
+      <entry key="H4" value="724.7593820503482" />
+      <entry key="D1" value="3262.5276412745266" />
+      <entry key="W1" value="5112.680690292041" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -133,6 +132,7 @@
     "JUnit.BankServiceTest.addBankAccount_WhenCustomerIsInActive_ThrowsInActiveCustomerException.executor": "Run",
     "JUnit.BankServiceTest.depositMoney_IfSuccess_Return_BankAccountResponseDto.executor": "Run",
     "JUnit.BankServiceTest.depositMoney_WhenAccountIdIsNull_ThrowsIllegalArgumentException.executor": "Run",
+    "JUnit.BankServiceTest.depositMoney_whenAmountIsNull_ThrowsInvalidTransactionException.executor": "Run",
     "JUnit.BankServiceTest.getAccountByCustomerId_whenCustomerDoesNotExist_ThrowCustomerDoesNotFoundException.executor": "Run",
     "JUnit.BankServiceTest.getAllAccountByCustomerId_IfSuccess_Return_ListOfBankAccounts.executor": "Run",
     "JUnit.BankServiceTest.getBankAccountById_WhenAccountDoesNotExist_ThrowsException.executor": "Run",
@@ -168,7 +168,7 @@
     ]
   }
 }]]></component>
-  <component name="RunManager" selected="JUnit.BankServiceTest.depositMoney_WhenAccountIdIsNull_ThrowsIllegalArgumentException">
+  <component name="RunManager" selected="JUnit.BankServiceTest.depositMoney_WhenAmountIsNegative_ThrowsInvalidTransactionException">
     <configuration name="BankServiceTest.addBankAccount_IfSuccess_ReturnsDto" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="banking-system" />
       <extension name="coverage">
@@ -217,7 +217,7 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="BankServiceTest.getBankAccountById_WhenAccountDoesNotExist_ThrowsException" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="BankServiceTest.depositMoney_WhenAmountIsNegative_ThrowsInvalidTransactionException" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="banking-system" />
       <extension name="coverage">
         <pattern>
@@ -227,13 +227,13 @@
       </extension>
       <option name="PACKAGE_NAME" value="com.projectone.bankingsystem.service" />
       <option name="MAIN_CLASS_NAME" value="com.projectone.bankingsystem.service.BankServiceTest" />
-      <option name="METHOD_NAME" value="getBankAccountById_WhenAccountDoesNotExist_ThrowsException" />
+      <option name="METHOD_NAME" value="depositMoney_WhenAmountIsNegative_ThrowsInvalidTransactionException" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="BankServiceTest.getBankAccountById_WhenAccountExists_ReturnsDto" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="BankServiceTest.depositMoney_whenAmountIsNull_ThrowsInvalidTransactionException" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="banking-system" />
       <extension name="coverage">
         <pattern>
@@ -243,7 +243,7 @@
       </extension>
       <option name="PACKAGE_NAME" value="com.projectone.bankingsystem.service" />
       <option name="MAIN_CLASS_NAME" value="com.projectone.bankingsystem.service.BankServiceTest" />
-      <option name="METHOD_NAME" value="getBankAccountById_WhenAccountExists_ReturnsDto" />
+      <option name="METHOD_NAME" value="depositMoney_whenAmountIsNull_ThrowsInvalidTransactionException" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -265,17 +265,17 @@
       <item itemvalue="JUnit.BankServiceTest.addBankAccount_IfSuccess_ReturnsDto" />
       <item itemvalue="JUnit.BankServiceTest.depositMoney_IfSuccess_Return_BankAccountResponseDto" />
       <item itemvalue="JUnit.BankServiceTest.depositMoney_WhenAccountIdIsNull_ThrowsIllegalArgumentException" />
-      <item itemvalue="JUnit.BankServiceTest.getBankAccountById_WhenAccountDoesNotExist_ThrowsException" />
-      <item itemvalue="JUnit.BankServiceTest.getBankAccountById_WhenAccountExists_ReturnsDto" />
+      <item itemvalue="JUnit.BankServiceTest.depositMoney_WhenAmountIsNegative_ThrowsInvalidTransactionException" />
+      <item itemvalue="JUnit.BankServiceTest.depositMoney_whenAmountIsNull_ThrowsInvalidTransactionException" />
       <item itemvalue="Spring Boot.BankingSystemApplication" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.BankServiceTest.depositMoney_WhenAmountIsNegative_ThrowsInvalidTransactionException" />
+        <item itemvalue="JUnit.BankServiceTest.depositMoney_whenAmountIsNull_ThrowsInvalidTransactionException" />
         <item itemvalue="JUnit.BankServiceTest.depositMoney_WhenAccountIdIsNull_ThrowsIllegalArgumentException" />
         <item itemvalue="JUnit.BankServiceTest.depositMoney_IfSuccess_Return_BankAccountResponseDto" />
         <item itemvalue="JUnit.BankServiceTest.addBankAccount_IfSuccess_ReturnsDto" />
-        <item itemvalue="JUnit.BankServiceTest.getBankAccountById_WhenAccountDoesNotExist_ThrowsException" />
-        <item itemvalue="JUnit.BankServiceTest.getBankAccountById_WhenAccountExists_ReturnsDto" />
       </list>
     </recent_temporary>
   </component>
