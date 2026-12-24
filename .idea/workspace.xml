@@ -6,8 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="f8774678-bafa-499a-a257-f8d039b21f92" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/projectone/bankingsystem/entity/Customer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/projectone/bankingsystem/entity/Customer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/projectone/bankingsystem/repository/CustomerRepo.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/projectone/bankingsystem/repository/CustomerRepo.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/com/projectone/bankingsystem/service/BankServiceTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/projectone/bankingsystem/service/BankServiceTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -62,61 +60,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000000000000007" />
-      <entry key="S5" value="1.000000900107095" />
-      <entry key="S10" value="1.0009487397405668" />
-      <entry key="S30" value="1.0983351613010537" />
-      <entry key="S60" value="1.3297092885515482" />
-      <entry key="M2" value="1.8496405907861948" />
-      <entry key="M5" value="4.310711921184583" />
-      <entry key="M10" value="10.383229038120895" />
-      <entry key="M15" value="17.565190515808204" />
-      <entry key="M30" value="39.34114439518675" />
-      <entry key="H1" value="76.95699968166147" />
-      <entry key="H2" value="162.02220487840117" />
-      <entry key="H4" value="395.06563083018574" />
-      <entry key="D1" value="2006.3350325462695" />
-      <entry key="W1" value="3095.0245762804034" />
+      <entry key="MS100" value="1.4025486187522547" />
+      <entry key="MS500" value="3.1922812650305903" />
+      <entry key="S2" value="4.414489169125023" />
+      <entry key="S5" value="4.75224990438984" />
+      <entry key="S10" value="4.873737946267294" />
+      <entry key="S30" value="4.957370113795124" />
+      <entry key="S60" value="4.979568225712562" />
+      <entry key="M2" value="5.044121529919506" />
+      <entry key="M5" value="6.008850728563231" />
+      <entry key="M10" value="8.337332636781674" />
+      <entry key="M15" value="10.50517039628267" />
+      <entry key="M30" value="19.08897885905913" />
+      <entry key="H1" value="46.320626480342845" />
+      <entry key="H2" value="119.63098906423471" />
+      <entry key="H4" value="328.19176976796376" />
+      <entry key="D1" value="1950.7353241486317" />
+      <entry key="W1" value="3120.5809966241986" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="6.446704688105858E-20" />
-      <entry key="MS500" value="1.4533108899702653E-4" />
-      <entry key="S2" value="0.12989588584593387" />
-      <entry key="S5" value="0.6229162893871105" />
-      <entry key="S10" value="1.1108209237292055" />
-      <entry key="S30" value="2.432288474825535" />
-      <entry key="S60" value="4.442900101598089" />
-      <entry key="M2" value="7.835220171413765" />
-      <entry key="M5" value="16.426771698443023" />
-      <entry key="M10" value="31.15534196701898" />
-      <entry key="M15" value="46.198733557093945" />
-      <entry key="M30" value="81.89520075589562" />
-      <entry key="H1" value="123.44274545907186" />
-      <entry key="H2" value="186.56874888212434" />
-      <entry key="H4" value="331.96577030634637" />
-      <entry key="D1" value="1164.6038721118277" />
-      <entry key="W1" value="1667.7058815094713" />
+      <entry key="MS100" value="1.0992645457346385E-76" />
+      <entry key="MS500" value="6.912051823480812E-16" />
+      <entry key="S2" value="2.425597683193732E-4" />
+      <entry key="S5" value="0.05360729681630699" />
+      <entry key="S10" value="0.32699891049287233" />
+      <entry key="S30" value="1.273805520687606" />
+      <entry key="S60" value="2.5000676830021415" />
+      <entry key="M2" value="4.299543321497819" />
+      <entry key="M5" value="9.005503241712514" />
+      <entry key="M10" value="16.84107860187502" />
+      <entry key="M15" value="23.079718230166623" />
+      <entry key="M30" value="39.86564801488222" />
+      <entry key="H1" value="77.01683308152184" />
+      <entry key="H2" value="147.364915919649" />
+      <entry key="H4" value="293.85460168455677" />
+      <entry key="D1" value="1160.1117096381772" />
+      <entry key="W1" value="1711.0974279673549" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="3.662370161358478E-17" />
-      <entry key="MS500" value="5.234651668109501E-4" />
-      <entry key="S2" value="0.21724567496732394" />
-      <entry key="S5" value="0.9596570389456227" />
-      <entry key="S10" value="1.677710529580855" />
-      <entry key="S30" value="3.3268277548627765" />
-      <entry key="S60" value="5.630516155496692" />
-      <entry key="M2" value="9.561685615746358" />
-      <entry key="M5" value="20.609205430048178" />
-      <entry key="M10" value="41.41104659745039" />
-      <entry key="M15" value="63.63686520869627" />
-      <entry key="M30" value="121.1216237751568" />
-      <entry key="H1" value="200.31246799261115" />
-      <entry key="H2" value="348.52775972812987" />
-      <entry key="H4" value="726.9807231375222" />
-      <entry key="D1" value="3170.9131982961935" />
-      <entry key="W1" value="4762.725289506726" />
+      <entry key="MS100" value="1.321253177550059" />
+      <entry key="MS500" value="3.150601050739789" />
+      <entry key="S2" value="4.3997630553809985" />
+      <entry key="S5" value="4.786185319356608" />
+      <entry key="S10" value="5.151525352994135" />
+      <entry key="S30" value="6.157926580608242" />
+      <entry key="S60" value="7.39290124240424" />
+      <entry key="M2" value="9.260295466794016" />
+      <entry key="M5" value="14.943129837408394" />
+      <entry key="M10" value="25.115982754483795" />
+      <entry key="M15" value="33.530282479316384" />
+      <entry key="M30" value="58.90870648707983" />
+      <entry key="H1" value="123.29057353852875" />
+      <entry key="H2" value="266.9499147899146" />
+      <entry key="H4" value="622.0028409476438" />
+      <entry key="D1" value="3110.8214890299246" />
+      <entry key="W1" value="4831.673128135114" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -128,40 +126,91 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;JUnit.BankingSystemApplicationTests.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
-    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
-    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
-    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;Spring Boot.BankingSystemApplication.executor&quot;: &quot;Run&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;D:/banking-system&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.keymap&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "JUnit.BankServiceTest.addBankAccount_WhenCustomerDoesNotExist_ThrowsCustomerNotFoundException.executor": "Run",
+    "JUnit.BankServiceTest.addBankAccount_WhenCustomerIsInActive_ThrowsInActiveCustomerException.executor": "Run",
+    "JUnit.BankServiceTest.getAllAccountByCustomerId_IfSuccess_Return_ListOfBankAccounts.executor": "Run",
+    "JUnit.BankingSystemApplicationTests.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Spring Boot.BankingSystemApplication.executor": "Run",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "main",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "D:/banking-system",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.keymap",
+    "to.speed.mode.migration.done": "true"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;DatabaseDriversLRU&quot;: [
-      &quot;mysql&quot;
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "mysql"
     ]
   }
-}</component>
-  <component name="RunManager" selected="JUnit.BankingSystemApplicationTests">
+}]]></component>
+  <component name="RunManager" selected="JUnit.BankServiceTest.getAllAccountByCustomerId_IfSuccess_Return_ListOfBankAccounts">
+    <configuration name="BankServiceTest.addBankAccount_WhenCustomerDoesNotExist_ThrowsCustomerNotFoundException" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="banking-system" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.projectone.bankingsystem.service.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.projectone.bankingsystem.service" />
+      <option name="MAIN_CLASS_NAME" value="com.projectone.bankingsystem.service.BankServiceTest" />
+      <option name="METHOD_NAME" value="addBankAccount_WhenCustomerDoesNotExist_ThrowsCustomerNotFoundException" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="BankServiceTest.addBankAccount_WhenCustomerIsInActive_ThrowsInActiveCustomerException" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="banking-system" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.projectone.bankingsystem.service.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.projectone.bankingsystem.service" />
+      <option name="MAIN_CLASS_NAME" value="com.projectone.bankingsystem.service.BankServiceTest" />
+      <option name="METHOD_NAME" value="addBankAccount_WhenCustomerIsInActive_ThrowsInActiveCustomerException" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="BankServiceTest.getAllAccountByCustomerId_IfSuccess_Return_ListOfBankAccounts" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="banking-system" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.projectone.bankingsystem.service.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.projectone.bankingsystem.service" />
+      <option name="MAIN_CLASS_NAME" value="com.projectone.bankingsystem.service.BankServiceTest" />
+      <option name="METHOD_NAME" value="getAllAccountByCustomerId_IfSuccess_Return_ListOfBankAccounts" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="BankingSystemApplicationTests" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="banking-system" />
       <extension name="coverage">
@@ -196,11 +245,17 @@
       </method>
     </configuration>
     <list>
+      <item itemvalue="JUnit.BankServiceTest.addBankAccount_WhenCustomerDoesNotExist_ThrowsCustomerNotFoundException" />
+      <item itemvalue="JUnit.BankServiceTest.addBankAccount_WhenCustomerIsInActive_ThrowsInActiveCustomerException" />
+      <item itemvalue="JUnit.BankServiceTest.getAllAccountByCustomerId_IfSuccess_Return_ListOfBankAccounts" />
       <item itemvalue="JUnit.BankingSystemApplicationTests" />
       <item itemvalue="Spring Boot.BankingSystemApplication" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.BankServiceTest.getAllAccountByCustomerId_IfSuccess_Return_ListOfBankAccounts" />
+        <item itemvalue="JUnit.BankServiceTest.addBankAccount_WhenCustomerDoesNotExist_ThrowsCustomerNotFoundException" />
+        <item itemvalue="JUnit.BankServiceTest.addBankAccount_WhenCustomerIsInActive_ThrowsInActiveCustomerException" />
         <item itemvalue="JUnit.BankingSystemApplicationTests" />
       </list>
     </recent_temporary>

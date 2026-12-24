@@ -7,7 +7,6 @@ import com.projectone.bankingsystem.enums.AccountType;
 import com.projectone.bankingsystem.exception.BankAccountNotFoundException;
 import com.projectone.bankingsystem.exception.CustomerNotFoundException;
 import com.projectone.bankingsystem.exception.InactiveCustomerException;
-import com.projectone.bankingsystem.mapper.BankAccountMapper;
 import com.projectone.bankingsystem.repository.BankAccountRepo;
 import com.projectone.bankingsystem.repository.CustomerRepo;
 import org.junit.jupiter.api.Test;
@@ -18,6 +17,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -122,6 +122,40 @@ public class BankServiceTest {
                 bankAccountService.addBankAccount(1L,bankAccount));
 
     }
+
+    @Test
+    void getAllAccountByCustomerId_IfSuccess_Return_ListOfBankAccounts()
+    {
+        Customer customer = new Customer();
+
+        customer.setId(1L);
+
+        when(customerRepo.findById(1L)).thenReturn(Optional.of(customer));
+
+        BankAccount bankAccount1 = new BankAccount();
+        BankAccount bankAccount2 = new BankAccount();
+        BankAccount bankAccount3 = new BankAccount();
+        bankAccount1.setId(1L);
+        bankAccount1.setCustomer(customer);
+        bankAccount2.setId(2L);
+        bankAccount2.setCustomer(customer);
+        bankAccount3.setId(3L);
+        bankAccount3.setCustomer(customer);
+
+        when(bankAccountRepo.getBankAccountByCustomerId(1L)).thenReturn(List.of(bankAccount1,bankAccount2,bankAccount3));
+
+       List<BankAccountResponseDto> dtos = bankAccountService.getAccountsByCustomerId(1L);
+
+
+        assertNotNull(dtos);
+       assertEquals(3,dtos.size());
+       assertEquals(1L,dtos.getFirst().getId());
+       assertEquals(2L,dtos.get(1).getId());
+       assertEquals(3L,dtos.get(2).getId());
+
+
+    }
+
 
 
 }
