@@ -60,61 +60,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="4.2575747978492654E-83" />
-      <entry key="MS500" value="3.379182705049591E-17" />
-      <entry key="S2" value="1.1220913407017802E-4" />
-      <entry key="S5" value="0.04780407003393886" />
-      <entry key="S10" value="0.3753218388250114" />
-      <entry key="S30" value="1.5740724069505434" />
-      <entry key="S60" value="2.4630754028575" />
-      <entry key="M2" value="4.054488982775113" />
-      <entry key="M5" value="13.44206235705943" />
-      <entry key="M10" value="35.164118512342185" />
-      <entry key="M15" value="56.8827396738569" />
-      <entry key="M30" value="111.17505661365068" />
-      <entry key="H1" value="188.75475103319923" />
-      <entry key="H2" value="300.66089464328815" />
-      <entry key="H4" value="512.4006217741324" />
-      <entry key="D1" value="2175.4738815053684" />
-      <entry key="W1" value="3491.20078106078" />
+      <entry key="MS100" value="1.0832939426007196E-8" />
+      <entry key="MS500" value="0.025524030972188208" />
+      <entry key="S2" value="0.39970400289993996" />
+      <entry key="S5" value="0.6979802526373172" />
+      <entry key="S10" value="0.9278245956513781" />
+      <entry key="S30" value="1.7478578320506906" />
+      <entry key="S60" value="2.655410024764745" />
+      <entry key="M2" value="3.854589012131871" />
+      <entry key="M5" value="5.343153928527847" />
+      <entry key="M10" value="6.8718744571926695" />
+      <entry key="M15" value="10.871455001952144" />
+      <entry key="M30" value="38.756098780952286" />
+      <entry key="H1" value="112.31590459359326" />
+      <entry key="H2" value="239.18452371628476" />
+      <entry key="H4" value="464.03574985952633" />
+      <entry key="D1" value="2156.0879079365945" />
+      <entry key="W1" value="3529.7946987586865" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0000000001814133" />
-      <entry key="MS500" value="1.0112650693141587" />
-      <entry key="S2" value="1.3283118742586613" />
-      <entry key="S5" value="1.8087468001228637" />
-      <entry key="S10" value="2.577971347889112" />
-      <entry key="S30" value="4.230840594020931" />
-      <entry key="S60" value="5.25582545720635" />
-      <entry key="M2" value="6.945406153194638" />
-      <entry key="M5" value="11.771528779989051" />
-      <entry key="M10" value="20.290892839914513" />
-      <entry key="M15" value="29.265029571824602" />
-      <entry key="M30" value="56.39369644455303" />
-      <entry key="H1" value="107.23099933521569" />
-      <entry key="H2" value="194.60582704268194" />
-      <entry key="H4" value="351.8290049915646" />
-      <entry key="D1" value="1282.2450893605778" />
-      <entry key="W1" value="1921.2976950703614" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000000405765617" />
+      <entry key="S10" value="1.0003385806262806" />
+      <entry key="S30" value="1.1648542239103505" />
+      <entry key="S60" value="1.803839948241822" />
+      <entry key="M2" value="2.788278097603854" />
+      <entry key="M5" value="3.898649179710917" />
+      <entry key="M10" value="4.663348405100143" />
+      <entry key="M15" value="6.215712216007607" />
+      <entry key="M30" value="18.218663440316128" />
+      <entry key="H1" value="57.59593550833211" />
+      <entry key="H2" value="142.26830146722838" />
+      <entry key="H4" value="301.60933845385733" />
+      <entry key="D1" value="1256.2817624919235" />
+      <entry key="W1" value="1929.7780697647797" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.02287633899931342" />
-      <entry key="MS500" value="0.47253117936621725" />
-      <entry key="S2" value="1.0593373086908346" />
-      <entry key="S5" value="1.681947766781054" />
-      <entry key="S10" value="2.8171477877944087" />
-      <entry key="S30" value="5.723192889274424" />
-      <entry key="S60" value="7.662777831261781" />
-      <entry key="M2" value="10.954113376523479" />
-      <entry key="M5" value="25.170598389898025" />
-      <entry key="M10" value="55.4104058174073" />
-      <entry key="M15" value="86.10211381396572" />
-      <entry key="M30" value="167.5214865570146" />
-      <entry key="H1" value="295.9373393315951" />
-      <entry key="H2" value="495.2186734007404" />
-      <entry key="H4" value="864.183724319592" />
-      <entry key="D1" value="3457.69136048736" />
-      <entry key="W1" value="5412.492608529744" />
+      <entry key="MS100" value="2.8561758658145155E-7" />
+      <entry key="MS500" value="0.05941318784463699" />
+      <entry key="S2" value="0.7893800016730076" />
+      <entry key="S5" value="1.3768121853491955" />
+      <entry key="S10" value="1.743401930043998" />
+      <entry key="S30" value="2.8212114009103892" />
+      <entry key="S60" value="4.388847317538398" />
+      <entry key="M2" value="6.590988424243398" />
+      <entry key="M5" value="9.213509943868662" />
+      <entry key="M10" value="11.518588932806491" />
+      <entry key="M15" value="17.07325665438991" />
+      <entry key="M30" value="56.95734028431846" />
+      <entry key="H1" value="169.88495481583942" />
+      <entry key="H2" value="381.41754351259834" />
+      <entry key="H4" value="765.6057917254511" />
+      <entry key="D1" value="3412.3426305081066" />
+      <entry key="W1" value="5459.566876411949" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -140,6 +140,9 @@
     "JUnit.BankServiceTest.getAllAccountByCustomerId_IfSuccess_Return_ListOfBankAccounts.executor": "Run",
     "JUnit.BankServiceTest.getBankAccountById_WhenAccountDoesNotExist_ThrowsException.executor": "Run",
     "JUnit.BankServiceTest.getBankAccountById_WhenAccountExists_ReturnsDto.executor": "Run",
+    "JUnit.BankServiceTest.transferMoney_WhenAmountIsHigherThanBalance_throwsInsufficientBalance.executor": "Run",
+    "JUnit.BankServiceTest.transferMoney_WhenAmountIsNegative_InvalidTransactionException.executor": "Run",
+    "JUnit.BankServiceTest.transferMoney_WhenBothToAndFromAccountAreSame_ThrowsIllegalArgumentException.executor": "Run",
     "JUnit.BankServiceTest.transferMoney_WhenFromAccountDoesNotExist_ThrowsBankAccountNotFoundException.executor": "Run",
     "JUnit.BankServiceTest.transferMoney_WhenFromAccountIdIsNull_ThrowsIllegalArgumentException.executor": "Run",
     "JUnit.BankServiceTest.transferMoney_WhenToAccountDoesNotExist_ThrowsBankAccountNotFoundException.executor": "Run",
@@ -180,7 +183,55 @@
     ]
   }
 }]]></component>
-  <component name="RunManager" selected="JUnit.BankServiceTest.transferMoney_WhenFromAccountDoesNotExist_ThrowsBankAccountNotFoundException">
+  <component name="RunManager" selected="JUnit.BankServiceTest.transferMoney_WhenAmountIsHigherThanBalance_throwsInsufficientBalance">
+    <configuration name="BankServiceTest.transferMoney_WhenAmountIsHigherThanBalance_throwsInsufficientBalance" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="banking-system" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.projectone.bankingsystem.service.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.projectone.bankingsystem.service" />
+      <option name="MAIN_CLASS_NAME" value="com.projectone.bankingsystem.service.BankServiceTest" />
+      <option name="METHOD_NAME" value="transferMoney_WhenAmountIsHigherThanBalance_throwsInsufficientBalance" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="BankServiceTest.transferMoney_WhenAmountIsNegative_InvalidTransactionException" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="banking-system" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.projectone.bankingsystem.service.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.projectone.bankingsystem.service" />
+      <option name="MAIN_CLASS_NAME" value="com.projectone.bankingsystem.service.BankServiceTest" />
+      <option name="METHOD_NAME" value="transferMoney_WhenAmountIsNegative_InvalidTransactionException" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="BankServiceTest.transferMoney_WhenBothToAndFromAccountAreSame_ThrowsIllegalArgumentException" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="banking-system" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.projectone.bankingsystem.service.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.projectone.bankingsystem.service" />
+      <option name="MAIN_CLASS_NAME" value="com.projectone.bankingsystem.service.BankServiceTest" />
+      <option name="METHOD_NAME" value="transferMoney_WhenBothToAndFromAccountAreSame_ThrowsIllegalArgumentException" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="BankServiceTest.transferMoney_WhenFromAccountDoesNotExist_ThrowsBankAccountNotFoundException" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="banking-system" />
       <extension name="coverage">
@@ -192,22 +243,6 @@
       <option name="PACKAGE_NAME" value="com.projectone.bankingsystem.service" />
       <option name="MAIN_CLASS_NAME" value="com.projectone.bankingsystem.service.BankServiceTest" />
       <option name="METHOD_NAME" value="transferMoney_WhenFromAccountDoesNotExist_ThrowsBankAccountNotFoundException" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="BankServiceTest.transferMoney_WhenFromAccountIdIsNull_ThrowsIllegalArgumentException" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="banking-system" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="com.projectone.bankingsystem.service.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="com.projectone.bankingsystem.service" />
-      <option name="MAIN_CLASS_NAME" value="com.projectone.bankingsystem.service.BankServiceTest" />
-      <option name="METHOD_NAME" value="transferMoney_WhenFromAccountIdIsNull_ThrowsIllegalArgumentException" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -229,38 +264,6 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="BankServiceTest.transferMoney_WhenToAccountIdIsNull_ThrowsIllegalArgumentException" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="banking-system" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="com.projectone.bankingsystem.service.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="com.projectone.bankingsystem.service" />
-      <option name="MAIN_CLASS_NAME" value="com.projectone.bankingsystem.service.BankServiceTest" />
-      <option name="METHOD_NAME" value="transferMoney_WhenToAccountIdIsNull_ThrowsIllegalArgumentException" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="BankServiceTest.withDrawMoney_WhenAccountDoesNotExist_ThrowBankAccountNotFoundExist" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="banking-system" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="com.projectone.bankingsystem.service.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="com.projectone.bankingsystem.service" />
-      <option name="MAIN_CLASS_NAME" value="com.projectone.bankingsystem.service.BankServiceTest" />
-      <option name="METHOD_NAME" value="withDrawMoney_WhenAccountDoesNotExist_ThrowBankAccountNotFoundExist" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <configuration name="BankingSystemApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <envs>
         <env name="DB_USERNAME" value="root" />
@@ -274,20 +277,20 @@
       </method>
     </configuration>
     <list>
+      <item itemvalue="JUnit.BankServiceTest.transferMoney_WhenAmountIsHigherThanBalance_throwsInsufficientBalance" />
+      <item itemvalue="JUnit.BankServiceTest.transferMoney_WhenAmountIsNegative_InvalidTransactionException" />
+      <item itemvalue="JUnit.BankServiceTest.transferMoney_WhenBothToAndFromAccountAreSame_ThrowsIllegalArgumentException" />
       <item itemvalue="JUnit.BankServiceTest.transferMoney_WhenFromAccountDoesNotExist_ThrowsBankAccountNotFoundException" />
-      <item itemvalue="JUnit.BankServiceTest.transferMoney_WhenFromAccountIdIsNull_ThrowsIllegalArgumentException" />
       <item itemvalue="JUnit.BankServiceTest.transferMoney_WhenToAccountDoesNotExist_ThrowsBankAccountNotFoundException" />
-      <item itemvalue="JUnit.BankServiceTest.transferMoney_WhenToAccountIdIsNull_ThrowsIllegalArgumentException" />
-      <item itemvalue="JUnit.BankServiceTest.withDrawMoney_WhenAccountDoesNotExist_ThrowBankAccountNotFoundExist" />
       <item itemvalue="Spring Boot.BankingSystemApplication" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.BankServiceTest.transferMoney_WhenAmountIsHigherThanBalance_throwsInsufficientBalance" />
+        <item itemvalue="JUnit.BankServiceTest.transferMoney_WhenAmountIsNegative_InvalidTransactionException" />
+        <item itemvalue="JUnit.BankServiceTest.transferMoney_WhenBothToAndFromAccountAreSame_ThrowsIllegalArgumentException" />
         <item itemvalue="JUnit.BankServiceTest.transferMoney_WhenFromAccountDoesNotExist_ThrowsBankAccountNotFoundException" />
         <item itemvalue="JUnit.BankServiceTest.transferMoney_WhenToAccountDoesNotExist_ThrowsBankAccountNotFoundException" />
-        <item itemvalue="JUnit.BankServiceTest.transferMoney_WhenToAccountIdIsNull_ThrowsIllegalArgumentException" />
-        <item itemvalue="JUnit.BankServiceTest.transferMoney_WhenFromAccountIdIsNull_ThrowsIllegalArgumentException" />
-        <item itemvalue="JUnit.BankServiceTest.withDrawMoney_WhenAccountDoesNotExist_ThrowBankAccountNotFoundExist" />
       </list>
     </recent_temporary>
   </component>

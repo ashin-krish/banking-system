@@ -298,7 +298,7 @@ public class BankServiceTest {
     {
 
         assertThrows(IllegalArgumentException.class,() ->
-                bankAccountService.transferMoney(null,2L,new BigDecimal("678")));
+                bankAccountService.transferMoney(null,2L,new BigDecimal("1000")));
 
     }
 
@@ -307,7 +307,7 @@ public class BankServiceTest {
     {
 
         assertThrows(IllegalArgumentException.class,() ->
-                bankAccountService.transferMoney(2L,null,new BigDecimal("678")));
+                bankAccountService.transferMoney(2L,null,new BigDecimal("1000")));
 
     }
 
@@ -337,6 +337,46 @@ public class BankServiceTest {
                 bankAccountService.transferMoney(1L,2L,new BigDecimal("1000")));
 
     }
+
+
+    @Test
+    void transferMoney_WhenBothToAndFromAccountAreSame_ThrowsIllegalArgumentException()
+    {
+
+        assertThrows(IllegalArgumentException.class,() ->
+                bankAccountService.transferMoney(2L,2L,new BigDecimal("1000")));
+
+    }
+
+    @Test
+    void transferMoney_WhenAmountIsNegative_InvalidTransactionException()
+    {
+
+        assertThrows(InvalidTransactionAmountException.class,() ->
+                bankAccountService.transferMoney(2L,3L,new BigDecimal("-1")));
+
+    }
+
+    @Test
+    void transferMoney_WhenAmountIsHigherThanBalance_throwsInsufficientBalance()
+    {
+        BankAccount fromAccount = new BankAccount();
+        BankAccount toAccount = new BankAccount();
+
+        fromAccount.setBalance(new BigDecimal("1000"));
+        fromAccount.setId(1L);
+        toAccount.setId(2L);
+
+
+        when(bankAccountRepo.getBankAccountWithLock(1L)).thenReturn(Optional.of(fromAccount));
+        when(bankAccountRepo.getBankAccountWithLock(2L)).thenReturn(Optional.of(toAccount));
+
+        assertThrows(InsufficientBalanceException.class,() ->
+                bankAccountService.transferMoney(fromAccount.getId(),2L,new BigDecimal("30000")));
+    }
+
+
+
 
 
 
