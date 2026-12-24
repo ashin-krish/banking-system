@@ -234,6 +234,23 @@ public class BankServiceTest {
      assertEquals(new BigDecimal("500"),dto.getBalance());
     }
 
+    @Test
+    void withDrawMoney_WhenAccountIdIsNull_ThrowsIllegalArgumentException()
+    {
+
+        assertThrows(IllegalArgumentException.class,() ->
+                bankAccountService.withdraw(new BigDecimal("900"),null));
+
+    }
+
+    @Test
+    void withDrawMoney_whenAmountIsNull_ThrowsInvalidTransactionException()
+    {
+        assertThrows(InvalidTransactionAmountException.class,() ->
+                bankAccountService.withdraw(null,1L));
+
+    }
+
 
 
 
