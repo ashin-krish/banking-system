@@ -311,6 +311,33 @@ public class BankServiceTest {
 
     }
 
+    @Test
+    void transferMoney_WhenFromAccountDoesNotExist_ThrowsBankAccountNotFoundException()
+    {
+
+
+            when(bankAccountRepo.getBankAccountWithLock(1L)).thenReturn(Optional.empty());
+
+
+        assertThrows(BankAccountNotFoundException.class,() ->
+                bankAccountService.transferMoney(1L,2L,new BigDecimal("1000")));
+
+    }
+
+    @Test
+    void transferMoney_WhenToAccountDoesNotExist_ThrowsBankAccountNotFoundException()
+    {
+        BankAccount fromAccount = new BankAccount();
+        fromAccount.setId(1L);
+
+        when(bankAccountRepo.getBankAccountWithLock(2L)).thenReturn(Optional.empty());
+        when(bankAccountRepo.getBankAccountWithLock(1L)).thenReturn(Optional.of(fromAccount));
+
+        assertThrows(BankAccountNotFoundException.class,() ->
+                bankAccountService.transferMoney(1L,2L,new BigDecimal("1000")));
+
+    }
+
 
 
 
