@@ -9,6 +9,10 @@ import com.projectone.bankingsystem.exception.TransactionNotFoundException;
 import com.projectone.bankingsystem.enums.TransactionType;
 import com.projectone.bankingsystem.repository.BankAccountRepo;
 import com.projectone.bankingsystem.repository.TransactionRepo;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -201,22 +205,25 @@ public class TransactionServiceTest
         Transaction transaction2 = new Transaction();
         transaction2.setAccount(new BankAccount());
 
-        when(transactionRepo.findAll()).thenReturn(List.of(transaction,transaction1,transaction2));
+        Pageable pageable = PageRequest.of(0, 10);
+        when(transactionRepo.findAll(pageable))
+                .thenReturn(new PageImpl<>(List.of(transaction, transaction1, transaction2), pageable, 3));
 
-        List<TransactionResponseDto> dtos = transactionService.getAllTransactions();
+        Page<TransactionResponseDto> dtos = transactionService.getAllTransactions(pageable);
         assertNotNull(dtos);
-        assertEquals(3, dtos.size());
+        assertEquals(3, dtos.getContent().size());
     }
 
     @Test
-    void getAllTransactions_WhenNoTransactionsExist_ReturnsEmptyList()
+    void getAllTransactions_WhenNoTransactionsExist_ReturnsEmptyPage()
     {
-        when(transactionRepo.findAll()).thenReturn(List.of());
+        Pageable pageable = PageRequest.of(0, 10);
+        when(transactionRepo.findAll(pageable)).thenReturn(new PageImpl<>(List.of(), pageable, 0));
 
-        List<TransactionResponseDto> dtos = transactionService.getAllTransactions();
+        Page<TransactionResponseDto> dtos = transactionService.getAllTransactions(pageable);
 
         assertNotNull(dtos);
-        assertEquals(0, dtos.size());
+        assertEquals(0, dtos.getContent().size());
     }
 
     @Test
@@ -270,8 +277,10 @@ public class TransactionServiceTest
     @Test
     void getTransactionByType_WhenTypeIsNull_ThrowsIllegalArgumentException()
     {
+        Pageable pageable = PageRequest.of(0, 10);
+
         assertThrows(IllegalArgumentException.class,
-                () -> transactionService.getTransactionByType(null));
+                () -> transactionService.getTransactionByType(null, pageable));
         verifyNoInteractions(transactionRepo);
     }
 
@@ -284,25 +293,27 @@ public class TransactionServiceTest
         BankAccount account = new BankAccount();
         account.setId(1L);
         transaction.setAccount(account);
-        when(transactionRepo.getTransactionByTransactionType(TransactionType.DEPOSIT))
-                .thenReturn(List.of(transaction));
+        Pageable pageable = PageRequest.of(0, 10);
+        when(transactionRepo.getTransactionByTransactionType(TransactionType.DEPOSIT, pageable))
+                .thenReturn(new PageImpl<>(List.of(transaction), pageable, 1));
 
-        List<TransactionResponseDto> dtos =
-                transactionService.getTransactionByType(TransactionType.DEPOSIT);
+        Page<TransactionResponseDto> dtos =
+                transactionService.getTransactionByType(TransactionType.DEPOSIT, pageable);
 
-        assertEquals(1, dtos.size());
-        assertEquals(1L, dtos.getFirst().getId());
-        assertEquals(TransactionType.DEPOSIT, dtos.getFirst().getTransactionType());
-        assertEquals(1L, dtos.getFirst().getAccountId());
+        assertEquals(1, dtos.getContent().size());
+        assertEquals(1L, dtos.getContent().getFirst().getId());
+        assertEquals(TransactionType.DEPOSIT, dtos.getContent().getFirst().getTransactionType());
+        assertEquals(1L, dtos.getContent().getFirst().getAccountId());
     }
 
     @Test
     void getTransactionByTypeAndAccountId_WhenAccountDoesNotExist_ThrowsBankAccountNotFoundException()
     {
+        Pageable pageable = PageRequest.of(0, 10);
         when(bankAccountRepo.findById(1L)).thenReturn(Optional.empty());
 
         assertThrows(BankAccountNotFoundException.class,
-                () -> transactionService.getTransactionByTypeAndAccountId(1L, TransactionType.DEPOSIT));
+                () -> transactionService.getTransactionByTypeAndAccountId(1L, TransactionType.DEPOSIT, pageable));
         verifyNoInteractions(transactionRepo);
     }
 
@@ -311,10 +322,11 @@ public class TransactionServiceTest
     {
         BankAccount account = new BankAccount();
         account.setId(1L);
+        Pageable pageable = PageRequest.of(0, 10);
         when(bankAccountRepo.findById(1L)).thenReturn(Optional.of(account));
 
         assertThrows(IllegalArgumentException.class,
-                () -> transactionService.getTransactionByTypeAndAccountId(1L, null));
+                () -> transactionService.getTransactionByTypeAndAccountId(1L, null, pageable));
         verifyNoInteractions(transactionRepo);
     }
 
@@ -327,16 +339,19 @@ public class TransactionServiceTest
         transaction.setId(1L);
         transaction.setTransactionType(TransactionType.WITHDRAWAL);
         transaction.setAccount(account);
+        Pageable pageable = PageRequest.of(0, 10);
         when(bankAccountRepo.findById(1L)).thenReturn(Optional.of(account));
-        when(transactionRepo.getTransactionByTransactionTypeAndAccountId(TransactionType.WITHDRAWAL, 1L))
-                .thenReturn(List.of(transaction));
+        when(transactionRepo.getTransactionByTransactionTypeAndAccountId(
+                TransactionType.WITHDRAWAL, 1L, pageable))
+                .thenReturn(new PageImpl<>(List.of(transaction), pageable, 1));
 
-        List<TransactionResponseDto> dtos =
-                transactionService.getTransactionByTypeAndAccountId(1L, TransactionType.WITHDRAWAL);
+        Page<TransactionResponseDto> dtos =
+                transactionService.getTransactionByTypeAndAccountId(1L, TransactionType.WITHDRAWAL, pageable);
 
-        assertEquals(1, dtos.size());
-        assertEquals(1L, dtos.getFirst().getAccountId());
-        assertEquals(TransactionType.WITHDRAWAL, dtos.getFirst().getTransactionType());
+        assertEquals(1, dtos.getContent().size());
+        assertEquals(1L, dtos.getContent().getFirst().getAccountId());
+        assertEquals(TransactionType.WITHDRAWAL, dtos.getContent().getFirst().getTransactionType());
+        assertEquals(1, dtos.getTotalElements());
     }
 
 

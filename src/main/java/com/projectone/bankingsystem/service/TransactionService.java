@@ -116,7 +116,10 @@ public Page<TransactionResponseDto> getTransactionByType(TransactionType transac
 
 }
 
-public List<TransactionResponseDto> getTransactionByTypeAndAccountId(Long accountId,TransactionType transactionType)
+public Page<TransactionResponseDto> getTransactionByTypeAndAccountId(
+        Long accountId,
+        TransactionType transactionType,
+        Pageable pageable)
 {
     bankAccountRepo.findById(accountId).orElseThrow(() -> new BankAccountNotFoundException("BankAccount Not Found "));
 
@@ -125,11 +128,10 @@ public List<TransactionResponseDto> getTransactionByTypeAndAccountId(Long accoun
         throw new IllegalArgumentException(" Transaction Type should not be null ");
     }
 
-    List<Transaction> transactions = transactionRepo.getTransactionByTransactionTypeAndAccountId(transactionType, accountId);
+    Page<Transaction> transactions =
+            transactionRepo.getTransactionByTransactionTypeAndAccountId(transactionType, accountId, pageable);
 
-    return transactions.stream()
-            .map(TransactionMapper::toDto)
-            .toList();
+    return transactions.map(TransactionMapper::toDto);
 
 }
 

@@ -34,7 +34,10 @@ public interface TransactionRepo extends JpaRepository<Transaction,Long>
 
     Page<Transaction> getTransactionByTransactionType(TransactionType transactionType, Pageable pageable);
 
-    List<Transaction> getTransactionByTransactionTypeAndAccountId(TransactionType transactionType, Long accountId);
+    Page<Transaction> getTransactionByTransactionTypeAndAccountId(
+            TransactionType transactionType,
+            Long accountId,
+            Pageable pageable);
 
     Transaction getTransactionByTransactionReference(String transactionReference);
 
