@@ -231,7 +231,6 @@ public class CustomerServiceTest
     @Test
     void deActivateCustomer_WhenCustomerIsNoFound_ThrowCustomerNotFoundException()
     {
-        CustomerUpdateDto dto = new CustomerUpdateDto();
         when(customerRepo.findById(1L)).thenReturn(Optional.empty());
 
         assertThrows(CustomerNotFoundException.class,() ->

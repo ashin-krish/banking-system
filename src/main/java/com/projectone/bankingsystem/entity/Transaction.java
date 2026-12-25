@@ -77,6 +77,10 @@ public class Transaction
         return description;
     }
 
+    public void setId(Long id) {
+        this.id = id;
+    }
+
     public void setDescription(@NotBlank String description) {
         this.description = description;
     }
