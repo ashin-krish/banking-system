@@ -203,6 +203,45 @@ public class CustomerServiceTest
 
     }
 
+    @Test
+    void updateCustomer_WhenCustomerDoesNotExist_ThrowCustomerNotFoundException()
+    {
+        CustomerUpdateDto dto = new CustomerUpdateDto();
+        when(customerRepo.findById(1L)).thenReturn(Optional.empty());
+
+        assertThrows(CustomerNotFoundException.class,() ->
+                customerService.updateCustomer(1L,dto));
+
+    }
+
+    @Test
+    void deactivateCustomer()
+    {
+        Customer customer = new Customer();
+        customer.setId(1L);
+        customer.setActive(true);
+
+        when(customerRepo.findById(1L)).thenReturn(Optional.of(customer));
+
+        customerService.deactivateCustomer(1L);
+
+        assertFalse(customer.isActive());
+    }
+
+    @Test
+    void deActivateCustomer_WhenCustomerIsNoFound_ThrowCustomerNotFoundException()
+    {
+        CustomerUpdateDto dto = new CustomerUpdateDto();
+        when(customerRepo.findById(1L)).thenReturn(Optional.empty());
+
+        assertThrows(CustomerNotFoundException.class,() ->
+                customerService.deactivateCustomer(1L));
+
+    }
+
+
+
+
 
 
 }
