@@ -8,6 +8,8 @@ import com.projectone.bankingsystem.exception.CustomerNotFoundException;
 import com.projectone.bankingsystem.exception.EmailAlreadyExistsException;
 import com.projectone.bankingsystem.mapper.CustomerMapper;
 import com.projectone.bankingsystem.repository.CustomerRepo;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -43,14 +45,12 @@ public class CustomerService
         return CustomerMapper.toDto(customer);
     }
 
-    public List<CustomerResponseDto> getAllCustomers()
+    public Page<CustomerResponseDto> getAllCustomers(Pageable pageable)
     {
 
-        List<Customer> customers = customerRepo.findAll();
+       Page<Customer> customers = customerRepo.findAll(pageable);
 
-        return customers.stream()
-                .map(CustomerMapper::toDto)
-                .toList();
+        return customers.map(CustomerMapper::toDto);
     }
 
     @Transactional
