@@ -3,6 +3,9 @@ package com.projectone.bankingsystem.service;
 import com.projectone.bankingsystem.dto.TransactionResponseDto;
 import com.projectone.bankingsystem.entity.BankAccount;
 import com.projectone.bankingsystem.entity.Transaction;
+import com.projectone.bankingsystem.exception.BankAccountNotFoundException;
+import com.projectone.bankingsystem.exception.InvalidTransactionAmountException;
+import com.projectone.bankingsystem.exception.TransactionNotFoundException;
 import com.projectone.bankingsystem.enums.TransactionType;
 import com.projectone.bankingsystem.repository.BankAccountRepo;
 import com.projectone.bankingsystem.repository.TransactionRepo;
@@ -13,11 +16,14 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
+import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 public class TransactionServiceTest
@@ -60,10 +66,278 @@ public class TransactionServiceTest
     }
 
     @Test
+    void addTransaction_WhenTransactionIsNull_ThrowsIllegalArgumentException()
+    {
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> transactionService.addTransaction(null));
+
+        assertEquals("Transaction should not be null", exception.getMessage());
+        verifyNoInteractions(transactionRepo, bankAccountRepo);
+    }
+
+    @Test
+    void addTransaction_WhenAmountIsNull_ThrowsInvalidTransactionAmountException()
+    {
+        Transaction transaction = new Transaction();
+        transaction.setAmount(null);
+
+        assertThrows(InvalidTransactionAmountException.class,
+                () -> transactionService.addTransaction(transaction));
+        verifyNoInteractions(transactionRepo, bankAccountRepo);
+    }
+
+    @Test
+    void addTransaction_WhenAmountIsNotPositive_ThrowsInvalidTransactionAmountException()
+    {
+        Transaction transaction = new Transaction();
+        transaction.setAmount(BigDecimal.ZERO);
+
+        assertThrows(InvalidTransactionAmountException.class,
+                () -> transactionService.addTransaction(transaction));
+        verifyNoInteractions(transactionRepo, bankAccountRepo);
+    }
+
+    @Test
+    void addTransaction_WhenAmountIsNegative_ThrowsInvalidTransactionAmountException()
+    {
+        Transaction transaction = new Transaction();
+        transaction.setAmount(new BigDecimal("-1"));
+
+        assertThrows(InvalidTransactionAmountException.class,
+                () -> transactionService.addTransaction(transaction));
+        verifyNoInteractions(transactionRepo, bankAccountRepo);
+    }
+
+    @Test
+    void addTransaction_WhenAccountIsNull_ThrowsBankAccountNotFoundException()
+    {
+        Transaction transaction = new Transaction();
+        transaction.setAmount(BigDecimal.TEN);
+
+        assertThrows(BankAccountNotFoundException.class,
+                () -> transactionService.addTransaction(transaction));
+        verifyNoInteractions(transactionRepo, bankAccountRepo);
+    }
+
+    @Test
+    void addTransaction_WhenAccountIdIsNull_ThrowsBankAccountNotFoundException()
+    {
+        Transaction transaction = new Transaction();
+        transaction.setAmount(BigDecimal.TEN);
+        transaction.setAccount(new BankAccount());
+
+        assertThrows(BankAccountNotFoundException.class,
+                () -> transactionService.addTransaction(transaction));
+        verifyNoInteractions(transactionRepo, bankAccountRepo);
+    }
+
+    @Test
+    void addTransaction_WhenAccountDoesNotExist_ThrowsBankAccountNotFoundException()
+    {
+        BankAccount account = new BankAccount();
+        account.setId(1L);
+        Transaction transaction = new Transaction();
+        transaction.setAmount(BigDecimal.TEN);
+        transaction.setAccount(account);
+
+        when(bankAccountRepo.existsById(1L)).thenReturn(false);
+
+        assertThrows(BankAccountNotFoundException.class,
+                () -> transactionService.addTransaction(transaction));
+        verify(transactionRepo, never()).save(any(Transaction.class));
+    }
+
+    @Test
+    void addTransaction_WhenRepositoryFails_PropagatesFailure()
+    {
+        BankAccount account = new BankAccount();
+        account.setId(1L);
+        Transaction transaction = new Transaction();
+        transaction.setAmount(BigDecimal.TEN);
+        transaction.setAccount(account);
+        RuntimeException failure = new RuntimeException("Database connection failure");
+
+        when(bankAccountRepo.existsById(1L)).thenReturn(true);
+        when(transactionRepo.save(any(Transaction.class))).thenThrow(failure);
+
+        RuntimeException thrown = assertThrows(RuntimeException.class,
+                () -> transactionService.addTransaction(transaction));
+
+        assertEquals(failure, thrown);
+    }
+
+    @Test
     void getTransactionById_IfSuccess_Return_TransactionResponseDto()
     {
         Transaction transaction = new Transaction();
-        transaction.set
+        transaction.setId(1L);
+        transaction.setTransactionType(TransactionType.WITHDRAWAL);
+        transaction.setAccount(new BankAccount());
+
+        when(transactionRepo.findById(1L)).thenReturn(Optional.of(transaction));
+
+        TransactionResponseDto dto = transactionService.getTransactionById(1L);
+
+        assertEquals(1L, dto.getId());
+        assertEquals(TransactionType.WITHDRAWAL, dto.getTransactionType());
     }
+
+    @Test
+    void getTransactionById_WhenTransactionDoesNotExist_ThrowsTransactionNotFoundException()
+    {
+        when(transactionRepo.findById(1L)).thenReturn(Optional.empty());
+
+        assertThrows(TransactionNotFoundException.class,
+                () -> transactionService.getTransactionById(1L));
+    }
+
+    @Test
+    void getAllTransaction_ifSuccess_return_ListOfTransactionResponseDto()
+    {
+        Transaction transaction = new Transaction();
+        transaction.setAccount(new BankAccount());
+        Transaction transaction1 = new Transaction();
+        transaction1.setAccount(new BankAccount());
+        Transaction transaction2 = new Transaction();
+        transaction2.setAccount(new BankAccount());
+
+        when(transactionRepo.findAll()).thenReturn(List.of(transaction,transaction1,transaction2));
+
+        List<TransactionResponseDto> dtos = transactionService.getAllTransactions();
+        assertNotNull(dtos);
+        assertEquals(3, dtos.size());
+    }
+
+    @Test
+    void getAllTransactions_WhenNoTransactionsExist_ReturnsEmptyList()
+    {
+        when(transactionRepo.findAll()).thenReturn(List.of());
+
+        List<TransactionResponseDto> dtos = transactionService.getAllTransactions();
+
+        assertNotNull(dtos);
+        assertEquals(0, dtos.size());
+    }
+
+    @Test
+    void getTransactionByAccountId_IFSuccess_Return_TransactionResponseDto()
+    {
+        BankAccount account = new BankAccount();
+        account.setId(1L);
+
+        Transaction transaction = new Transaction();
+        transaction.setAccount(account);
+        Transaction transaction1 = new Transaction();
+        transaction1.setAccount(account);
+        Transaction transaction2 = new Transaction();
+        transaction2.setAccount(account);
+
+        when(bankAccountRepo.findById(1L)).thenReturn(Optional.of(account));
+        when(transactionRepo.findTransactionsByAccountId(1L)).thenReturn(List.of(transaction, transaction1, transaction2));
+
+        List<TransactionResponseDto> dtos = transactionService.getTransactionsByAccountId(1L);
+
+        assertNotNull(dtos);
+        assertEquals(3,dtos.size());
+        assertEquals(1L,dtos.getFirst().getAccountId());
+
+    }
+
+    @Test
+    void getTransactionsByAccountId_WhenAccountDoesNotExist_ThrowsBankAccountNotFoundException()
+    {
+        when(bankAccountRepo.findById(1L)).thenReturn(Optional.empty());
+
+        assertThrows(BankAccountNotFoundException.class,
+                () -> transactionService.getTransactionsByAccountId(1L));
+        verifyNoInteractions(transactionRepo);
+    }
+
+    @Test
+    void getTransactionsByAccountId_WhenAccountHasNoTransactions_ReturnsEmptyList()
+    {
+        BankAccount account = new BankAccount();
+        account.setId(1L);
+        when(bankAccountRepo.findById(1L)).thenReturn(Optional.of(account));
+        when(transactionRepo.findTransactionsByAccountId(1L)).thenReturn(List.of());
+
+        List<TransactionResponseDto> dtos = transactionService.getTransactionsByAccountId(1L);
+
+        assertNotNull(dtos);
+        assertEquals(0, dtos.size());
+    }
+
+    @Test
+    void getTransactionByType_WhenTypeIsNull_ThrowsIllegalArgumentException()
+    {
+        assertThrows(IllegalArgumentException.class,
+                () -> transactionService.getTransactionByType(null));
+        verifyNoInteractions(transactionRepo);
+    }
+
+    @Test
+    void getTransactionByType_WhenTransactionsExist_ReturnsMatchingTransactions()
+    {
+        Transaction transaction = new Transaction();
+        transaction.setId(1L);
+        transaction.setTransactionType(TransactionType.DEPOSIT);
+        BankAccount account = new BankAccount();
+        account.setId(1L);
+        transaction.setAccount(account);
+        when(transactionRepo.getTransactionByTransactionType(TransactionType.DEPOSIT))
+                .thenReturn(List.of(transaction));
+
+        List<TransactionResponseDto> dtos =
+                transactionService.getTransactionByType(TransactionType.DEPOSIT);
+
+        assertEquals(1, dtos.size());
+        assertEquals(1L, dtos.getFirst().getId());
+        assertEquals(TransactionType.DEPOSIT, dtos.getFirst().getTransactionType());
+        assertEquals(1L, dtos.getFirst().getAccountId());
+    }
+
+    @Test
+    void getTransactionByTypeAndAccountId_WhenAccountDoesNotExist_ThrowsBankAccountNotFoundException()
+    {
+        when(bankAccountRepo.findById(1L)).thenReturn(Optional.empty());
+
+        assertThrows(BankAccountNotFoundException.class,
+                () -> transactionService.getTransactionByTypeAndAccountId(1L, TransactionType.DEPOSIT));
+        verifyNoInteractions(transactionRepo);
+    }
+
+    @Test
+    void getTransactionByTypeAndAccountId_WhenTypeIsNull_ThrowsIllegalArgumentException()
+    {
+        BankAccount account = new BankAccount();
+        account.setId(1L);
+        when(bankAccountRepo.findById(1L)).thenReturn(Optional.of(account));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> transactionService.getTransactionByTypeAndAccountId(1L, null));
+        verifyNoInteractions(transactionRepo);
+    }
+
+    @Test
+    void getTransactionByTypeAndAccountId_WhenTransactionsExist_ReturnsMatchingTransactions()
+    {
+        BankAccount account = new BankAccount();
+        account.setId(1L);
+        Transaction transaction = new Transaction();
+        transaction.setId(1L);
+        transaction.setTransactionType(TransactionType.WITHDRAWAL);
+        transaction.setAccount(account);
+        when(bankAccountRepo.findById(1L)).thenReturn(Optional.of(account));
+        when(transactionRepo.getTransactionByTransactionTypeAndAccountId(TransactionType.WITHDRAWAL, 1L))
+                .thenReturn(List.of(transaction));
+
+        List<TransactionResponseDto> dtos =
+                transactionService.getTransactionByTypeAndAccountId(1L, TransactionType.WITHDRAWAL);
+
+        assertEquals(1, dtos.size());
+        assertEquals(1L, dtos.getFirst().getAccountId());
+        assertEquals(TransactionType.WITHDRAWAL, dtos.getFirst().getTransactionType());
+    }
+
 
 }
