@@ -53,20 +53,13 @@ public class TransactionController
 
       return ResponseEntity.ok(responseDtos);
     }
-    @GetMapping("/account/{accountId}")
-    public ResponseEntity<Page<TransactionResponseDto>> getTransactionsByAccountId(
-            @PathVariable Long accountId,
-            @PageableDefault(
-                    page = 0,
-                    size = 10,
-                    sort = "id",
-                    direction = Sort.Direction.DESC
-            ) Pageable pageable) {
 
-        Page<TransactionResponseDto> response =
-                transactionService.getTransactionsByAccountId(accountId, pageable);
+    @GetMapping("/getTransactionsByAccountId/{accountId}")
+    public ResponseEntity<List<TransactionResponseDto>> getTransactionsByAccountId(@PathVariable Long accountId)
+    {
+        List<TransactionResponseDto> responseDtos = transactionService.getTransactionsByAccountId(accountId);
 
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok(responseDtos);
     }
 
     @GetMapping("/getAllByTransactionType")
