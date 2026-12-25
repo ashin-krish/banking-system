@@ -10,6 +10,8 @@ import com.projectone.bankingsystem.exception.TransactionNotFoundException;
 import com.projectone.bankingsystem.mapper.TransactionMapper;
 import com.projectone.bankingsystem.repository.BankAccountRepo;
 import com.projectone.bankingsystem.repository.TransactionRepo;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
@@ -20,6 +22,7 @@ import java.util.UUID;
 @Service
 public class TransactionService
 {
+
     TransactionRepo transactionRepo;
     BankAccountRepo bankAccountRepo;
 
@@ -80,14 +83,12 @@ public class TransactionService
 
     }
 
-    public List<TransactionResponseDto> getAllTransactions()
+    public Page<TransactionResponseDto> getAllTransactions(Pageable pageable)
     {
 
-        List<Transaction> transactions = transactionRepo.findAll();
+        Page<Transaction> transactions = transactionRepo.findAll(pageable);
 
-        return transactions.stream()
-                .map(TransactionMapper::toDto)
-                .toList();
+        return transactions.map(TransactionMapper::toDto);
     }
 
     public List<TransactionResponseDto> getTransactionsByAccountId(Long accountId)
@@ -102,18 +103,16 @@ public class TransactionService
                 .toList();
     }
 
-public List<TransactionResponseDto> getTransactionByType(TransactionType transactionType)
+public Page<TransactionResponseDto> getTransactionByType(TransactionType transactionType,Pageable pageable)
 {
     if(transactionType == null)
     {
         throw new IllegalArgumentException(" Transaction type should not be empty ");
     }
 
-    List<Transaction> transactions = transactionRepo.getTransactionByTransactionType(transactionType);
+    Page<Transaction> transactions = transactionRepo.getTransactionByTransactionType(transactionType,pageable);
 
-    return transactions.stream()
-            .map(TransactionMapper::toDto)
-            .toList();
+    return transactions.map(TransactionMapper::toDto);
 
 }
 
