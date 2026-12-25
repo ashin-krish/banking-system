@@ -2,6 +2,8 @@ package com.projectone.bankingsystem.repository;
 
 import com.projectone.bankingsystem.entity.BankAccount;
 import jakarta.persistence.LockModeType;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
@@ -13,7 +15,7 @@ import java.util.Optional;
 
 public interface BankAccountRepo extends JpaRepository<BankAccount,Long>
 {
-    List<BankAccount> getBankAccountByCustomerId(Long customerId);
+    Page<BankAccount> getBankAccountByCustomerId(Long customerId, Pageable pageable);
 
     @Query("""
      select b from BankAccount b 

@@ -11,6 +11,8 @@ import com.projectone.bankingsystem.exception.*;
 import com.projectone.bankingsystem.mapper.BankAccountMapper;
 import com.projectone.bankingsystem.repository.BankAccountRepo;
 import com.projectone.bankingsystem.repository.CustomerRepo;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
@@ -66,16 +68,14 @@ public class BankAccountService
 
     }
 
-    public List<BankAccountResponseDto> getAccountsByCustomerId(Long id)
+    public Page<BankAccountResponseDto> getAccountsByCustomerId(Long id, Pageable pageable)
     {
         Customer customer = customerRepo.findById(id).orElseThrow(() ->
             new CustomerNotFoundException(" Customer Does Not Exists "));
 
-        List<BankAccount> bankAccounts = bankAccountRepo.getBankAccountByCustomerId(customer.getId());
+        Page<BankAccount> bankAccounts = bankAccountRepo.getBankAccountByCustomerId(customer.getId(),pageable);
 
-        return bankAccounts.stream()
-                .map(BankAccountMapper::toDto)
-                .toList();
+        return bankAccounts.map(BankAccountMapper::toDto);
     }
 
     @Transactional
