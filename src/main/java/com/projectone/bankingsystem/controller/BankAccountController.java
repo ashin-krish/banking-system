@@ -1,6 +1,6 @@
 package com.projectone.bankingsystem.controller;
 
-import com.projectone.bankingsystem.dto.BankAccountResponseDto;
+import com.projectone.bankingsystem.dto.*;
 import com.projectone.bankingsystem.entity.BankAccount;
 import com.projectone.bankingsystem.service.BankAccountService;
 import jakarta.validation.Valid;
@@ -12,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -58,6 +59,31 @@ public class BankAccountController
         return ResponseEntity.ok(responseDtos);
     }
 
+    @PostMapping("/depositMoney")
+    public ResponseEntity<BankAccountResponseDto> depositMoney(@RequestBody @Valid DepositRequestDto depositRequestDto)
+    {
+        BankAccountResponseDto responseDto = bankAccountService.deposit(depositRequestDto);
+
+        return ResponseEntity.ok(responseDto);
+    }
+
+
+    @PostMapping("/withDrawMoney")
+    public ResponseEntity<BankAccountResponseDto> withdrawMoney(@RequestBody @Valid WithdrawalRequestDto withdrawalRequestDto)
+    {
+        BankAccountResponseDto responseDto = bankAccountService.withdraw(withdrawalRequestDto);
+
+        return ResponseEntity.ok(responseDto);
+    }
+
+
+    @PostMapping("/transferMoney")
+    public ResponseEntity<TransferResponseDto> transferMoney(@RequestBody @Valid TransferDtoRequest transferDtoRequest)
+    {
+        TransferResponseDto responseDto = bankAccountService.transferMoney(transferDtoRequest);
+
+        return ResponseEntity.ok(responseDto);
+    }
 
 
 

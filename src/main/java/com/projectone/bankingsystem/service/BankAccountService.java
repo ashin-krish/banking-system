@@ -1,7 +1,6 @@
 package com.projectone.bankingsystem.service;
 
-import com.projectone.bankingsystem.dto.BankAccountResponseDto;
-import com.projectone.bankingsystem.dto.TransferResponseDto;
+import com.projectone.bankingsystem.dto.*;
 import com.projectone.bankingsystem.entity.BankAccount;
 import com.projectone.bankingsystem.entity.Customer;
 import com.projectone.bankingsystem.entity.Transaction;
@@ -79,29 +78,29 @@ public class BankAccountService
     }
 
     @Transactional
-    public BankAccountResponseDto deposit(BigDecimal amount, Long accountId)
+    public BankAccountResponseDto deposit(DepositRequestDto depositRequestDto)
     {
-        if (amount == null) {
+        if (depositRequestDto.getAmount() == null) {
             throw new InvalidTransactionAmountException("Amount cannot be null");
         }
 
-        if(amount.compareTo(BigDecimal.ZERO) <= 0)
+        if(depositRequestDto.getAmount().compareTo(BigDecimal.ZERO) <= 0)
         {
             throw new InvalidTransactionAmountException("Deposit amount must be greater than zero");
         }
 
-        if (accountId == null) {
+        if (depositRequestDto.getAccountId() == null) {
             throw new IllegalArgumentException("Account ID cannot be null");
         }
 
 
-        BankAccount account = bankAccountRepo.getBankAccountWithLock(accountId).orElseThrow(() -> new BankAccountNotFoundException("Bank account not found"));
+        BankAccount account = bankAccountRepo.getBankAccountWithLock(depositRequestDto.getAccountId()).orElseThrow(() -> new BankAccountNotFoundException("Bank account not found"));
 
-        account.setBalance(account.getBalance().add(amount));
+        account.setBalance(account.getBalance().add(depositRequestDto.getAmount()));
 
         Transaction transaction = new Transaction();
 
-        transaction.setAmount(amount);
+        transaction.setAmount(depositRequestDto.getAmount());
         transaction.setTransactionType(TransactionType.DEPOSIT);
         transaction.setDescription("Cash deposit");
         account.addTransaction(transaction);
@@ -114,35 +113,35 @@ public class BankAccountService
 
 
     @Transactional
-    public BankAccountResponseDto withdraw(BigDecimal amount,Long id)
+    public BankAccountResponseDto withdraw(WithdrawalRequestDto withdrawalRequestDto)
     {
-        if(amount == null)
+        if(withdrawalRequestDto.getAmount() == null)
         {
             throw new InvalidTransactionAmountException("Amount Should Not Be Null");
         }
 
-        if(amount.compareTo(BigDecimal.ZERO) <=0 )
+        if(withdrawalRequestDto.getAmount().compareTo(BigDecimal.ZERO) <=0 )
         {
             throw new InvalidTransactionAmountException(
                     "Withdrawal amount must be greater than zero"
             );
         }
 
-        if (id == null) {
+        if (withdrawalRequestDto.getAccountId() == null) {
             throw new IllegalArgumentException("Account ID cannot be null");
         }
 
-        BankAccount account = bankAccountRepo.getBankAccountWithLock(id).orElseThrow(() -> new BankAccountNotFoundException("Bank account Not Found"));
+        BankAccount account = bankAccountRepo.getBankAccountWithLock(withdrawalRequestDto.getAccountId()).orElseThrow(() -> new BankAccountNotFoundException("Bank account Not Found"));
 
-        if(amount.compareTo(account.getBalance()) > 0)
+        if(withdrawalRequestDto.getAmount().compareTo(account.getBalance()) > 0)
         {
             throw  new InsufficientBalanceException(" Insufficient Balance");
         }
 
-        account.setBalance(account.getBalance().subtract(amount));
+        account.setBalance(account.getBalance().subtract(withdrawalRequestDto.getAmount()));
         Transaction transaction = new Transaction();
 
-        transaction.setAmount(amount);
+        transaction.setAmount(withdrawalRequestDto.getAmount());
         transaction.setTransactionType(TransactionType.WITHDRAWAL);
         transaction.setDescription("Cash Withdraw");
 
@@ -155,25 +154,25 @@ public class BankAccountService
     }
 
     @Transactional
-    public TransferResponseDto transferMoney(Long fromId, Long toId, BigDecimal amount)
+    public TransferResponseDto transferMoney(TransferDtoRequest transferDtoRequest)
     {
-        if (fromId == null || toId == null) {
+        if (transferDtoRequest.getFromAccountId() == null || transferDtoRequest.getToAccountId() == null) {
             throw new IllegalArgumentException("Account IDs cannot be null");
         }
 
-        if (fromId.equals(toId)) {
+        if (transferDtoRequest.getFromAccountId().equals(transferDtoRequest.getToAccountId())) {
             throw new IllegalArgumentException(
                     "Cannot transfer money to the same account"
             );
         }
 
-        if(amount == null || amount.compareTo(BigDecimal.ZERO) <=0)
+        if(transferDtoRequest.getAmount() == null || transferDtoRequest.getAmount().compareTo(BigDecimal.ZERO) <=0)
         {
             throw new InvalidTransactionAmountException("Transfer amount must be greater than zero");
         }
 
-        Long firstId = Math.min(fromId,toId);
-        Long secondId = Math.max(fromId,toId);
+        Long firstId = Math.min(transferDtoRequest.getFromAccountId(), transferDtoRequest.getToAccountId());
+        Long secondId = Math.max(transferDtoRequest.getFromAccountId(), transferDtoRequest.getToAccountId());
 
         BankAccount firstAccount = bankAccountRepo.getBankAccountWithLock(firstId).orElseThrow(() -> new
                 BankAccountNotFoundException("Bank Account Does Not Exist"));
@@ -181,29 +180,29 @@ public class BankAccountService
         BankAccount secondAccount = bankAccountRepo.getBankAccountWithLock(secondId).orElseThrow(() -> new
                 BankAccountNotFoundException("Bank Account Does Not Exist"));
 
-       BankAccount fromAccount = fromId.equals(firstId) ? firstAccount : secondAccount;
-       BankAccount toAccount = toId.equals(firstId) ? firstAccount : secondAccount;
+       BankAccount fromAccount = transferDtoRequest.getFromAccountId().equals(firstId) ? firstAccount : secondAccount;
+       BankAccount toAccount =  transferDtoRequest.getToAccountId().equals(firstId) ? firstAccount : secondAccount;
 
-        if (amount.compareTo(fromAccount.getBalance()) > 0)
+        if (transferDtoRequest.getAmount().compareTo(fromAccount.getBalance()) > 0)
         {
             throw new InsufficientBalanceException(" Insufficient Balance");
         }
         String transferReference = generateTransferReference();
 
-        fromAccount.setBalance(fromAccount.getBalance().subtract(amount));
+        fromAccount.setBalance(fromAccount.getBalance().subtract(transferDtoRequest.getAmount()));
         Transaction debitTransaction = new Transaction();
-        debitTransaction.setAmount(amount);
+        debitTransaction.setAmount(transferDtoRequest.getAmount());
         debitTransaction.setTransactionType(TransactionType.TRANSFER_DEBIT);
         debitTransaction.setDescription(" Transfer Debit ");
         debitTransaction.setTransferReference(transferReference);
         fromAccount.addTransaction(debitTransaction);
         transactionService.addTransaction(debitTransaction);
 
-        toAccount.setBalance(toAccount.getBalance().add(amount));
+        toAccount.setBalance(toAccount.getBalance().add(transferDtoRequest.getAmount()));
 
         Transaction creditTransaction = new Transaction();
 
-        creditTransaction.setAmount(amount);
+        creditTransaction.setAmount(transferDtoRequest.getAmount());
         creditTransaction.setTransactionType(TransactionType.TRANSFER_CREDIT);
         creditTransaction.setDescription("Transfer Credit ");
         creditTransaction.setTransferReference(transferReference);
@@ -212,9 +211,9 @@ public class BankAccountService
 
        return new TransferResponseDto(
                 transferReference,
-                fromId,
-                toId,
-                amount,
+                transferDtoRequest.getFromAccountId(),
+                 transferDtoRequest.getToAccountId(),
+                transferDtoRequest.getAmount(),
                 Status.SUCCESS
         );
 
