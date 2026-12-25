@@ -32,13 +32,6 @@ public class TransactionController
         this.transactionService=transactionService;
     }
 
-    @PostMapping("/addTransaction")
-    public ResponseEntity<TransactionResponseDto> addTransaction(@RequestBody Transaction transaction)
-    {
-        TransactionResponseDto responseDto = transactionService.addTransaction(transaction);
-
-        return ResponseEntity.status(HttpStatus.CREATED).body(responseDto);
-    }
 
     @GetMapping("/getTransactionById/id/{id}")
     public ResponseEntity<TransactionResponseDto> getTransactionById(@PathVariable Long id)
@@ -60,13 +53,20 @@ public class TransactionController
 
       return ResponseEntity.ok(responseDtos);
     }
+    @GetMapping("/account/{accountId}")
+    public ResponseEntity<Page<TransactionResponseDto>> getTransactionsByAccountId(
+            @PathVariable Long accountId,
+            @PageableDefault(
+                    page = 0,
+                    size = 10,
+                    sort = "id",
+                    direction = Sort.Direction.DESC
+            ) Pageable pageable) {
 
-    @GetMapping("/getTransactionsByAccountId/{accountId}")
-    public ResponseEntity<List<TransactionResponseDto>> getTransactionsByAccountId(@PathVariable Long accountId)
-    {
-        List<TransactionResponseDto> responseDtos = transactionService.getTransactionsByAccountId(accountId);
+        Page<TransactionResponseDto> response =
+                transactionService.getTransactionsByAccountId(accountId, pageable);
 
-        return ResponseEntity.ok(responseDtos);
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping("/getAllByTransactionType")
