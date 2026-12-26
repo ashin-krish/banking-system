@@ -21,9 +21,11 @@ import java.time.LocalDate;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import org.springframework.http.MediaType;
@@ -171,17 +173,34 @@ public class CustomerControllerTest
     @Test
     void updateCustomer_WhenCustomerDoesNotExist_Returns_NotFound() throws Exception
     {
+        CustomerUpdateDto updateDto = new CustomerUpdateDto();
 
-        when(customerService.updateCustomer(1L,new CustomerUpdateDto())).thenThrow(CustomerNotFoundException.class);
+        String json = objectMapper.writeValueAsString(updateDto);
 
-        mockMvc.perform(put("/api/customer/updateCustomer/1"))
+        when(customerService.updateCustomer(eq(1L),any(CustomerUpdateDto.class))).thenThrow(CustomerNotFoundException.class);
+
+        mockMvc.perform(put("/api/customer/updateCustomer/id/1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
                 .andExpect(status().isNotFound());
 
     }
 
     @Test
-    void updateCustomer_WhenEmailAlreadyExist_Returns_Conflict()
+    void updateCustomer_WhenEmailAlreadyExist_Returns_Conflict() throws Exception
     {
+        CustomerUpdateDto updateDto = new CustomerUpdateDto();
+
+        String json = objectMapper.writeValueAsString(updateDto);
+
+        when(customerService.updateCustomer(eq(1L),any(CustomerUpdateDto.class))).thenThrow(EmailAlreadyExistsException.class);
+
+        mockMvc.perform(put("/api/customer/updateCustomer/id/1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andDo(print())
+                .andExpect(status().isConflict());
+
 
     }
 
