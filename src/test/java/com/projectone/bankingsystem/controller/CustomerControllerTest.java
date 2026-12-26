@@ -2,6 +2,7 @@ package com.projectone.bankingsystem.controller;
 
 import com.projectone.bankingsystem.dto.CreateCustomerDto;
 import com.projectone.bankingsystem.dto.CustomerResponseDto;
+import com.projectone.bankingsystem.exception.EmailAlreadyExistsException;
 import com.projectone.bankingsystem.service.CustomerService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -98,6 +99,29 @@ public class CustomerControllerTest
 
         mockMvc.perform(post("/api/customer/addCustomer"))
                 .andExpect(status().isBadRequest());
+
+    }
+
+    @Test
+    void addCustomer_EmailAlreadyExist_Returns_Conflict() throws Exception
+    {
+        CreateCustomerDto createCustomerDto = new CreateCustomerDto();
+        createCustomerDto.setEmail("ask@gmail.com");
+        createCustomerDto.setFirstName("ArunSPS");
+        createCustomerDto.setDob(LocalDate.of(2023, 10, 10));
+        createCustomerDto.setLastName("RahulSps");
+
+        String json = objectMapper.writeValueAsString(createCustomerDto);
+
+        CustomerResponseDto customerResponseDto = new CustomerResponseDto();
+
+        when(customerService.addCustomer(any(CreateCustomerDto.class))).thenThrow(EmailAlreadyExistsException.class);
+
+        mockMvc.perform(post("/api/customer/addCustomer")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isConflict());
+
 
     }
 
