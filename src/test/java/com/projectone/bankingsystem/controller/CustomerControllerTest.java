@@ -22,8 +22,7 @@ import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -62,7 +61,7 @@ public class CustomerControllerTest
    {
     when(customerService.findCustomerById(1L)).thenThrow(CustomerNotFoundException.class);
 
-    mockMvc.perform(get("/api/customer/getById/"))
+    mockMvc.perform(get("/api/customer/getById/1"))
             .andExpect(status().isNotFound());
    }
 
@@ -114,9 +113,10 @@ public class CustomerControllerTest
 
         when(customerService.addCustomer(any(CreateCustomerDto.class))).thenReturn(customerResponseDto);
 
-        mockMvc.perform(post("/api/customer/addCustomer"))
+        mockMvc.perform(post("/api/customer/addCustomer")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
                 .andExpect(status().isBadRequest());
-
     }
 
     @Test
@@ -224,6 +224,24 @@ public class CustomerControllerTest
 
 
 
+    }
+
+    @Test
+    void deActiveCustomer_WhenSuccessful_Returns_Ok() throws Exception
+    {
+       doNothing().when(customerService).deactivateCustomer(1L);
+       mockMvc.perform(delete("/api/customer/deactivate/id/1"))
+               .andExpect(status().isNoContent());
+
+    }
+
+    @Test
+    void deActivateAccount_WhenNoCustomerExist_Return_NotFound() throws Exception
+    {
+        doThrow(CustomerNotFoundException.class).when(customerService).deactivateCustomer(1L);
+
+        mockMvc.perform(delete("/api/customer/deactivate/id/1"))
+                .andExpect(status().isNotFound());
     }
 
 }
