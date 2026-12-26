@@ -99,8 +99,6 @@ public class CustomerControllerTest
         mockMvc.perform(post("/api/customer/addCustomer"))
                 .andExpect(status().isBadRequest());
 
-
-
     }
 
 
