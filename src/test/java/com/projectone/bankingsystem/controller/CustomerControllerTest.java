@@ -2,6 +2,7 @@ package com.projectone.bankingsystem.controller;
 
 import com.projectone.bankingsystem.dto.CreateCustomerDto;
 import com.projectone.bankingsystem.dto.CustomerResponseDto;
+import com.projectone.bankingsystem.exception.CustomerNotFoundException;
 import com.projectone.bankingsystem.exception.EmailAlreadyExistsException;
 import com.projectone.bankingsystem.service.CustomerService;
 import org.junit.jupiter.api.Test;
@@ -10,9 +11,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import tools.jackson.databind.ObjectMapper;
-
 import java.time.LocalDate;
-
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -47,6 +46,15 @@ public class CustomerControllerTest
                .andExpect(status().isOk())
                .andExpect(jsonPath("$.firstName").value("Ak"))
                .andExpect(jsonPath("$.lastName").value("Bk"));
+   }
+
+   @Test
+   void getCustomerById_WhenCustomerDoesNotExist_Return_NotFound() throws Exception
+   {
+    when(customerService.findCustomerById(1L)).thenThrow(CustomerNotFoundException.class);
+
+    mockMvc.perform(get("/api/customer/getById/"))
+            .andExpect(status().isNotFound());
    }
 
     @Test
