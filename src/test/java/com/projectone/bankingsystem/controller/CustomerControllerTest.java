@@ -2,6 +2,7 @@ package com.projectone.bankingsystem.controller;
 
 import com.projectone.bankingsystem.dto.CreateCustomerDto;
 import com.projectone.bankingsystem.dto.CustomerResponseDto;
+import com.projectone.bankingsystem.dto.CustomerUpdateDto;
 import com.projectone.bankingsystem.exception.CustomerNotFoundException;
 import com.projectone.bankingsystem.exception.EmailAlreadyExistsException;
 import com.projectone.bankingsystem.service.CustomerService;
@@ -21,9 +22,8 @@ import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.mockito.Mockito.when;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import org.springframework.http.MediaType;
@@ -160,7 +160,7 @@ public class CustomerControllerTest
         when(customerService.getAllCustomers(any(Pageable.class)))
                 .thenReturn(page);
 
-        ResultActions resultActions = mockMvc.perform(get("/api/customer/getAll"))
+        mockMvc.perform(get("/api/customer/getAll"))
                 .andExpect(jsonPath("$.totalElements").value(2))
                 .andExpect(jsonPath("$.totalPages").value(1))
                 .andExpect(jsonPath("$.size").value(5))
@@ -168,5 +168,21 @@ public class CustomerControllerTest
 
     }
 
+    @Test
+    void updateCustomer_WhenCustomerDoesNotExist_Returns_NotFound() throws Exception
+    {
+
+        when(customerService.updateCustomer(1L,new CustomerUpdateDto())).thenThrow(CustomerNotFoundException.class);
+
+        mockMvc.perform(put("/api/customer/updateCustomer/1"))
+                .andExpect(status().isNotFound());
+
+    }
+
+    @Test
+    void updateCustomer_WhenEmailAlreadyExist_Returns_Conflict()
+    {
+
+    }
 
 }

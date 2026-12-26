@@ -5,7 +5,6 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f8774678-bafa-499a-a257-f8d039b21f92" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/com/projectone/bankingsystem/controller/CustomerControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/projectone/bankingsystem/controller/CustomerControllerTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -60,61 +59,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="2.37900650022175E-165" />
-      <entry key="S2" value="7.854555768829192E-42" />
-      <entry key="S5" value="5.4936255220467427E-17" />
-      <entry key="S10" value="1.2258426421350547E-8" />
-      <entry key="S30" value="0.00574557647578976" />
-      <entry key="S60" value="0.18750179937873515" />
-      <entry key="M2" value="1.3004210776733485" />
-      <entry key="M5" value="6.461759438964467" />
-      <entry key="M10" value="20.284730577286957" />
-      <entry key="M15" value="36.91754862925148" />
-      <entry key="M30" value="81.46049038695159" />
-      <entry key="H1" value="156.86213641691475" />
-      <entry key="H2" value="297.93403991888306" />
-      <entry key="H4" value="529.7919673265012" />
-      <entry key="D1" value="2362.5495556975093" />
-      <entry key="W1" value="4909.44652145822" />
+      <entry key="MS100" value="1.3684555315672023E-48" />
+      <entry key="MS500" value="2.6745217735810096E-10" />
+      <entry key="S2" value="0.004044003608789653" />
+      <entry key="S5" value="0.11034198576201336" />
+      <entry key="S10" value="0.33419906928690724" />
+      <entry key="S30" value="0.8191302777746116" />
+      <entry key="S60" value="1.1941057737656062" />
+      <entry key="M2" value="1.7123289442227256" />
+      <entry key="M5" value="3.4726121217904584" />
+      <entry key="M10" value="5.66708875814232" />
+      <entry key="M15" value="8.58474899598133" />
+      <entry key="M30" value="27.591208701356315" />
+      <entry key="H1" value="86.67687460205055" />
+      <entry key="H2" value="220.2147837256996" />
+      <entry key="H4" value="457.40403872616724" />
+      <entry key="D1" value="2312.499211269011" />
+      <entry key="W1" value="4916.1433946586585" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000223437129632" />
-      <entry key="S2" value="1.0998179460624113" />
-      <entry key="S5" value="1.5934578817476153" />
-      <entry key="S10" value="2.113531050833802" />
-      <entry key="S30" value="3.1138416181434727" />
-      <entry key="S60" value="3.978839547909005" />
-      <entry key="M2" value="6.0399496373457975" />
-      <entry key="M5" value="14.918797165570531" />
-      <entry key="M10" value="28.83833065650529" />
-      <entry key="M15" value="41.424165157561546" />
-      <entry key="M30" value="73.28896057425557" />
-      <entry key="H1" value="123.30587674396486" />
-      <entry key="H2" value="211.0684780942373" />
-      <entry key="H4" value="372.85541898584705" />
-      <entry key="D1" value="1681.4880011672744" />
-      <entry key="W1" value="3195.0362188738945" />
+      <entry key="MS100" value="1.0000000000190687" />
+      <entry key="MS500" value="1.007200200675614" />
+      <entry key="S2" value="1.3589586008019183" />
+      <entry key="S5" value="1.976340099040032" />
+      <entry key="S10" value="2.6678679043910214" />
+      <entry key="S30" value="4.708498874827565" />
+      <entry key="S60" value="6.2636068272131995" />
+      <entry key="M2" value="8.042867746312133" />
+      <entry key="M5" value="11.580789611555815" />
+      <entry key="M10" value="14.54128148907384" />
+      <entry key="M15" value="17.125408455941706" />
+      <entry key="M30" value="31.096364274374373" />
+      <entry key="H1" value="71.80498243605655" />
+      <entry key="H2" value="157.88343141023051" />
+      <entry key="H4" value="321.73632663038677" />
+      <entry key="D1" value="1643.2865946399556" />
+      <entry key="W1" value="3198.2835549864094" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.2171413012828742E-7" />
-      <entry key="MS500" value="0.041414087326136294" />
-      <entry key="S2" value="0.5250861331582454" />
-      <entry key="S5" value="1.2510460639753809" />
-      <entry key="S10" value="1.895652669720059" />
-      <entry key="S30" value="3.009569012769466" />
-      <entry key="S60" value="4.090293070925871" />
-      <entry key="M2" value="7.27314188567237" />
-      <entry key="M5" value="21.299630396567263" />
-      <entry key="M10" value="49.038625822351655" />
-      <entry key="M15" value="78.26081570625145" />
-      <entry key="M30" value="154.67956386839347" />
-      <entry key="H1" value="280.10960243993674" />
-      <entry key="H2" value="508.953271416565" />
-      <entry key="H4" value="902.6045734457288" />
-      <entry key="D1" value="4044.003855734497" />
-      <entry key="W1" value="8104.473404062586" />
+      <entry key="MS100" value="4.369153750887481E-9" />
+      <entry key="MS500" value="0.022541760626191065" />
+      <entry key="S2" value="0.6158612565814414" />
+      <entry key="S5" value="1.5984333269156794" />
+      <entry key="S10" value="2.659076590449143" />
+      <entry key="S30" value="5.321661924141309" />
+      <entry key="S60" value="7.321315955756336" />
+      <entry key="M2" value="9.665958761667186" />
+      <entry key="M5" value="14.998499184187473" />
+      <entry key="M10" value="20.17250681568721" />
+      <entry key="M15" value="25.68125223615539" />
+      <entry key="M30" value="58.659808483553725" />
+      <entry key="H1" value="158.4487153758201" />
+      <entry key="H2" value="378.0617414051179" />
+      <entry key="H4" value="779.1035668733435" />
+      <entry key="D1" value="3955.752911196646" />
+      <entry key="W1" value="8114.417610820978" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -164,6 +163,7 @@
     "JUnit.CustomerControllerTest.getAllCustomer_WhenSuccess_Return_DefaultPageOfCustomer.executor": "Run",
     "JUnit.CustomerControllerTest.getCustomerById_WhenCustomerDoesNotExist_Return_NotFound.executor": "Run",
     "JUnit.CustomerControllerTest.getCustomerById_WhenCustomerExists_ReturnsCustomer.executor": "Run",
+    "JUnit.CustomerControllerTest.updateCustomer_WhenCustomerDoesNotExist_Returns_NotFound.executor": "Run",
     "JUnit.CustomerServiceTest.addCustomer_WhenSameEmailExistsForAddCustomer_ThrowsEmailAlreadyExist.executor": "Run",
     "JUnit.CustomerServiceTest.customerAdd_IfSuccess_Return_CustomerResponseDto.executor": "Run",
     "JUnit.CustomerServiceTest.deActivateCustomer_WhenCustomerIsNoFound_ThrowCustomerNotFoundException.executor": "Run",
@@ -211,7 +211,7 @@
     ]
   }
 }]]></component>
-  <component name="RunManager" selected="JUnit.CustomerControllerTest.getAllCustomer_WhenSuccess_Return_DefaultPageOfCustomer">
+  <component name="RunManager" selected="JUnit.CustomerControllerTest.updateCustomer_WhenCustomerDoesNotExist_Returns_NotFound">
     <configuration name="CustomerControllerTest.addCustomer_EmailAlreadyExist_Returns_Conflict" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="banking-system" />
       <extension name="coverage">
@@ -223,22 +223,6 @@
       <option name="PACKAGE_NAME" value="com.projectone.bankingsystem.controller" />
       <option name="MAIN_CLASS_NAME" value="com.projectone.bankingsystem.controller.CustomerControllerTest" />
       <option name="METHOD_NAME" value="addCustomer_EmailAlreadyExist_Returns_Conflict" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="CustomerControllerTest.addCustomer_IfSuccess_ReturnCustomerResponseDto" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="banking-system" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="com.projectone.bankingsystem.controller.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="com.projectone.bankingsystem.controller" />
-      <option name="MAIN_CLASS_NAME" value="com.projectone.bankingsystem.controller.CustomerControllerTest" />
-      <option name="METHOD_NAME" value="addCustomer_IfSuccess_ReturnCustomerResponseDto" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -292,6 +276,22 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="CustomerControllerTest.updateCustomer_WhenCustomerDoesNotExist_Returns_NotFound" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="banking-system" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.projectone.bankingsystem.controller.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.projectone.bankingsystem.controller" />
+      <option name="MAIN_CLASS_NAME" value="com.projectone.bankingsystem.controller.CustomerControllerTest" />
+      <option name="METHOD_NAME" value="updateCustomer_WhenCustomerDoesNotExist_Returns_NotFound" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="BankingSystemApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <envs>
         <env name="DB_USERNAME" value="root" />
@@ -306,19 +306,19 @@
     </configuration>
     <list>
       <item itemvalue="JUnit.CustomerControllerTest.addCustomer_EmailAlreadyExist_Returns_Conflict" />
-      <item itemvalue="JUnit.CustomerControllerTest.addCustomer_IfSuccess_ReturnCustomerResponseDto" />
       <item itemvalue="JUnit.CustomerControllerTest.addCustomer_InvalidInput_Returns_BadRequest" />
       <item itemvalue="JUnit.CustomerControllerTest.getAllCustomer_WhenSuccess_Return_DefaultPageOfCustomer" />
       <item itemvalue="JUnit.CustomerControllerTest.getCustomerById_WhenCustomerDoesNotExist_Return_NotFound" />
+      <item itemvalue="JUnit.CustomerControllerTest.updateCustomer_WhenCustomerDoesNotExist_Returns_NotFound" />
       <item itemvalue="Spring Boot.BankingSystemApplication" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.CustomerControllerTest.updateCustomer_WhenCustomerDoesNotExist_Returns_NotFound" />
         <item itemvalue="JUnit.CustomerControllerTest.getAllCustomer_WhenSuccess_Return_DefaultPageOfCustomer" />
         <item itemvalue="JUnit.CustomerControllerTest.getCustomerById_WhenCustomerDoesNotExist_Return_NotFound" />
         <item itemvalue="JUnit.CustomerControllerTest.addCustomer_EmailAlreadyExist_Returns_Conflict" />
         <item itemvalue="JUnit.CustomerControllerTest.addCustomer_InvalidInput_Returns_BadRequest" />
-        <item itemvalue="JUnit.CustomerControllerTest.addCustomer_IfSuccess_ReturnCustomerResponseDto" />
       </list>
     </recent_temporary>
   </component>
