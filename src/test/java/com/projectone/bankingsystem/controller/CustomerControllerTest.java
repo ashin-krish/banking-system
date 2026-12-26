@@ -204,4 +204,26 @@ public class CustomerControllerTest
 
     }
 
+    @Test
+    void updateCustomer_WhenSuccessFull_Returns_Ok() throws Exception
+    {
+        CustomerUpdateDto updateDto = new CustomerUpdateDto();
+        updateDto.setLastName("ashKrish");
+        CustomerResponseDto responseDto = new CustomerResponseDto();
+        responseDto.setEmail("ashKrish");
+
+        String json = objectMapper.writeValueAsString(updateDto);
+
+        when(customerService.updateCustomer(eq(1L),any(CustomerUpdateDto.class))).thenReturn(responseDto);
+
+        mockMvc.perform(put("/api/customer/updateCustomer/id/1")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.email").value("ashKrish"));
+
+
+
+    }
+
 }
