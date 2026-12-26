@@ -8,10 +8,17 @@ import com.projectone.bankingsystem.service.CustomerService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.ResultActions;
 import tools.jackson.databind.ObjectMapper;
 import java.time.LocalDate;
+import java.util.List;
+
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -130,6 +137,34 @@ public class CustomerControllerTest
                         .content(json))
                 .andExpect(status().isConflict());
 
+
+    }
+
+    @Test
+    void getAllCustomer_WhenSuccess_Return_DefaultPageOfCustomer() throws Exception
+    {
+        CustomerResponseDto customer1 = new CustomerResponseDto();
+        customer1.setFirstName("ArunSPS");
+        customer1.setLastName("RahulSps");
+        customer1.setEmail("arun@gmail.com");
+
+        CustomerResponseDto customer2 = new CustomerResponseDto();
+        customer2.setFirstName("JohnSPS");
+        customer2.setLastName("DavidSps");
+        customer2.setEmail("john@gmail.com");
+
+        Pageable pageable = PageRequest.of(0,5);
+
+        Page<CustomerResponseDto> page = new PageImpl<>(List.of(customer1,customer2),pageable,2);
+
+        when(customerService.getAllCustomers(any(Pageable.class)))
+                .thenReturn(page);
+
+        ResultActions resultActions = mockMvc.perform(get("/api/customer/getAll"))
+                .andExpect(jsonPath("$.totalElements").value(2))
+                .andExpect(jsonPath("$.totalPages").value(1))
+                .andExpect(jsonPath("$.size").value(5))
+                .andExpect(jsonPath("$.number").value(0));
 
     }
 
