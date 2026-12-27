@@ -1,6 +1,7 @@
 package com.projectone.bankingsystem.mapper;
 
 import com.projectone.bankingsystem.dto.BankAccountResponseDto;
+import com.projectone.bankingsystem.dto.CreateBankAccountDto;
 import com.projectone.bankingsystem.entity.BankAccount;
 
 public class BankAccountMapper
@@ -13,5 +14,11 @@ public class BankAccountMapper
                 account.getBalance(),
                 account.getCreatedAt()
         );
+    }
+
+    public static BankAccount toEntity(CreateBankAccountDto createBankAccountDto)
+    {
+        return new BankAccount(createBankAccountDto.getAccountType(),createBankAccountDto.getAccountNumber());
+
     }
 }

@@ -40,8 +40,10 @@ public class BankAccountService
 
 
     @Transactional
-    public BankAccountResponseDto addBankAccount(Long customerId,BankAccount bankAccount)
+    public BankAccountResponseDto addBankAccount(Long customerId,CreateBankAccountDto createBankAccountDto)
     {
+        BankAccount bankAccount = BankAccountMapper.toEntity(createBankAccountDto);
+
         Customer customer = customerRepo.findById(customerId).orElseThrow(() -> new CustomerNotFoundException("customer Does Not Exist"));
 
         if (!customer.isActive())

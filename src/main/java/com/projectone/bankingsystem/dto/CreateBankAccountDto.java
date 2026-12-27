@@ -17,7 +17,7 @@ public class CreateBankAccountDto
     public CreateBankAccountDto() {
     }
 
-    @Enumerated(EnumType.STRING)
+
     @NotNull
     AccountType accountType;
 

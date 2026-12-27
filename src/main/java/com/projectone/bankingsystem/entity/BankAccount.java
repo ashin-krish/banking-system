@@ -104,5 +104,8 @@ public class BankAccount {
         transaction.setAccount(this);
     }
 
-
+    public BankAccount(AccountType accountType, String accountNumber) {
+        this.accountType = accountType;
+        this.accountNumber = accountNumber;
+    }
 }
