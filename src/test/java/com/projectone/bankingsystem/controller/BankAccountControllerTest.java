@@ -4,6 +4,7 @@ import com.projectone.bankingsystem.dto.BankAccountResponseDto;
 import com.projectone.bankingsystem.dto.CreateBankAccountDto;
 import com.projectone.bankingsystem.enums.AccountType;
 import com.projectone.bankingsystem.exception.CustomerNotFoundException;
+import com.projectone.bankingsystem.exception.InactiveCustomerException;
 import com.projectone.bankingsystem.service.BankAccountService;
 
 import com.projectone.bankingsystem.service.CustomerService;
@@ -73,15 +74,35 @@ thenReturn(responseDto);
 
         String json = objectMapper.writeValueAsString(createBankAccountDto);
 
-        when(bankAccountService.addBankAccount(1L,any(CreateBankAccountDto.class)))
+        when(bankAccountService.addBankAccount(eq(1L),any(CreateBankAccountDto.class)))
                 .thenThrow(CustomerNotFoundException.class);
 
 
-            mockMvc.perform(post("/api/bankAccount/addAccount/id/1"))
+            mockMvc.perform(post("/api/bankAccount/addAccount/id/1")
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content(json))
                     .andExpect(status().isNotFound());
 
+    }
+
+    @Test
+    void addBankAccount_whenCustomerIsNotActive_Return_Forbidden() throws Exception
+    {
+        CreateBankAccountDto createBankAccountDto = new CreateBankAccountDto();
+        createBankAccountDto.setAccountNumber("123456778909");
+        createBankAccountDto.setAccountType(AccountType.SAVINGS);
+        String json = objectMapper.writeValueAsString(createBankAccountDto);
+
+        when(bankAccountService.addBankAccount(eq(1L),any(CreateBankAccountDto.class)))
+                .thenThrow(InactiveCustomerException.class);
+
+        mockMvc.perform(post("/api/bankAccount/addAccount/id/1")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json))
+                .andExpect(status().isForbidden());
 
 
     }
 
+    @
 }
