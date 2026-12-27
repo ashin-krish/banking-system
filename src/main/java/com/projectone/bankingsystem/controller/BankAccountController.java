@@ -1,7 +1,6 @@
 package com.projectone.bankingsystem.controller;
 
 import com.projectone.bankingsystem.dto.*;
-import com.projectone.bankingsystem.entity.BankAccount;
 import com.projectone.bankingsystem.service.BankAccountService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
@@ -12,8 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.math.BigDecimal;
-import java.util.List;
+
 
 @RestController
 @RequestMapping("/api/bankAccount")
@@ -29,9 +27,9 @@ public class BankAccountController
 
     @PostMapping("/addAccount/id/{customerId}")
     public ResponseEntity<BankAccountResponseDto> addBankAccount(@PathVariable Long customerId,
-                                         @RequestBody @Valid BankAccount bankAccount)
+                                         @RequestBody @Valid CreateBankAccountDto createBankAccountDto)
     {
-        BankAccountResponseDto responseDto = bankAccountService.addBankAccount(customerId,bankAccount);
+        BankAccountResponseDto responseDto = bankAccountService.addBankAccount(customerId,createBankAccountDto);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(responseDto);
 
