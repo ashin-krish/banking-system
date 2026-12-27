@@ -19,6 +19,7 @@ import tools.jackson.databind.ObjectMapper;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -104,5 +105,16 @@ thenReturn(responseDto);
 
     }
 
-    @
+    @Test
+    void getAccountById_WhenSuccess_Returns_IsOk() throws Exception
+    {
+        BankAccountResponseDto responseDto = new BankAccountResponseDto();
+        responseDto.setAccountType(AccountType.SAVINGS);
+
+        when(bankAccountService.getBankAccountById(1L)).thenReturn(responseDto);
+
+        mockMvc.perform(get("/api/bankAccount/getAccountById/1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.accountType").value("SAVINGS"));
+    }
 }
