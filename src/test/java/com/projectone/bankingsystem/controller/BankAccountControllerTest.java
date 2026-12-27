@@ -2,9 +2,12 @@ package com.projectone.bankingsystem.controller;
 
 import com.projectone.bankingsystem.dto.BankAccountResponseDto;
 import com.projectone.bankingsystem.dto.CreateBankAccountDto;
+import com.projectone.bankingsystem.dto.DepositRequestDto;
 import com.projectone.bankingsystem.enums.AccountType;
+import com.projectone.bankingsystem.exception.BankAccountNotFoundException;
 import com.projectone.bankingsystem.exception.CustomerNotFoundException;
 import com.projectone.bankingsystem.exception.InactiveCustomerException;
+import com.projectone.bankingsystem.exception.InvalidTransactionAmountException;
 import com.projectone.bankingsystem.service.BankAccountService;
 
 import com.projectone.bankingsystem.service.CustomerService;
@@ -16,9 +19,11 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import tools.jackson.databind.ObjectMapper;
 
+import java.math.BigDecimal;
+
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -117,4 +122,52 @@ thenReturn(responseDto);
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.accountType").value("SAVINGS"));
     }
+
+    @Test
+    void getAccountById_WhenAccountDoesNotExists_Returns_NotFound() throws Exception
+    {
+        when(bankAccountService.getBankAccountById(1L)).thenThrow(BankAccountNotFoundException.class);
+
+        mockMvc.perform(get("/api/bankAccount/getAccountById/1"))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void depositMoney_WhenSuccess_Returns_IsOk() throws Exception
+    {
+        DepositRequestDto depositRequestDto = new DepositRequestDto();
+        depositRequestDto.setAccountId(1L);
+        depositRequestDto.setAmount(new BigDecimal("1000"));
+        BankAccountResponseDto responseDto = new BankAccountResponseDto();
+        responseDto.setAccountNumber("123456789101");
+
+        String json = objectMapper.writeValueAsString(depositRequestDto);
+
+        when(bankAccountService.deposit(any(DepositRequestDto.class))).thenReturn(responseDto);
+
+        mockMvc.perform(post("/api/bankAccount/depositMoney")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.accountNumber").value("123456789101"));
+
+        verify(bankAccountService, times(1))
+                .deposit(any(DepositRequestDto.class));
+
+    }
+
+    @Test
+    void depositMoney_WhenAmountISLessThatThanZero_Returns_BadRequest() throws Exception
+    {
+        DepositRequestDto depositRequestDto = new DepositRequestDto();
+        depositRequestDto.setAccountId(1L);
+        String json = objectMapper.writeValueAsString(depositRequestDto);
+
+        when(bankAccountService.deposit(any(DepositRequestDto.class))).thenThrow(InvalidTransactionAmountException.class);
+
+        mockMvc.perform(post("/api/bankAccount/depositMoney"))
+                .andExpect(status().isBadRequest());
+
+    }
 }
+
