@@ -43,9 +43,7 @@ public class BankAccount {
 
     LocalDateTime createdAt;
 
-  @OneToOne
-  @JoinColumn(name = "customer")
-  private AppUser appUser;
+
 
     @ManyToOne
     @JoinColumn(name = "customer_id",nullable = false)

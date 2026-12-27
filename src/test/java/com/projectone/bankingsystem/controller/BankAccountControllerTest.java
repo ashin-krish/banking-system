@@ -2,6 +2,7 @@ package com.projectone.bankingsystem.controller;
 
 import com.projectone.bankingsystem.service.BankAccountService;
 
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
@@ -19,6 +20,14 @@ public class BankAccountControllerTest
     MockMvc mockMvc;
 
     @Autowired
-    ObjectMapper objectMapper
+    ObjectMapper objectMapper;
+
+
+    @Test
+    void addBankAccount_WhenSuccess_Returns_IsCreated()
+    {
+
+
+    }
 
 }
