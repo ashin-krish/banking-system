@@ -155,6 +155,16 @@ thenReturn(responseDto);
     }
 
     @Test
+    void getAllAccounts_WhenCustomerDoesNotExist_ReturnsNotFound() throws Exception
+    {
+        when(bankAccountService.getAccountsByCustomerId(eq(1L), any(Pageable.class)))
+                .thenThrow(CustomerNotFoundException.class);
+
+        mockMvc.perform(get("/api/bankAccount/getAllAccountwithCustomerId/id/1"))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
     void depositMoney_WhenSuccess_Returns_IsOk() throws Exception
     {
         DepositRequestDto depositRequestDto = new DepositRequestDto();
