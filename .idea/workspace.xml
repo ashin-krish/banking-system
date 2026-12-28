@@ -5,10 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f8774678-bafa-499a-a257-f8d039b21f92" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/test/java/resources/application-test.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/projectone/bankingsystem/controller/TransactionControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/projectone/bankingsystem/controller/TransactionControllerTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/projectone/bankingsystem/integration/CustomerIntegrationTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/projectone/bankingsystem/integration/CustomerIntegrationTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -62,61 +59,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000135947585402" />
-      <entry key="MS500" value="1.2891900939436134" />
-      <entry key="S2" value="3.0600335886558607" />
-      <entry key="S5" value="4.065770194061258" />
-      <entry key="S10" value="4.5015352338094905" />
-      <entry key="S30" value="4.8263406125375194" />
-      <entry key="S60" value="4.912196478521313" />
-      <entry key="M2" value="4.955856198108263" />
-      <entry key="M5" value="5.074650492184272" />
-      <entry key="M10" value="7.840554771498218" />
-      <entry key="M15" value="14.310557275780363" />
-      <entry key="M30" value="37.83085802763091" />
-      <entry key="H1" value="90.20411917077931" />
-      <entry key="H2" value="249.7869958635892" />
-      <entry key="H4" value="600.2950100167601" />
-      <entry key="D1" value="2845.955623654659" />
-      <entry key="W1" value="5979.115222361821" />
+      <entry key="MS100" value="7.460507188579626E-49" />
+      <entry key="MS500" value="3.1237971585420484E-10" />
+      <entry key="S2" value="0.0070825705744497" />
+      <entry key="S5" value="0.2574075047911605" />
+      <entry key="S10" value="0.9617078135660779" />
+      <entry key="S30" value="2.457199389177429" />
+      <entry key="S60" value="3.398786996571265" />
+      <entry key="M2" value="6.381171285660179" />
+      <entry key="M5" value="15.836294540960514" />
+      <entry key="M10" value="24.907796856550316" />
+      <entry key="M15" value="32.91306384319109" />
+      <entry key="M30" value="57.34762361451121" />
+      <entry key="H1" value="109.6260713111509" />
+      <entry key="H2" value="266.153129590036" />
+      <entry key="H4" value="614.1990124453761" />
+      <entry key="D1" value="2863.617044455361" />
+      <entry key="W1" value="6006.1176514069775" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="2.6554136508428056E-186" />
-      <entry key="S10" value="2.4523673204189932E-93" />
-      <entry key="S30" value="4.400157247009192E-31" />
-      <entry key="S60" value="2.7092308341042093E-15" />
-      <entry key="M2" value="2.7759656843971893E-7" />
-      <entry key="M5" value="0.023323921230069673" />
-      <entry key="M10" value="1.2863087758962506" />
-      <entry key="M15" value="5.381809222911925" />
-      <entry key="M30" value="24.93895132576279" />
-      <entry key="H1" value="67.6656015819071" />
-      <entry key="H2" value="171.77119909057217" />
-      <entry key="H4" value="392.7262069527794" />
-      <entry key="D1" value="1929.6490404109459" />
-      <entry key="W1" value="3855.9580630306427" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000000000013805" />
+      <entry key="S2" value="1.0011427988329644" />
+      <entry key="S5" value="1.106305596100383" />
+      <entry key="S10" value="1.651256173210517" />
+      <entry key="S30" value="3.4759348001451995" />
+      <entry key="S60" value="4.572417765621138" />
+      <entry key="M2" value="5.625492983029208" />
+      <entry key="M5" value="7.054216616096563" />
+      <entry key="M10" value="8.52527520889215" />
+      <entry key="M15" value="11.643393666764768" />
+      <entry key="M30" value="28.514221593390076" />
+      <entry key="H1" value="69.27987181745769" />
+      <entry key="H2" value="171.3063110685906" />
+      <entry key="H4" value="390.82644990504923" />
+      <entry key="D1" value="1929.655003330954" />
+      <entry key="W1" value="3862.3867435943807" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8066539445089611" />
-      <entry key="MS500" value="1.2407645902192654" />
-      <entry key="S2" value="3.0378193632874573" />
-      <entry key="S5" value="4.054593366831315" />
-      <entry key="S10" value="4.49544988918883" />
-      <entry key="S30" value="4.824188621339341" />
-      <entry key="S60" value="4.911104149405171" />
-      <entry key="M2" value="4.9553061548622415" />
-      <entry key="M5" value="5.097648339028056" />
-      <entry key="M10" value="9.123938878102436" />
-      <entry key="M15" value="19.684541670662174" />
-      <entry key="M30" value="62.75195053819256" />
-      <entry key="H1" value="157.84446959129107" />
-      <entry key="H2" value="421.52351066398785" />
-      <entry key="H4" value="992.979603977393" />
-      <entry key="D1" value="4775.567579815928" />
-      <entry key="W1" value="9835.062321793761" />
+      <entry key="MS100" value="0.006258358418668921" />
+      <entry key="MS500" value="0.3624867084537751" />
+      <entry key="S2" value="0.7829612685480108" />
+      <entry key="S5" value="1.2371217236389522" />
+      <entry key="S10" value="2.4760760878979164" />
+      <entry key="S30" value="5.803090633524034" />
+      <entry key="S60" value="7.8777607454312095" />
+      <entry key="M2" value="11.940340316191115" />
+      <entry key="M5" value="22.84991616241166" />
+      <entry key="M10" value="33.40688209043202" />
+      <entry key="M15" value="44.533746796206884" />
+      <entry key="M30" value="85.83801097757902" />
+      <entry key="H1" value="178.87839513331716" />
+      <entry key="H2" value="437.424108750573" />
+      <entry key="H4" value="1004.9837172011602" />
+      <entry key="D1" value="4793.234920848113" />
+      <entry key="W1" value="9868.493407899387" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -180,6 +177,7 @@
     "JUnit.CustomerControllerTest.updateCustomer_WhenCustomerDoesNotExist_Returns_NotFound.executor": "Run",
     "JUnit.CustomerControllerTest.updateCustomer_WhenEmailAlreadyExist_Returns_Conflict.executor": "Run",
     "JUnit.CustomerControllerTest.updateCustomer_WhenSuccessFull_Returns_Ok.executor": "Run",
+    "JUnit.CustomerIntegrationTest.test.executor": "Run",
     "JUnit.CustomerServiceTest.addCustomer_WhenSameEmailExistsForAddCustomer_ThrowsEmailAlreadyExist.executor": "Run",
     "JUnit.CustomerServiceTest.customerAdd_IfSuccess_Return_CustomerResponseDto.executor": "Run",
     "JUnit.CustomerServiceTest.deActivateCustomer_WhenCustomerIsNoFound_ThrowCustomerNotFoundException.executor": "Run",
@@ -233,7 +231,23 @@
     ]
   }
 }]]></component>
-  <component name="RunManager" selected="JUnit.TransactionControllerTest.getTransactionByTypeAndAccountId_WhenSuccess_Returns_IsOk">
+  <component name="RunManager" selected="JUnit.CustomerIntegrationTest.test">
+    <configuration name="CustomerIntegrationTest.test" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="banking-system" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.projectone.bankingsystem.integration.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.projectone.bankingsystem.integration" />
+      <option name="MAIN_CLASS_NAME" value="com.projectone.bankingsystem.integration.CustomerIntegrationTest" />
+      <option name="METHOD_NAME" value="test" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="TransactionControllerTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="banking-system" />
       <extension name="coverage">
@@ -245,22 +259,6 @@
       <option name="PACKAGE_NAME" value="com.projectone.bankingsystem.controller" />
       <option name="MAIN_CLASS_NAME" value="com.projectone.bankingsystem.controller.TransactionControllerTest" />
       <option name="TEST_OBJECT" value="class" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="TransactionControllerTest.getAllTransaction_WhenSuccess_return_isOk" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="banking-system" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="com.projectone.bankingsystem.controller.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="com.projectone.bankingsystem.controller" />
-      <option name="MAIN_CLASS_NAME" value="com.projectone.bankingsystem.controller.TransactionControllerTest" />
-      <option name="METHOD_NAME" value="getAllTransaction_WhenSuccess_return_isOk" />
-      <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -326,8 +324,8 @@
       </method>
     </configuration>
     <list>
+      <item itemvalue="JUnit.CustomerIntegrationTest.test" />
       <item itemvalue="JUnit.TransactionControllerTest" />
-      <item itemvalue="JUnit.TransactionControllerTest.getAllTransaction_WhenSuccess_return_isOk" />
       <item itemvalue="JUnit.TransactionControllerTest.getTransactionByAccountId_WhenSuccess_Returns_isOk" />
       <item itemvalue="JUnit.TransactionControllerTest.getTransactionByTypeAndAccountId_WhenSuccess_Returns_IsOk" />
       <item itemvalue="JUnit.TransactionControllerTest.getTransactionByType_WhenSuccess_Returns_IsOk" />
@@ -335,11 +333,11 @@
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.CustomerIntegrationTest.test" />
         <item itemvalue="JUnit.TransactionControllerTest.getTransactionByTypeAndAccountId_WhenSuccess_Returns_IsOk" />
         <item itemvalue="JUnit.TransactionControllerTest" />
         <item itemvalue="JUnit.TransactionControllerTest.getTransactionByType_WhenSuccess_Returns_IsOk" />
         <item itemvalue="JUnit.TransactionControllerTest.getTransactionByAccountId_WhenSuccess_Returns_isOk" />
-        <item itemvalue="JUnit.TransactionControllerTest.getAllTransaction_WhenSuccess_return_isOk" />
       </list>
     </recent_temporary>
   </component>
