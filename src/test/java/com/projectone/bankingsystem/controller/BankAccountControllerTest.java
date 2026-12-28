@@ -186,11 +186,14 @@ thenReturn(responseDto);
     {
         DepositRequestDto depositRequestDto = new DepositRequestDto();
         depositRequestDto.setAccountId(1L);
+        depositRequestDto.setAmount(new BigDecimal("100"));
         String json = objectMapper.writeValueAsString(depositRequestDto);
 
         when(bankAccountService.deposit(any(DepositRequestDto.class))).thenThrow(InvalidTransactionAmountException.class);
 
-        mockMvc.perform(post("/api/bankAccount/depositMoney"))
+        mockMvc.perform(post("/api/bankAccount/depositMoney")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json))
                 .andExpect(status().isBadRequest());
 
     }
