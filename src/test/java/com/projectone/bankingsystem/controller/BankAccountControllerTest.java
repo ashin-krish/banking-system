@@ -333,6 +333,22 @@ thenReturn(responseDto);
     }
 
     @Test
+    void transferMoney_WhenAccountIdIsMissing_ReturnsBadRequest() throws Exception
+    {
+        TransferDtoRequest transferDtoRequest = new TransferDtoRequest();
+        transferDtoRequest.setToAccountId(2L);
+        transferDtoRequest.setAmount(new BigDecimal("100"));
+        String json = objectMapper.writeValueAsString(transferDtoRequest);
+
+        mockMvc.perform(post("/api/bankAccount/transferMoney")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json))
+                .andExpect(status().isBadRequest());
+
+        verify(bankAccountService, never()).transferMoney(any(TransferDtoRequest.class));
+    }
+
+    @Test
     void transferMoney_WhenAccountDoesNotExist_ReturnsNotFound() throws Exception
     {
         TransferDtoRequest transferDtoRequest = new TransferDtoRequest();
