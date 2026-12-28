@@ -13,14 +13,13 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import tools.jackson.databind.ObjectMapper;
-
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-
+import static org.hamcrest.Matchers.hasSize;
 import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -74,6 +73,74 @@ public class TransactionControllerTest
 
 
         }
+
+
+    @Test
+     void getTransactionByAccountId_WhenSuccess_Returns_isOk() throws Exception
+     {
+         TransactionResponseDto responseDto = new TransactionResponseDto();
+         TransactionResponseDto transactionResponseDto = new TransactionResponseDto();
+         TransactionResponseDto transactionResponseDto1 = new TransactionResponseDto();
+
+         List<TransactionResponseDto> responseDtos = List.of(responseDto,transactionResponseDto,transactionResponseDto1);
+
+         when(transactionService.getTransactionsByAccountId(1L)).thenReturn(responseDtos);
+
+         mockMvc.perform(get("/api/transaction/getTransactionsByAccountId/1"))
+                 .andExpect(status().isOk())
+                 .andExpect(jsonPath("$",hasSize(3)));
+
+         verify(transactionService, times(1))
+                 .getTransactionsByAccountId(1L);
+
+     }
+
+     @Test
+    void getTransactionByType_WhenSuccess_Returns_IsOk() throws Exception
+     {
+         Pageable pageable = PageRequest.of(0,5);
+
+         TransactionResponseDto responseDto = new TransactionResponseDto();
+         responseDto.setTransactionType(TransactionType.WITHDRAWAL);
+         TransactionResponseDto responseDto1 =  new TransactionResponseDto();
+         TransactionResponseDto responseDto2 = new TransactionResponseDto();
+
+         Page<TransactionResponseDto> responseDtos = new PageImpl<>(List.of(responseDto,responseDto1,responseDto2),pageable,3);
+
+         when(transactionService.getTransactionByType(eq(TransactionType.WITHDRAWAL),any(Pageable.class))).thenReturn(responseDtos);
+
+         mockMvc.perform(get("/api/transaction/getAllByTransactionType")
+                         .param("transactionType","WITHDRAWAL"))
+                 .andExpect(status().isOk())
+                 .andExpect(jsonPath("$.totalElements").value(3))
+                 .andExpect(jsonPath("$.content[0].transactionType").value("WITHDRAWAL"));
+
+     }
+
+
+     @Test
+    void getTransactionByTypeAndAccountId_WhenSuccess_Returns_IsOk() throws Exception
+     {
+         TransactionResponseDto responseDto = new TransactionResponseDto();
+         TransactionResponseDto responseDto1 = new TransactionResponseDto();
+         TransactionResponseDto responseDto2 = new TransactionResponseDto();
+
+         Pageable pageable = PageRequest.of(0,5);
+
+         Page<TransactionResponseDto> responseDtos = new PageImpl<>(List.of(responseDto,
+                 responseDto1,responseDto2),pageable,3);
+
+
+         when(transactionService.getTransactionByTypeAndAccountId(eq(1L), eq(TransactionType.DEPOSIT), any(Pageable.class))).thenReturn(responseDtos);
+
+         mockMvc.perform(get("/api/transaction/getTransactionsByTypeAndAccountId/1")
+                 .param("transactionType","DEPOSIT"))
+                 .andExpect(status().isOk())
+                 .andExpect(jsonPath("$.totalElements").value(3));
+
+
+
+     }
 
 
 
