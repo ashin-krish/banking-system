@@ -332,5 +332,23 @@ thenReturn(responseDto);
         verify(bankAccountService, never()).transferMoney(any(TransferDtoRequest.class));
     }
 
+    @Test
+    void transferMoney_WhenAccountDoesNotExist_ReturnsNotFound() throws Exception
+    {
+        TransferDtoRequest transferDtoRequest = new TransferDtoRequest();
+        transferDtoRequest.setFromAccountId(1L);
+        transferDtoRequest.setToAccountId(2L);
+        transferDtoRequest.setAmount(new BigDecimal("100"));
+        String json = objectMapper.writeValueAsString(transferDtoRequest);
+
+        when(bankAccountService.transferMoney(any(TransferDtoRequest.class)))
+                .thenThrow(BankAccountNotFoundException.class);
+
+        mockMvc.perform(post("/api/bankAccount/transferMoney")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json))
+                .andExpect(status().isNotFound());
+    }
+
 }
 
