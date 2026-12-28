@@ -183,7 +183,7 @@ thenReturn(responseDto);
     }
 
     @Test
-    void depositMoney_WhenAmountISLessThatThanZero_Returns_BadRequest() throws Exception
+    void depositMoney_WhenServiceRejectsAmount_ReturnsBadRequest() throws Exception
     {
         DepositRequestDto depositRequestDto = new DepositRequestDto();
         depositRequestDto.setAccountId(1L);
