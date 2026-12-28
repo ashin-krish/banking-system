@@ -197,7 +197,9 @@ thenReturn(responseDto);
 
         when(bankAccountService.deposit(any(DepositRequestDto.class))).thenThrow(InvalidTransactionAmountException.class);
 
-        mockMvc.perform(post("/api/bankAccount/depositMoney"))
+        mockMvc.perform(post("/api/bankAccount/depositMoney")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json))
                 .andExpect(status().isBadRequest());
 
     }
