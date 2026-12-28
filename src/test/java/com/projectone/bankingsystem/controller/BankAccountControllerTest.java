@@ -315,5 +315,22 @@ thenReturn(responseDto);
 
     }
 
+    @Test
+    void transferMoney_WhenAmountIsInvalid_ReturnsBadRequest() throws Exception
+    {
+        TransferDtoRequest transferDtoRequest = new TransferDtoRequest();
+        transferDtoRequest.setFromAccountId(1L);
+        transferDtoRequest.setToAccountId(2L);
+        transferDtoRequest.setAmount(BigDecimal.ZERO);
+        String json = objectMapper.writeValueAsString(transferDtoRequest);
+
+        mockMvc.perform(post("/api/bankAccount/transferMoney")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json))
+                .andExpect(status().isBadRequest());
+
+        verify(bankAccountService, never()).transferMoney(any(TransferDtoRequest.class));
+    }
+
 }
 
