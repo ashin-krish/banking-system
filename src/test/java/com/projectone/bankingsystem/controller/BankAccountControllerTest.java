@@ -238,6 +238,22 @@ thenReturn(responseDto);
     }
 
     @Test
+    void withdrawMoney_WhenAmountIsInvalid_ReturnsBadRequest() throws Exception
+    {
+        WithdrawalRequestDto withdrawalRequestDto = new WithdrawalRequestDto();
+        withdrawalRequestDto.setAccountId(1L);
+        withdrawalRequestDto.setAmount(BigDecimal.ZERO);
+        String json = objectMapper.writeValueAsString(withdrawalRequestDto);
+
+        mockMvc.perform(post("/api/bankAccount/withDrawMoney")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json))
+                .andExpect(status().isBadRequest());
+
+        verify(bankAccountService, never()).withdraw(any(WithdrawalRequestDto.class));
+    }
+
+    @Test
     void transferMoney_whenSuccess_Return_isOk() throws Exception
     {
         TransferDtoRequest transferDtoRequest = new TransferDtoRequest();
