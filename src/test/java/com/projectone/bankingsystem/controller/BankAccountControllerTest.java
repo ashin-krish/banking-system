@@ -278,6 +278,23 @@ thenReturn(responseDto);
     }
 
     @Test
+    void withdrawMoney_WhenBalanceIsInsufficient_ReturnsConflict() throws Exception
+    {
+        WithdrawalRequestDto withdrawalRequestDto = new WithdrawalRequestDto();
+        withdrawalRequestDto.setAccountId(1L);
+        withdrawalRequestDto.setAmount(new BigDecimal("100"));
+        String json = objectMapper.writeValueAsString(withdrawalRequestDto);
+
+        when(bankAccountService.withdraw(any(WithdrawalRequestDto.class)))
+                .thenThrow(InsufficientBalanceException.class);
+
+        mockMvc.perform(post("/api/bankAccount/withDrawMoney")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json))
+                .andExpect(status().isConflict());
+    }
+
+    @Test
     void transferMoney_whenSuccess_Return_isOk() throws Exception
     {
         TransferDtoRequest transferDtoRequest = new TransferDtoRequest();
