@@ -1,9 +1,6 @@
 package com.projectone.bankingsystem.controller;
 
-import com.projectone.bankingsystem.dto.BankAccountResponseDto;
-import com.projectone.bankingsystem.dto.CreateBankAccountDto;
-import com.projectone.bankingsystem.dto.DepositRequestDto;
-import com.projectone.bankingsystem.dto.WithdrawalRequestDto;
+import com.projectone.bankingsystem.dto.*;
 import com.projectone.bankingsystem.enums.AccountType;
 import com.projectone.bankingsystem.exception.BankAccountNotFoundException;
 import com.projectone.bankingsystem.exception.CustomerNotFoundException;
@@ -189,6 +186,33 @@ thenReturn(responseDto);
                 .content(json))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.accountNumber").value("123456789102"));
+
+
+    }
+
+    @Test
+    void transferMoney_whenSuccess_Return_isOk() throws Exception
+    {
+        TransferDtoRequest transferDtoRequest = new TransferDtoRequest();
+        transferDtoRequest.setFromAccountId(1L);
+        transferDtoRequest.setToAccountId(2L);
+        transferDtoRequest.setAmount(new BigDecimal("1000"));
+
+        TransferResponseDto responseDto = new TransferResponseDto();
+
+        responseDto.setAmount(new BigDecimal("1000"));
+        responseDto.setFromAccountId(1L);
+        responseDto.setToAccountId(2L);
+
+        String json = objectMapper.writeValueAsString(transferDtoRequest);
+
+        when(bankAccountService.transferMoney(any(TransferDtoRequest.class))).thenReturn(responseDto);
+
+        mockMvc.perform(post("/api/bankAccount/transferMoney")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.amount").value("1000"));
 
 
     }
