@@ -2,6 +2,7 @@ package com.projectone.bankingsystem.controller;
 
 import com.projectone.bankingsystem.dto.TransactionResponseDto;
 import com.projectone.bankingsystem.enums.TransactionType;
+import com.projectone.bankingsystem.exception.BankAccountNotFoundException;
 import com.projectone.bankingsystem.exception.TransactionNotFoundException;
 import com.projectone.bankingsystem.service.TransactionService;
 import org.junit.jupiter.api.Test;
@@ -105,6 +106,16 @@ public class TransactionControllerTest
                  .getTransactionsByAccountId(1L);
 
      }
+
+    @Test
+    void getTransactionByAccountId_WhenAccountDoesNotExist_ReturnsNotFound() throws Exception
+    {
+        when(transactionService.getTransactionsByAccountId(1L))
+                .thenThrow(new BankAccountNotFoundException("Bank Account Not Found"));
+
+        mockMvc.perform(get("/api/transaction/getTransactionsByAccountId/1"))
+                .andExpect(status().isNotFound());
+    }
 
      @Test
     void getTransactionByType_WhenSuccess_Returns_IsOk() throws Exception
