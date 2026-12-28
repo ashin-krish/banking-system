@@ -150,6 +150,16 @@ public class TransactionControllerTest
                  .getTransactionByType(any(TransactionType.class), any(Pageable.class));
      }
 
+     @Test
+     void getTransactionByType_WhenTypeIsMissing_ReturnsBadRequest() throws Exception
+     {
+         mockMvc.perform(get("/api/transaction/getAllByTransactionType"))
+                 .andExpect(status().isBadRequest());
+
+         verify(transactionService, never())
+                 .getTransactionByType(any(TransactionType.class), any(Pageable.class));
+     }
+
 
      @Test
     void getTransactionByTypeAndAccountId_WhenSuccess_Returns_IsOk() throws Exception
