@@ -5,6 +5,7 @@ import com.projectone.bankingsystem.enums.AccountType;
 import com.projectone.bankingsystem.exception.BankAccountNotFoundException;
 import com.projectone.bankingsystem.exception.CustomerNotFoundException;
 import com.projectone.bankingsystem.exception.InactiveCustomerException;
+import com.projectone.bankingsystem.exception.InsufficientBalanceException;
 import com.projectone.bankingsystem.exception.InvalidTransactionAmountException;
 import com.projectone.bankingsystem.service.BankAccountService;
 
@@ -241,6 +242,22 @@ thenReturn(responseDto);
                 .andExpect(jsonPath("$.accountNumber").value("123456789102"));
 
 
+    }
+
+    @Test
+    void withdrawMoney_WhenAmountIsInvalid_ReturnsBadRequest() throws Exception
+    {
+        WithdrawalRequestDto withdrawalRequestDto = new WithdrawalRequestDto();
+        withdrawalRequestDto.setAccountId(1L);
+        withdrawalRequestDto.setAmount(BigDecimal.ZERO);
+        String json = objectMapper.writeValueAsString(withdrawalRequestDto);
+
+        mockMvc.perform(post("/api/bankAccount/withDrawMoney")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json))
+                .andExpect(status().isBadRequest());
+
+        verify(bankAccountService, never()).withdraw(any(WithdrawalRequestDto.class));
     }
 
     @Test
