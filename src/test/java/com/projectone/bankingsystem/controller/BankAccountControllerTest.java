@@ -109,6 +109,22 @@ thenReturn(responseDto);
     }
 
     @Test
+    void addBankAccount_WhenAccountNumberIsInvalid_ReturnsBadRequest() throws Exception
+    {
+        CreateBankAccountDto createBankAccountDto = new CreateBankAccountDto();
+        createBankAccountDto.setAccountNumber("invalid");
+        createBankAccountDto.setAccountType(AccountType.SAVINGS);
+        String json = objectMapper.writeValueAsString(createBankAccountDto);
+
+        mockMvc.perform(post("/api/bankAccount/addAccount/id/1")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json))
+                .andExpect(status().isBadRequest());
+
+        verify(bankAccountService, never()).addBankAccount(eq(1L), any(CreateBankAccountDto.class));
+    }
+
+    @Test
     void getAccountById_WhenSuccess_Returns_IsOk() throws Exception
     {
         BankAccountResponseDto responseDto = new BankAccountResponseDto();
