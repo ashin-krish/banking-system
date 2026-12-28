@@ -139,6 +139,17 @@ public class TransactionControllerTest
 
      }
 
+     @Test
+     void getTransactionByType_WhenTypeIsInvalid_ReturnsBadRequest() throws Exception
+     {
+         mockMvc.perform(get("/api/transaction/getAllByTransactionType")
+                         .param("transactionType", "NOT_A_TRANSACTION_TYPE"))
+                 .andExpect(status().isBadRequest());
+
+         verify(transactionService, never())
+                 .getTransactionByType(any(TransactionType.class), any(Pageable.class));
+     }
+
 
      @Test
     void getTransactionByTypeAndAccountId_WhenSuccess_Returns_IsOk() throws Exception
