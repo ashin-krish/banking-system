@@ -98,6 +98,9 @@ public class BankAccount {
         this.customer = customer;
     }
 
+    public BankAccount() {
+    }
+
     public void addTransaction(Transaction transaction)
     {
         transactions.add(transaction);

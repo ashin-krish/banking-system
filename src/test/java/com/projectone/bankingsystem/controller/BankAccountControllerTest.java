@@ -3,6 +3,7 @@ package com.projectone.bankingsystem.controller;
 import com.projectone.bankingsystem.dto.BankAccountResponseDto;
 import com.projectone.bankingsystem.dto.CreateBankAccountDto;
 import com.projectone.bankingsystem.dto.DepositRequestDto;
+import com.projectone.bankingsystem.dto.WithdrawalRequestDto;
 import com.projectone.bankingsystem.enums.AccountType;
 import com.projectone.bankingsystem.exception.BankAccountNotFoundException;
 import com.projectone.bankingsystem.exception.CustomerNotFoundException;
@@ -168,7 +169,29 @@ thenReturn(responseDto);
         mockMvc.perform(post("/api/bankAccount/depositMoney"))
                 .andExpect(status().isBadRequest());
 
+    }
+
+    @Test
+    void withDrawMoney_WhenSuccess_Return_s_IsOk() throws Exception
+    {
+
+        WithdrawalRequestDto withdrawalRequestDto = new WithdrawalRequestDto();
+        withdrawalRequestDto.setAccountId(1L);
+        withdrawalRequestDto.setAmount(new BigDecimal("1000"));
+        BankAccountResponseDto bankAccountResponseDto = new BankAccountResponseDto();
+        bankAccountResponseDto.setAccountNumber("123456789102");
+        String json = objectMapper.writeValueAsString(withdrawalRequestDto);
+
+        when(bankAccountService.withdraw(any(WithdrawalRequestDto.class))).thenReturn(bankAccountResponseDto);
+
+        mockMvc.perform(post("/api/bankAccount/withDrawMoney")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.accountNumber").value("123456789102"));
+
 
     }
+
 }
 
