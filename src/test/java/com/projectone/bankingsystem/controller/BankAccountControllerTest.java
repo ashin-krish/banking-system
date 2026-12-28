@@ -350,5 +350,23 @@ thenReturn(responseDto);
                 .andExpect(status().isNotFound());
     }
 
+    @Test
+    void transferMoney_WhenBalanceIsInsufficient_ReturnsConflict() throws Exception
+    {
+        TransferDtoRequest transferDtoRequest = new TransferDtoRequest();
+        transferDtoRequest.setFromAccountId(1L);
+        transferDtoRequest.setToAccountId(2L);
+        transferDtoRequest.setAmount(new BigDecimal("100"));
+        String json = objectMapper.writeValueAsString(transferDtoRequest);
+
+        when(bankAccountService.transferMoney(any(TransferDtoRequest.class)))
+                .thenThrow(InsufficientBalanceException.class);
+
+        mockMvc.perform(post("/api/bankAccount/transferMoney")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json))
+                .andExpect(status().isConflict());
+    }
+
 }
 
