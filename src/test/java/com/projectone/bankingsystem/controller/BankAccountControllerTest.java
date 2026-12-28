@@ -12,6 +12,7 @@ import com.projectone.bankingsystem.service.CustomerService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -143,6 +144,16 @@ thenReturn(responseDto);
         when(bankAccountService.getBankAccountById(1L)).thenThrow(BankAccountNotFoundException.class);
 
         mockMvc.perform(get("/api/bankAccount/getAccountById/1"))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void getAllAccounts_WhenCustomerDoesNotExist_ReturnsNotFound() throws Exception
+    {
+        when(bankAccountService.getAccountsByCustomerId(eq(1L), any(Pageable.class)))
+                .thenThrow(CustomerNotFoundException.class);
+
+        mockMvc.perform(get("/api/bankAccount/getAllAccountwithCustomerId/id/1"))
                 .andExpect(status().isNotFound());
     }
 
