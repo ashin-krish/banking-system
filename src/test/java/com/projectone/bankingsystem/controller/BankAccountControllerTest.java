@@ -199,6 +199,23 @@ thenReturn(responseDto);
     }
 
     @Test
+    void depositMoney_WhenAccountDoesNotExist_ReturnsNotFound() throws Exception
+    {
+        DepositRequestDto depositRequestDto = new DepositRequestDto();
+        depositRequestDto.setAccountId(1L);
+        depositRequestDto.setAmount(new BigDecimal("100"));
+        String json = objectMapper.writeValueAsString(depositRequestDto);
+
+        when(bankAccountService.deposit(any(DepositRequestDto.class)))
+                .thenThrow(BankAccountNotFoundException.class);
+
+        mockMvc.perform(post("/api/bankAccount/depositMoney")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
     void withDrawMoney_WhenSuccess_Return_s_IsOk() throws Exception
     {
 
