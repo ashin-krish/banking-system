@@ -12,12 +12,17 @@ import com.projectone.bankingsystem.service.CustomerService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import tools.jackson.databind.ObjectMapper;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
@@ -128,6 +133,25 @@ thenReturn(responseDto);
 
         mockMvc.perform(get("/api/bankAccount/getAccountById/1"))
                 .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void getAllAccounts_WhenCustomerExists_ReturnsAccountPage() throws Exception
+    {
+        BankAccountResponseDto account = new BankAccountResponseDto();
+        account.setAccountNumber("123456789101");
+        account.setAccountType(AccountType.SAVINGS);
+
+        Pageable pageable = PageRequest.of(0, 10);
+        Page<BankAccountResponseDto> page = new PageImpl<>(List.of(account), pageable, 1);
+
+        when(bankAccountService.getAccountsByCustomerId(eq(1L), any(Pageable.class))).thenReturn(page);
+
+        mockMvc.perform(get("/api/bankAccount/getAllAccountwithCustomerId/id/1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElements").value(1))
+                .andExpect(jsonPath("$.content[0].accountNumber").value("123456789101"))
+                .andExpect(jsonPath("$.content[0].accountType").value("SAVINGS"));
     }
 
     @Test
