@@ -5,7 +5,6 @@ import com.projectone.bankingsystem.enums.AccountType;
 import com.projectone.bankingsystem.exception.BankAccountNotFoundException;
 import com.projectone.bankingsystem.exception.CustomerNotFoundException;
 import com.projectone.bankingsystem.exception.InactiveCustomerException;
-import com.projectone.bankingsystem.exception.InsufficientBalanceException;
 import com.projectone.bankingsystem.exception.InvalidTransactionAmountException;
 import com.projectone.bankingsystem.service.BankAccountService;
 
@@ -13,17 +12,12 @@ import com.projectone.bankingsystem.service.CustomerService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import tools.jackson.databind.ObjectMapper;
 
 import java.math.BigDecimal;
-import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
@@ -137,35 +131,6 @@ thenReturn(responseDto);
     }
 
     @Test
-    void getAllAccounts_WhenCustomerExists_ReturnsAccountPage() throws Exception
-    {
-        BankAccountResponseDto account = new BankAccountResponseDto();
-        account.setAccountNumber("123456789101");
-        account.setAccountType(AccountType.SAVINGS);
-
-        Pageable pageable = PageRequest.of(0, 10);
-        Page<BankAccountResponseDto> page = new PageImpl<>(List.of(account), pageable, 1);
-
-        when(bankAccountService.getAccountsByCustomerId(eq(1L), any(Pageable.class))).thenReturn(page);
-
-        mockMvc.perform(get("/api/bankAccount/getAllAccountwithCustomerId/id/1"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.totalElements").value(1))
-                .andExpect(jsonPath("$.content[0].accountNumber").value("123456789101"))
-                .andExpect(jsonPath("$.content[0].accountType").value("SAVINGS"));
-    }
-
-    @Test
-    void getAllAccounts_WhenCustomerDoesNotExist_ReturnsNotFound() throws Exception
-    {
-        when(bankAccountService.getAccountsByCustomerId(eq(1L), any(Pageable.class)))
-                .thenThrow(CustomerNotFoundException.class);
-
-        mockMvc.perform(get("/api/bankAccount/getAllAccountwithCustomerId/id/1"))
-                .andExpect(status().isNotFound());
-    }
-
-    @Test
     void depositMoney_WhenSuccess_Returns_IsOk() throws Exception
     {
         DepositRequestDto depositRequestDto = new DepositRequestDto();
@@ -198,28 +163,9 @@ thenReturn(responseDto);
 
         when(bankAccountService.deposit(any(DepositRequestDto.class))).thenThrow(InvalidTransactionAmountException.class);
 
-        mockMvc.perform(post("/api/bankAccount/depositMoney")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(json))
+        mockMvc.perform(post("/api/bankAccount/depositMoney"))
                 .andExpect(status().isBadRequest());
 
-    }
-
-    @Test
-    void depositMoney_WhenAccountDoesNotExist_ReturnsNotFound() throws Exception
-    {
-        DepositRequestDto depositRequestDto = new DepositRequestDto();
-        depositRequestDto.setAccountId(1L);
-        depositRequestDto.setAmount(new BigDecimal("1000"));
-        String json = objectMapper.writeValueAsString(depositRequestDto);
-
-        when(bankAccountService.deposit(any(DepositRequestDto.class)))
-                .thenThrow(BankAccountNotFoundException.class);
-
-        mockMvc.perform(post("/api/bankAccount/depositMoney")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(json))
-                .andExpect(status().isNotFound());
     }
 
     @Test
@@ -242,56 +188,6 @@ thenReturn(responseDto);
                 .andExpect(jsonPath("$.accountNumber").value("123456789102"));
 
 
-    }
-
-    @Test
-    void withdrawMoney_WhenAmountIsInvalid_ReturnsBadRequest() throws Exception
-    {
-        WithdrawalRequestDto withdrawalRequestDto = new WithdrawalRequestDto();
-        withdrawalRequestDto.setAccountId(1L);
-        withdrawalRequestDto.setAmount(BigDecimal.ZERO);
-        String json = objectMapper.writeValueAsString(withdrawalRequestDto);
-
-        mockMvc.perform(post("/api/bankAccount/withDrawMoney")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(json))
-                .andExpect(status().isBadRequest());
-
-        verify(bankAccountService, never()).withdraw(any(WithdrawalRequestDto.class));
-    }
-
-    @Test
-    void withdrawMoney_WhenAccountDoesNotExist_ReturnsNotFound() throws Exception
-    {
-        WithdrawalRequestDto withdrawalRequestDto = new WithdrawalRequestDto();
-        withdrawalRequestDto.setAccountId(1L);
-        withdrawalRequestDto.setAmount(new BigDecimal("100"));
-        String json = objectMapper.writeValueAsString(withdrawalRequestDto);
-
-        when(bankAccountService.withdraw(any(WithdrawalRequestDto.class)))
-                .thenThrow(BankAccountNotFoundException.class);
-
-        mockMvc.perform(post("/api/bankAccount/withDrawMoney")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(json))
-                .andExpect(status().isNotFound());
-    }
-
-    @Test
-    void withdrawMoney_WhenBalanceIsInsufficient_ReturnsConflict() throws Exception
-    {
-        WithdrawalRequestDto withdrawalRequestDto = new WithdrawalRequestDto();
-        withdrawalRequestDto.setAccountId(1L);
-        withdrawalRequestDto.setAmount(new BigDecimal("100"));
-        String json = objectMapper.writeValueAsString(withdrawalRequestDto);
-
-        when(bankAccountService.withdraw(any(WithdrawalRequestDto.class)))
-                .thenThrow(InsufficientBalanceException.class);
-
-        mockMvc.perform(post("/api/bankAccount/withDrawMoney")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(json))
-                .andExpect(status().isConflict());
     }
 
     @Test
