@@ -261,6 +261,23 @@ thenReturn(responseDto);
     }
 
     @Test
+    void withdrawMoney_WhenAccountDoesNotExist_ReturnsNotFound() throws Exception
+    {
+        WithdrawalRequestDto withdrawalRequestDto = new WithdrawalRequestDto();
+        withdrawalRequestDto.setAccountId(1L);
+        withdrawalRequestDto.setAmount(new BigDecimal("100"));
+        String json = objectMapper.writeValueAsString(withdrawalRequestDto);
+
+        when(bankAccountService.withdraw(any(WithdrawalRequestDto.class)))
+                .thenThrow(BankAccountNotFoundException.class);
+
+        mockMvc.perform(post("/api/bankAccount/withDrawMoney")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
     void transferMoney_whenSuccess_Return_isOk() throws Exception
     {
         TransferDtoRequest transferDtoRequest = new TransferDtoRequest();
