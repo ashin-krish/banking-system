@@ -185,6 +185,18 @@ public class TransactionControllerTest
 
      }
 
+     @Test
+     void getTransactionByTypeAndAccountId_WhenAccountDoesNotExist_ReturnsNotFound() throws Exception
+     {
+         when(transactionService.getTransactionByTypeAndAccountId(
+                 eq(1L), eq(TransactionType.DEPOSIT), any(Pageable.class)))
+                 .thenThrow(new BankAccountNotFoundException("Bank Account Not Found"));
+
+         mockMvc.perform(get("/api/transaction/getTransactionsByTypeAndAccountId/1")
+                         .param("transactionType", "DEPOSIT"))
+                 .andExpect(status().isNotFound());
+     }
+
 
 
 
