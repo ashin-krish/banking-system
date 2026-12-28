@@ -2,6 +2,7 @@ package com.projectone.bankingsystem.controller;
 
 import com.projectone.bankingsystem.dto.TransactionResponseDto;
 import com.projectone.bankingsystem.enums.TransactionType;
+import com.projectone.bankingsystem.exception.TransactionNotFoundException;
 import com.projectone.bankingsystem.service.TransactionService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -47,6 +48,16 @@ public class TransactionControllerTest
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.transactionType").value("WITHDRAWAL"));
 
+    }
+
+    @Test
+    void getTransactionById_WhenTransactionDoesNotExist_ReturnsConflict() throws Exception
+    {
+        when(transactionService.getTransactionById(1L))
+                .thenThrow(new TransactionNotFoundException("Transaction Not Found"));
+
+        mockMvc.perform(get("/api/transaction/getTransactionById/id/1"))
+                .andExpect(status().isConflict());
     }
 
     @Test
