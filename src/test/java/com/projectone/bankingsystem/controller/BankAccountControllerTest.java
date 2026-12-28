@@ -4,6 +4,7 @@ import com.projectone.bankingsystem.dto.*;
 import com.projectone.bankingsystem.enums.AccountType;
 import com.projectone.bankingsystem.exception.BankAccountNotFoundException;
 import com.projectone.bankingsystem.exception.CustomerNotFoundException;
+import com.projectone.bankingsystem.exception.InsufficientBalanceException;
 import com.projectone.bankingsystem.exception.InactiveCustomerException;
 import com.projectone.bankingsystem.exception.InvalidTransactionAmountException;
 import com.projectone.bankingsystem.service.BankAccountService;
@@ -268,6 +269,23 @@ thenReturn(responseDto);
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(json))
                 .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void withdrawMoney_WhenBalanceIsInsufficient_ReturnsConflict() throws Exception
+    {
+        WithdrawalRequestDto withdrawalRequestDto = new WithdrawalRequestDto();
+        withdrawalRequestDto.setAccountId(1L);
+        withdrawalRequestDto.setAmount(new BigDecimal("100"));
+        String json = objectMapper.writeValueAsString(withdrawalRequestDto);
+
+        when(bankAccountService.withdraw(any(WithdrawalRequestDto.class)))
+                .thenThrow(InsufficientBalanceException.class);
+
+        mockMvc.perform(post("/api/bankAccount/withDrawMoney")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json))
+                .andExpect(status().isConflict());
     }
 
     @Test
