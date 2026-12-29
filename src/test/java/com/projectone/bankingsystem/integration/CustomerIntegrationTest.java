@@ -179,6 +179,21 @@ public class CustomerIntegrationTest
     }
 
     @Test
+    void updateCustomer_WhenCustomerDoesNotExist_ReturnsNotFound() throws Exception
+    {
+        CustomerUpdateDto updateDto = new CustomerUpdateDto(
+                "AshinUpdated",
+                "KrishUpdated",
+                "ashin.updated@gmail.com"
+        );
+
+        mockMvc.perform(put("/api/customer/updateCustomer/id/0")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(updateDto)))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
     void deactivateCustomer_WhenSuccessful_DeactivatesAndReturnsNoContent() throws Exception
     {
         Customer savedCustomer = customerRepo.save(new Customer(
