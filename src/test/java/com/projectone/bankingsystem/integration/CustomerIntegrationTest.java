@@ -209,4 +209,11 @@ public class CustomerIntegrationTest
         Customer deactivatedCustomer = customerRepo.findById(savedCustomer.getId()).orElseThrow();
         assertFalse(deactivatedCustomer.isActive());
     }
+
+    @Test
+    void deactivateCustomer_WhenCustomerDoesNotExist_ReturnsNotFound() throws Exception
+    {
+        mockMvc.perform(delete("/api/customer/deactivate/id/0"))
+                .andExpect(status().isNotFound());
+    }
 }
