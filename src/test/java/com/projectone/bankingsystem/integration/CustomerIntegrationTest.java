@@ -1,18 +1,25 @@
 package com.projectone.bankingsystem.integration;
 
 import com.projectone.bankingsystem.dto.CreateCustomerDto;
+import com.projectone.bankingsystem.dto.CustomerResponseDto;
 import com.projectone.bankingsystem.entity.Customer;
 import com.projectone.bankingsystem.repository.CustomerRepo;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MvcResult;
+import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -99,25 +106,49 @@ public class CustomerIntegrationTest
     }
 
     @Test
-    void getAll_WhenSuccess_Returns_IsOk()
+    void getAll_WhenSuccess_Returns_IsOk() throws Exception
     {
-        CreateCustomerDto customer1 = new CreateCustomerDto();
-        customer1.setEmail("ash@gmail.com");
-        customer1.setFirstName("Ashin");
-        customer1.setLastName("Krish");
-        customer1.setDob(LocalDate.of(2006, 4, 12));
+        Customer customer1 = new Customer(
+                "Ashin",
+                "Krish",
+                "ashin@gmail.com",
+                LocalDate.of(2006, 4, 12)
+        );
 
-        CreateCustomerDto customer2 = new CreateCustomerDto();
-        customer2.setEmail("arun@gmail.com");
-        customer2.setFirstName("ArunS");
-        customer2.setLastName("Kumar");
-        customer2.setDob(LocalDate.of(2005, 8, 15));
+        Customer customer2 = new Customer(
+                "ArunS",
+                "Kumar",
+                "arun@gmail.com",
+                LocalDate.of(2005, 8, 15)
+        );
 
-        CreateCustomerDto customer3 = new CreateCustomerDto();
-        customer3.setEmail("rahul@gmail.com");
-        customer3.setFirstName("Rahul");
-        customer3.setLastName("Menon");
-        customer3.setDob(LocalDate.of(2004, 11, 20));
+        Customer customer3 = new Customer(
+                "Rahul",
+                "Menon",
+                "rahul@gmail.com",
+                LocalDate.of(2004, 11, 20)
+        );
+
+        customerRepo.saveAll(List.of(customer1, customer2, customer3));
+
+        mockMvc.perform(get("/api/customer/getAll"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElements").value(3))
+                .andExpect(jsonPath("$.content[0].firstName").value("Ashin"));
+
+        MvcResult result = mockMvc.perform(get("/api/customer/getAll"))
+                .andReturn();
+
+        Pageable pageable = PageRequest.of(0,5);
+
+        Page<Customer> customerPage = customerRepo.findAll(pageable);
+
+        JsonNode response = objectMapper.readTree(result.getResponse().getContentAsString());
+
+        assertEquals(3,response.get("content").size());
+        assertEquals("ashin@gmail.com",response.get("content").get(0).get("email")
+                .asString());
+
 
     }
 
