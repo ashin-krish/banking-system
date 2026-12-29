@@ -1,16 +1,14 @@
 package com.projectone.bankingsystem.integration;
 
 import com.projectone.bankingsystem.dto.CreateCustomerDto;
-import com.projectone.bankingsystem.dto.CustomerResponseDto;
+import com.projectone.bankingsystem.dto.CustomerUpdateDto;
 import com.projectone.bankingsystem.entity.Customer;
 import com.projectone.bankingsystem.repository.CustomerRepo;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
@@ -20,13 +18,14 @@ import tools.jackson.databind.ObjectMapper;
 
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.mockito.Mockito.verify;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -45,6 +44,12 @@ public class CustomerIntegrationTest
     @Autowired
     ObjectMapper objectMapper;
 
+    @BeforeEach
+    void clearCustomers()
+    {
+        customerRepo.deleteAll();
+    }
+
 
     @Test
     void addCustomer_WhenSuccess_Returns_IsCreated() throws Exception
@@ -57,23 +62,19 @@ public class CustomerIntegrationTest
 
         String json = objectMapper.writeValueAsString(createCustomerDto);
 
-
-    mockMvc.perform(post("/api/customer/addCustomer")
-            .contentType(MediaType.APPLICATION_JSON)
-            .content(json))
-            .andExpect(status().isCreated())
-            .andExpect(jsonPath("$.email").value("Ash@gmail.com"));;
+        mockMvc.perform(post("/api/customer/addCustomer")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.email").value("Ash@gmail.com"));
 
         Customer customer = customerRepo.findByEmail("Ash@gmail.com");
 
         assertEquals(1, customerRepo.count());
         assertNotNull(customer);
-        assertEquals("Ash@gmail.com",customer.getEmail());
-        assertEquals("Ashin",customer.getFirstName());
-        assertEquals("krish",customer.getLastName());
-
-
-
+        assertEquals("Ash@gmail.com", customer.getEmail());
+        assertEquals("Ashin", customer.getFirstName());
+        assertEquals("krish", customer.getLastName());
     }
 
     @Test
@@ -94,14 +95,15 @@ public class CustomerIntegrationTest
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.email").value("Ash@gmail.com"));
 
-        mockMvc.perform(get("/api/customer/getById/1"))
+        Customer savedCustomer = customerRepo.findByEmail("Ash@gmail.com");
+
+        mockMvc.perform(get("/api/customer/getById/" + savedCustomer.getId()))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.id").value(1L));
+                .andExpect(jsonPath("$.id").value(savedCustomer.getId()));
 
-        Optional<Customer> customer = customerRepo.findById(1L);
-
-        assertEquals(1,customer.get().getId());
-        assertEquals("Ash@gmail.com",customer.get().getEmail());
+        Customer customer = customerRepo.findById(savedCustomer.getId()).orElseThrow();
+        assertEquals(savedCustomer.getId(), customer.getId());
+        assertEquals("Ash@gmail.com", customer.getEmail());
 
     }
 
@@ -139,19 +141,57 @@ public class CustomerIntegrationTest
         MvcResult result = mockMvc.perform(get("/api/customer/getAll"))
                 .andReturn();
 
-        Pageable pageable = PageRequest.of(0,5);
-
-        Page<Customer> customerPage = customerRepo.findAll(pageable);
-
         JsonNode response = objectMapper.readTree(result.getResponse().getContentAsString());
 
-        assertEquals(3,response.get("content").size());
-        assertEquals("ashin@gmail.com",response.get("content").get(0).get("email")
-                .asString());
-
-
+        assertEquals(3, response.get("content").size());
+        assertEquals("ashin@gmail.com", response.get("content").get(0).get("email").asString());
     }
 
+    @Test
+    void updateCustomer_WhenSuccessful_UpdatesAndReturnsCustomer() throws Exception
+    {
+        Customer savedCustomer = customerRepo.save(new Customer(
+                "Ashin",
+                "Krish",
+                "ashin@gmail.com",
+                LocalDate.of(2006, 4, 12)
+        ));
 
+        CustomerUpdateDto updateDto = new CustomerUpdateDto(
+                "AshinUpdated",
+                "KrishUpdated",
+                "ashin.updated@gmail.com"
+        );
 
+        mockMvc.perform(put("/api/customer/updateCustomer/id/" + savedCustomer.getId())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(updateDto)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(savedCustomer.getId()))
+                .andExpect(jsonPath("$.firstName").value("AshinUpdated"))
+                .andExpect(jsonPath("$.lastName").value("KrishUpdated"))
+                .andExpect(jsonPath("$.email").value("ashin.updated@gmail.com"));
+
+        Customer updatedCustomer = customerRepo.findById(savedCustomer.getId()).orElseThrow();
+        assertEquals("AshinUpdated", updatedCustomer.getFirstName());
+        assertEquals("KrishUpdated", updatedCustomer.getLastName());
+        assertEquals("ashin.updated@gmail.com", updatedCustomer.getEmail());
+    }
+
+    @Test
+    void deactivateCustomer_WhenSuccessful_DeactivatesAndReturnsNoContent() throws Exception
+    {
+        Customer savedCustomer = customerRepo.save(new Customer(
+                "Ashin",
+                "Krish",
+                "ashin@gmail.com",
+                LocalDate.of(2006, 4, 12)
+        ));
+
+        mockMvc.perform(delete("/api/customer/deactivate/id/" + savedCustomer.getId()))
+                .andExpect(status().isNoContent());
+
+        Customer deactivatedCustomer = customerRepo.findById(savedCustomer.getId()).orElseThrow();
+        assertFalse(deactivatedCustomer.isActive());
+    }
 }
