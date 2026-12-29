@@ -25,5 +25,7 @@ public interface CustomerRepo extends JpaRepository<Customer,Long>
 
     Page<Customer> findAll(Pageable pageable);
 
+    Customer findByEmail(String email);
+
 
 }

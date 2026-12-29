@@ -14,6 +14,8 @@ public class CreateBankAccountDto
     @Pattern(regexp = "^[0-9]{12}$", message = "Account number must contain exactly 12 digit")
     private String accountNumber;
 
+    private Long appUserId;
+
     public CreateBankAccountDto() {
     }
 

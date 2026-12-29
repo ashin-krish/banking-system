@@ -51,7 +51,7 @@ public class Customer
     private List<BankAccount> bankAccounts = new ArrayList<>();
 
     @OneToOne
-    @JoinColumn(name = "app_user_id",nullable = false,unique = true)
+    @JoinColumn(name = "app_user_id",nullable = true,unique = true)
     private AppUser appUserField;
 
     public AppUser getAppUserField() {
@@ -86,7 +86,7 @@ public class Customer
         this.email = email;
     }
 
-    public @NotBlank @Past LocalDate getDob() {
+    public @NotNull @Past LocalDate getDob() {
         return dob;
     }
 
