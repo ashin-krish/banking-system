@@ -127,14 +127,5 @@ class TransactionIntegrationTest
                 .andExpect(jsonPath("$.content[0].accountId").value(account.getId()));
     }
 
-    private Transaction saveTransaction(TransactionType type, String amount, String description)
-    {
-        Transaction transaction = new Transaction();
-        transaction.setTransactionReference("TXN-TEST-" + type);
-        transaction.setAmount(new BigDecimal(amount));
-        transaction.setTransactionType(type);
-        transaction.setDescription(description);
-        transaction.setAccount(account);
-        return transactionRepo.saveAndFlush(transaction);
-    }
+
 }
