@@ -2,6 +2,7 @@ package com.projectone.bankingsystem.integration;
 
 import com.projectone.bankingsystem.dto.CreateBankAccountDto;
 import com.projectone.bankingsystem.dto.DepositRequestDto;
+import com.projectone.bankingsystem.dto.TransferDtoRequest;
 import com.projectone.bankingsystem.dto.WithdrawalRequestDto;
 import com.projectone.bankingsystem.entity.BankAccount;
 import com.projectone.bankingsystem.entity.Customer;
@@ -152,5 +153,30 @@ class BankAccountIntegrationTest
         assertEquals(new BigDecimal("165.50"),
                 bankAccountRepo.findById(account.getId()).orElseThrow().getBalance());
         assertEquals(1, transactionRepo.count());
+    }
+
+    @Test
+    void transferMoney_WhenSuccessful_UpdatesBothBalancesAndReturnsTransfer() throws Exception
+    {
+        TransferDtoRequest request = new TransferDtoRequest(
+                account.getId(),
+                recipient.getId(),
+                new BigDecimal("25.50")
+        );
+
+        mockMvc.perform(post("/api/bankAccount/transferMoney")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.fromAccountId").value(account.getId()))
+                .andExpect(jsonPath("$.toAccountId").value(recipient.getId()))
+                .andExpect(jsonPath("$.amount").value(25.50))
+                .andExpect(jsonPath("$.status").value("SUCCESS"));
+
+        assertEquals(new BigDecimal("174.50"),
+                bankAccountRepo.findById(account.getId()).orElseThrow().getBalance());
+        assertEquals(new BigDecimal("25.50"),
+                bankAccountRepo.findById(recipient.getId()).orElseThrow().getBalance());
+        assertEquals(2, transactionRepo.count());
     }
 }
