@@ -2,6 +2,7 @@ package com.projectone.bankingsystem.integration;
 
 import com.projectone.bankingsystem.dto.CreateBankAccountDto;
 import com.projectone.bankingsystem.dto.DepositRequestDto;
+import com.projectone.bankingsystem.dto.WithdrawalRequestDto;
 import com.projectone.bankingsystem.entity.BankAccount;
 import com.projectone.bankingsystem.entity.Customer;
 import com.projectone.bankingsystem.enums.AccountType;
@@ -132,6 +133,23 @@ class BankAccountIntegrationTest
                 .andExpect(jsonPath("$.balance").value(225.50));
 
         assertEquals(new BigDecimal("225.50"),
+                bankAccountRepo.findById(account.getId()).orElseThrow().getBalance());
+        assertEquals(1, transactionRepo.count());
+    }
+
+    @Test
+    void withdrawMoney_WhenSuccessful_UpdatesBalanceAndReturnsAccount() throws Exception
+    {
+        WithdrawalRequestDto request = new WithdrawalRequestDto(account.getId(), new BigDecimal("34.50"));
+
+        mockMvc.perform(post("/api/bankAccount/withDrawMoney")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(account.getId()))
+                .andExpect(jsonPath("$.balance").value(165.50));
+
+        assertEquals(new BigDecimal("165.50"),
                 bankAccountRepo.findById(account.getId()).orElseThrow().getBalance());
         assertEquals(1, transactionRepo.count());
     }
