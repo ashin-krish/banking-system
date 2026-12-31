@@ -6,6 +6,8 @@
   <component name="ChangeListManager">
     <list default="true" id="f8774678-bafa-499a-a257-f8d039b21f92" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/projectone/bankingsystem/integration/BankAccountIntegrationTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/projectone/bankingsystem/integration/BankAccountIntegrationTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/projectone/bankingsystem/integration/TransactionIntegrationTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/projectone/bankingsystem/integration/TransactionIntegrationTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -18,7 +20,7 @@
     </colors>
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="75" />
+    <option name="cachedIndexableFilesCount" value="76" />
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -59,61 +61,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.070316215990469" />
-      <entry key="MS500" value="1.6425011205800226" />
-      <entry key="S2" value="2.9257143809505006" />
-      <entry key="S5" value="3.955834400052977" />
-      <entry key="S10" value="5.763417590930949" />
-      <entry key="S30" value="25.260286435402413" />
-      <entry key="S60" value="52.90512719116891" />
-      <entry key="M2" value="93.2925904106885" />
-      <entry key="M5" value="160.61097171863997" />
-      <entry key="M10" value="206.97414953034655" />
-      <entry key="M15" value="232.57308802334828" />
-      <entry key="M30" value="282.67209630326704" />
-      <entry key="H1" value="355.08992309364385" />
-      <entry key="H2" value="505.1127668857653" />
-      <entry key="H4" value="839.4332365757821" />
-      <entry key="D1" value="3127.977734366538" />
-      <entry key="W1" value="6361.2208418896125" />
+      <entry key="MS100" value="1.283005754402016" />
+      <entry key="MS500" value="3.6046809062299876" />
+      <entry key="S2" value="10.020928135088422" />
+      <entry key="S5" value="18.04494818273177" />
+      <entry key="S10" value="24.307220977668482" />
+      <entry key="S30" value="31.71820188595955" />
+      <entry key="S60" value="45.50941275734059" />
+      <entry key="M2" value="88.79225155798083" />
+      <entry key="M5" value="192.41181286559114" />
+      <entry key="M10" value="275.4097087429243" />
+      <entry key="M15" value="319.0674453031266" />
+      <entry key="M30" value="391.26147665231207" />
+      <entry key="H1" value="476.741112817456" />
+      <entry key="H2" value="633.3983178056375" />
+      <entry key="H4" value="970.6983232074409" />
+      <entry key="D1" value="3263.7792589249734" />
+      <entry key="W1" value="6501.445679353332" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="3.3548773767063353E-108" />
-      <entry key="S2" value="2.1006052633803055E-27" />
-      <entry key="S5" value="3.2078701011222315E-11" />
-      <entry key="S10" value="7.999432639070835E-6" />
-      <entry key="S30" value="0.03175255583598299" />
-      <entry key="S60" value="0.26578805942673567" />
-      <entry key="M2" value="1.2542048002792097" />
-      <entry key="M5" value="7.565115994649577" />
-      <entry key="M10" value="19.1066205497136" />
-      <entry key="M15" value="30.367419238348884" />
-      <entry key="M30" value="61.92970872503461" />
-      <entry key="H1" value="115.47222788778805" />
-      <entry key="H2" value="219.1310695081681" />
-      <entry key="H4" value="435.5134227718983" />
-      <entry key="D1" value="1999.3840869452338" />
-      <entry key="W1" value="3995.2214431334955" />
+      <entry key="MS500" value="1.1891293861252419E-252" />
+      <entry key="S2" value="1.6208117055075623E-63" />
+      <entry key="S5" value="1.1512563000067775E-25" />
+      <entry key="S10" value="4.792220677511603E-13" />
+      <entry key="S30" value="1.242427997391289E-4" />
+      <entry key="S60" value="0.016625768797809578" />
+      <entry key="M2" value="0.3136834413695016" />
+      <entry key="M5" value="4.345751067037921" />
+      <entry key="M10" value="14.481331849931708" />
+      <entry key="M15" value="25.24396890392906" />
+      <entry key="M30" value="56.46429539822145" />
+      <entry key="H1" value="110.25923701958995" />
+      <entry key="H2" value="214.12761379195405" />
+      <entry key="H4" value="430.51263722516535" />
+      <entry key="D1" value="1995.5393275176662" />
+      <entry key="W1" value="3994.123009178116" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.018701682607333" />
-      <entry key="MS500" value="1.6249028219505852" />
-      <entry key="S2" value="2.9175063725892842" />
-      <entry key="S5" value="3.9513627618274842" />
-      <entry key="S10" value="5.760256145102317" />
-      <entry key="S30" value="25.28705509933072" />
-      <entry key="S60" value="53.163013037086586" />
-      <entry key="M2" value="94.52589259225752" />
-      <entry key="M5" value="168.10364711943575" />
-      <entry key="M10" value="225.98787772436313" />
-      <entry key="M15" value="262.84744204414324" />
-      <entry key="M30" value="344.5180119086783" />
-      <entry key="H1" value="470.4931380520572" />
-      <entry key="H2" value="724.1856788337975" />
-      <entry key="H4" value="1274.893491937618" />
-      <entry key="D1" value="5127.322367134501" />
-      <entry key="W1" value="10356.43079239104" />
+      <entry key="MS100" value="1.2226204032754493" />
+      <entry key="MS500" value="3.552616191998742" />
+      <entry key="S2" value="9.98533291424279" />
+      <entry key="S5" value="18.01464615729732" />
+      <entry key="S10" value="24.28366505755703" />
+      <entry key="S30" value="31.706729755422806" />
+      <entry key="S60" value="45.51687853134029" />
+      <entry key="M2" value="89.09290238437231" />
+      <entry key="M5" value="196.7106260622234" />
+      <entry key="M10" value="289.81737093231123" />
+      <entry key="M15" value="344.2317154527458" />
+      <entry key="M30" value="447.6481197192755" />
+      <entry key="H1" value="586.9338023411059" />
+      <entry key="H2" value="847.4687709162683" />
+      <entry key="H4" value="1401.1582364806" />
+      <entry key="D1" value="5259.279180082482" />
+      <entry key="W1" value="10495.557195046436" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -125,117 +127,117 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "JUnit.All in banking-system.executor": "Run",
-    "JUnit.BankAccountControllerTest.addBankAccount_WhenCustomerDoesNotExist_Return_NotFound.executor": "Run",
-    "JUnit.BankAccountControllerTest.addBankAccount_WhenSuccess_Returns_IsCreated.executor": "Run",
-    "JUnit.BankAccountControllerTest.addBankAccount_whenCustomerIsNotActive_Return_Forbidden.executor": "Run",
-    "JUnit.BankAccountControllerTest.depositMoney_WhenAmountISLessThatThanZero_Returns_BadRequest.executor": "Run",
-    "JUnit.BankAccountControllerTest.depositMoney_WhenSuccess_Returns_IsOk.executor": "Run",
-    "JUnit.BankAccountControllerTest.executor": "Run",
-    "JUnit.BankAccountControllerTest.getAccountById_WhenSuccess_Returns_IsOk.executor": "Run",
-    "JUnit.BankAccountControllerTest.transferMoney_whenSuccess_Return_isOk.executor": "Run",
-    "JUnit.BankAccountControllerTest.withDrawMoney_WhenSuccess_Return_s_IsOk.executor": "Run",
-    "JUnit.BankServiceTest.addBankAccount_IfSuccess_ReturnsDto.executor": "Run",
-    "JUnit.BankServiceTest.addBankAccount_WhenCustomerDoesNotExist_ThrowsCustomerNotFoundException.executor": "Run",
-    "JUnit.BankServiceTest.addBankAccount_WhenCustomerIsInActive_ThrowsInActiveCustomerException.executor": "Run",
-    "JUnit.BankServiceTest.checkTestUsingCsvSource.executor": "Run",
-    "JUnit.BankServiceTest.depositMoney_IfSuccess_Return_BankAccountResponseDto.executor": "Run",
-    "JUnit.BankServiceTest.depositMoney_WhenAccountDoesNotExist_ThrowBankAccountNotFoundExist.executor": "Run",
-    "JUnit.BankServiceTest.depositMoney_WhenAccountIdIsNull_ThrowsIllegalArgumentException.executor": "Run",
-    "JUnit.BankServiceTest.depositMoney_WhenAmountIsNegative_ThrowsInvalidTransactionException.executor": "Run",
-    "JUnit.BankServiceTest.depositMoney_whenAmountIsNull_ThrowsInvalidTransactionException.executor": "Run",
-    "JUnit.BankServiceTest.getAccountByCustomerId_whenCustomerDoesNotExist_ThrowCustomerDoesNotFoundException.executor": "Run",
-    "JUnit.BankServiceTest.getAllAccountByCustomerId_IfSuccess_Return_ListOfBankAccounts.executor": "Run",
-    "JUnit.BankServiceTest.getBankAccountById_WhenAccountDoesNotExist_ThrowsException.executor": "Run",
-    "JUnit.BankServiceTest.getBankAccountById_WhenAccountExists_ReturnsDto.executor": "Run",
-    "JUnit.BankServiceTest.getBankAccountById_WhenRepositoryThrowsException_ThrowsRuntimeException.executor": "Run",
-    "JUnit.BankServiceTest.testDeposit.executor": "Run",
-    "JUnit.BankServiceTest.transferMoney_IfSuccess_return_BankResponseDto.executor": "Run",
-    "JUnit.BankServiceTest.transferMoney_WhenAmountIsHigherThanBalance_throwsInsufficientBalance.executor": "Run",
-    "JUnit.BankServiceTest.transferMoney_WhenAmountIsNegative_InvalidTransactionException.executor": "Run",
-    "JUnit.BankServiceTest.transferMoney_WhenBothToAndFromAccountAreSame_ThrowsIllegalArgumentException.executor": "Run",
-    "JUnit.BankServiceTest.transferMoney_WhenFromAccountDoesNotExist_ThrowsBankAccountNotFoundException.executor": "Run",
-    "JUnit.BankServiceTest.transferMoney_WhenFromAccountIdIsNull_ThrowsIllegalArgumentException.executor": "Run",
-    "JUnit.BankServiceTest.transferMoney_WhenToAccountDoesNotExist_ThrowsBankAccountNotFoundException.executor": "Run",
-    "JUnit.BankServiceTest.transferMoney_WhenToAccountIdIsNull_ThrowsIllegalArgumentException.executor": "Run",
-    "JUnit.BankServiceTest.withDrawMoney_IfSuccess_Return_BankResponseDto.executor": "Run",
-    "JUnit.BankServiceTest.withDrawMoney_WhenAccountDoesNotExist_ThrowBankAccountNotFoundExist.executor": "Run",
-    "JUnit.BankServiceTest.withDrawMoney_WhenAccountIdIsNull_ThrowsIllegalArgumentException.executor": "Run",
-    "JUnit.BankServiceTest.withDrawMoney_WhenAmountIsNegative_ThrowsInvalidTransactionException.executor": "Run",
-    "JUnit.BankServiceTest.withDrawn_WhenAmountIsHigherThanBalance_throwsInsufficientBalance.executor": "Run",
-    "JUnit.BankingSystemApplicationTests.executor": "Run",
-    "JUnit.CustomerControllerTest.addCustomer_EmailAlreadyExist_Returns_Conflict.executor": "Run",
-    "JUnit.CustomerControllerTest.addCustomer_IfSuccess_ReturnCustomerResponseDto.executor": "Run",
-    "JUnit.CustomerControllerTest.addCustomer_InvalidInput_Returns_BadRequest.executor": "Run",
-    "JUnit.CustomerControllerTest.deActivateAccount_WhenNoCustomerExist_Return_NotFound.executor": "Run",
-    "JUnit.CustomerControllerTest.deActiveCustomer_WhenSuccessful_Returns_Ok.executor": "Run",
-    "JUnit.CustomerControllerTest.getAllCustomer_WhenSuccess_Return_DefaultPageOfCustomer.executor": "Run",
-    "JUnit.CustomerControllerTest.getCustomerById_WhenCustomerDoesNotExist_Return_NotFound.executor": "Run",
-    "JUnit.CustomerControllerTest.getCustomerById_WhenCustomerExists_ReturnsCustomer.executor": "Run",
-    "JUnit.CustomerControllerTest.updateCustomer_WhenCustomerDoesNotExist_Returns_NotFound.executor": "Run",
-    "JUnit.CustomerControllerTest.updateCustomer_WhenEmailAlreadyExist_Returns_Conflict.executor": "Run",
-    "JUnit.CustomerControllerTest.updateCustomer_WhenSuccessFull_Returns_Ok.executor": "Run",
-    "JUnit.CustomerIntegrationTest.addCustomer_WhenSuccess_Returns_IsCreated.executor": "Run",
-    "JUnit.CustomerIntegrationTest.getAll_WhenSuccess_Returns_IsOk.executor": "Run",
-    "JUnit.CustomerIntegrationTest.getCustomerById_When_Success_Return_IsOk.executor": "Run",
-    "JUnit.CustomerIntegrationTest.test.executor": "Run",
-    "JUnit.CustomerServiceTest.addCustomer_WhenSameEmailExistsForAddCustomer_ThrowsEmailAlreadyExist.executor": "Run",
-    "JUnit.CustomerServiceTest.customerAdd_IfSuccess_Return_CustomerResponseDto.executor": "Run",
-    "JUnit.CustomerServiceTest.deActivateCustomer_WhenCustomerIsNoFound_ThrowCustomerNotFoundException.executor": "Run",
-    "JUnit.CustomerServiceTest.deactivateCustomer.executor": "Run",
-    "JUnit.CustomerServiceTest.getAllCustomer_EmptyCustomer.executor": "Run",
-    "JUnit.CustomerServiceTest.getAllCustomers_IfSuccess_ReturnCustomerResponseDto.executor": "Run",
-    "JUnit.CustomerServiceTest.getCustomerById_IfSuccess_Return_CustomerResponseDto.executor": "Run",
-    "JUnit.CustomerServiceTest.getCustomerById_whenCustomerDoesNotExist_ThrowCustomerNotFoundException.executor": "Run",
-    "JUnit.CustomerServiceTest.updateCustomer_IfSuccess_Return_CustomerResponseDto.executor": "Run",
-    "JUnit.CustomerServiceTest.updateCustomer_SameCustomerChangesNameWithExistingEmail_Return_CustomerResponseDto.executor": "Run",
-    "JUnit.CustomerServiceTest.updateCustomer_WhenCustomerDoesNotExist_ThrowCustomerNotFoundException.executor": "Run",
-    "JUnit.CustomerServiceTest.updateCustomer_WhenEmailAlreadyExist_ThrowEmailAlreadyExitException.executor": "Run",
-    "JUnit.TransactionControllerTest.executor": "Run",
-    "JUnit.TransactionControllerTest.getAllTransaction_WhenSuccess_return_isOk.executor": "Run",
-    "JUnit.TransactionControllerTest.getTransactionByAccountId_WhenSuccess_Returns_isOk.executor": "Run",
-    "JUnit.TransactionControllerTest.getTransactionById_WhenSuccess_Returns_isOk.executor": "Run",
-    "JUnit.TransactionControllerTest.getTransactionByTypeAndAccountId_WhenSuccess_Returns_IsOk.executor": "Run",
-    "JUnit.TransactionControllerTest.getTransactionByType_WhenSuccess_Returns_IsOk.executor": "Run",
-    "JUnit.TransactionServiceTest.addTransaction_IfSuccess_Return_TransactionResponse.executor": "Run",
-    "JUnit.TransactionServiceTest.executor": "Run",
-    "JUnit.TransactionServiceTest.getAllTransaction_ifSuccess_return_ListOfTransactionResponseDto.executor": "Run",
-    "JUnit.TransactionServiceTest.getTransactionByAccountId_IFSuccess_Return_TransactionResponseDto.executor": "Run",
-    "JUnit.TransactionServiceTest.getTransactionById_IfSuccess_Return_TransactionResponseDto.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RequestMappingsPanelOrder0": "0",
-    "RequestMappingsPanelOrder1": "1",
-    "RequestMappingsPanelWidth0": "75",
-    "RequestMappingsPanelWidth1": "75",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "Spring Boot.BankingSystemApplication.executor": "Run",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "main",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "D:/banking-system",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.keymap",
-    "to.speed.mode.migration.done": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;JUnit.All in banking-system.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankAccountControllerTest.addBankAccount_WhenCustomerDoesNotExist_Return_NotFound.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankAccountControllerTest.addBankAccount_WhenSuccess_Returns_IsCreated.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankAccountControllerTest.addBankAccount_whenCustomerIsNotActive_Return_Forbidden.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankAccountControllerTest.depositMoney_WhenAmountISLessThatThanZero_Returns_BadRequest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankAccountControllerTest.depositMoney_WhenSuccess_Returns_IsOk.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankAccountControllerTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankAccountControllerTest.getAccountById_WhenSuccess_Returns_IsOk.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankAccountControllerTest.transferMoney_whenSuccess_Return_isOk.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankAccountControllerTest.withDrawMoney_WhenSuccess_Return_s_IsOk.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankServiceTest.addBankAccount_IfSuccess_ReturnsDto.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankServiceTest.addBankAccount_WhenCustomerDoesNotExist_ThrowsCustomerNotFoundException.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankServiceTest.addBankAccount_WhenCustomerIsInActive_ThrowsInActiveCustomerException.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankServiceTest.checkTestUsingCsvSource.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankServiceTest.depositMoney_IfSuccess_Return_BankAccountResponseDto.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankServiceTest.depositMoney_WhenAccountDoesNotExist_ThrowBankAccountNotFoundExist.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankServiceTest.depositMoney_WhenAccountIdIsNull_ThrowsIllegalArgumentException.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankServiceTest.depositMoney_WhenAmountIsNegative_ThrowsInvalidTransactionException.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankServiceTest.depositMoney_whenAmountIsNull_ThrowsInvalidTransactionException.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankServiceTest.getAccountByCustomerId_whenCustomerDoesNotExist_ThrowCustomerDoesNotFoundException.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankServiceTest.getAllAccountByCustomerId_IfSuccess_Return_ListOfBankAccounts.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankServiceTest.getBankAccountById_WhenAccountDoesNotExist_ThrowsException.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankServiceTest.getBankAccountById_WhenAccountExists_ReturnsDto.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankServiceTest.getBankAccountById_WhenRepositoryThrowsException_ThrowsRuntimeException.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankServiceTest.testDeposit.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankServiceTest.transferMoney_IfSuccess_return_BankResponseDto.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankServiceTest.transferMoney_WhenAmountIsHigherThanBalance_throwsInsufficientBalance.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankServiceTest.transferMoney_WhenAmountIsNegative_InvalidTransactionException.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankServiceTest.transferMoney_WhenBothToAndFromAccountAreSame_ThrowsIllegalArgumentException.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankServiceTest.transferMoney_WhenFromAccountDoesNotExist_ThrowsBankAccountNotFoundException.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankServiceTest.transferMoney_WhenFromAccountIdIsNull_ThrowsIllegalArgumentException.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankServiceTest.transferMoney_WhenToAccountDoesNotExist_ThrowsBankAccountNotFoundException.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankServiceTest.transferMoney_WhenToAccountIdIsNull_ThrowsIllegalArgumentException.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankServiceTest.withDrawMoney_IfSuccess_Return_BankResponseDto.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankServiceTest.withDrawMoney_WhenAccountDoesNotExist_ThrowBankAccountNotFoundExist.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankServiceTest.withDrawMoney_WhenAccountIdIsNull_ThrowsIllegalArgumentException.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankServiceTest.withDrawMoney_WhenAmountIsNegative_ThrowsInvalidTransactionException.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankServiceTest.withDrawn_WhenAmountIsHigherThanBalance_throwsInsufficientBalance.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BankingSystemApplicationTests.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CustomerControllerTest.addCustomer_EmailAlreadyExist_Returns_Conflict.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CustomerControllerTest.addCustomer_IfSuccess_ReturnCustomerResponseDto.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CustomerControllerTest.addCustomer_InvalidInput_Returns_BadRequest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CustomerControllerTest.deActivateAccount_WhenNoCustomerExist_Return_NotFound.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CustomerControllerTest.deActiveCustomer_WhenSuccessful_Returns_Ok.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CustomerControllerTest.getAllCustomer_WhenSuccess_Return_DefaultPageOfCustomer.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CustomerControllerTest.getCustomerById_WhenCustomerDoesNotExist_Return_NotFound.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CustomerControllerTest.getCustomerById_WhenCustomerExists_ReturnsCustomer.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CustomerControllerTest.updateCustomer_WhenCustomerDoesNotExist_Returns_NotFound.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CustomerControllerTest.updateCustomer_WhenEmailAlreadyExist_Returns_Conflict.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CustomerControllerTest.updateCustomer_WhenSuccessFull_Returns_Ok.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CustomerIntegrationTest.addCustomer_WhenSuccess_Returns_IsCreated.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CustomerIntegrationTest.getAll_WhenSuccess_Returns_IsOk.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CustomerIntegrationTest.getCustomerById_When_Success_Return_IsOk.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CustomerIntegrationTest.test.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CustomerServiceTest.addCustomer_WhenSameEmailExistsForAddCustomer_ThrowsEmailAlreadyExist.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CustomerServiceTest.customerAdd_IfSuccess_Return_CustomerResponseDto.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CustomerServiceTest.deActivateCustomer_WhenCustomerIsNoFound_ThrowCustomerNotFoundException.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CustomerServiceTest.deactivateCustomer.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CustomerServiceTest.getAllCustomer_EmptyCustomer.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CustomerServiceTest.getAllCustomers_IfSuccess_ReturnCustomerResponseDto.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CustomerServiceTest.getCustomerById_IfSuccess_Return_CustomerResponseDto.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CustomerServiceTest.getCustomerById_whenCustomerDoesNotExist_ThrowCustomerNotFoundException.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CustomerServiceTest.updateCustomer_IfSuccess_Return_CustomerResponseDto.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CustomerServiceTest.updateCustomer_SameCustomerChangesNameWithExistingEmail_Return_CustomerResponseDto.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CustomerServiceTest.updateCustomer_WhenCustomerDoesNotExist_ThrowCustomerNotFoundException.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CustomerServiceTest.updateCustomer_WhenEmailAlreadyExist_ThrowEmailAlreadyExitException.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.TransactionControllerTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.TransactionControllerTest.getAllTransaction_WhenSuccess_return_isOk.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.TransactionControllerTest.getTransactionByAccountId_WhenSuccess_Returns_isOk.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.TransactionControllerTest.getTransactionById_WhenSuccess_Returns_isOk.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.TransactionControllerTest.getTransactionByTypeAndAccountId_WhenSuccess_Returns_IsOk.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.TransactionControllerTest.getTransactionByType_WhenSuccess_Returns_IsOk.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.TransactionServiceTest.addTransaction_IfSuccess_Return_TransactionResponse.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.TransactionServiceTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.TransactionServiceTest.getAllTransaction_ifSuccess_return_ListOfTransactionResponseDto.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.TransactionServiceTest.getTransactionByAccountId_IFSuccess_Return_TransactionResponseDto.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.TransactionServiceTest.getTransactionById_IfSuccess_Return_TransactionResponseDto.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
+    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
+    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
+    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;Spring Boot.BankingSystemApplication.executor&quot;: &quot;Run&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/banking-system&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.keymap&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
   },
-  "keyToStringList": {
-    "DatabaseDriversLRU": [
-      "mysql"
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;mysql&quot;
     ]
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="D:\banking-system\src\test" />

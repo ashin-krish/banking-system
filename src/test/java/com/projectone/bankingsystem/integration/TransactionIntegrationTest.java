@@ -62,8 +62,8 @@ class TransactionIntegrationTest
         customer.addBankAccount(account);
         account = bankAccountRepo.saveAndFlush(account);
 
-        deposit = saveTransaction(TransactionType.DEPOSIT, "125.50", "Cash deposit");
-        saveTransaction(TransactionType.WITHDRAWAL, "25.50", "ATM withdrawal");
+      /*  deposit = saveTransaction(TransactionType.DEPOSIT, "125.50", "Cash deposit");
+        saveTransaction(TransactionType.WITHDRAWAL, "25.50", "ATM withdrawal");*/
     }
 
     @Test

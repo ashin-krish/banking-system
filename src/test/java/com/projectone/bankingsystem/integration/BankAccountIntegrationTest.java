@@ -73,7 +73,7 @@ class BankAccountIntegrationTest
         customer.addBankAccount(account);
         account = bankAccountRepo.saveAndFlush(account);
 
-        recipient = new BankAccount(AccountType.CHECKING, "987654321098");
+        recipient = new BankAccount(AccountType.SAVINGS, "987654321098");
         customer.addBankAccount(recipient);
         recipient = bankAccountRepo.saveAndFlush(recipient);
     }
