@@ -21,6 +21,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -89,5 +90,17 @@ class BankAccountIntegrationTest
                 .andExpect(jsonPath("$.balance").value(0));
 
         assertEquals(3, bankAccountRepo.count());
+    }
+
+    @Test
+    void getBankAccountById_WhenSuccessful_ReturnsPersistedAccount() throws Exception
+    {
+        mockMvc.perform(get("/api/bankAccount/getAccountById/" + account.getId())
+                        .accept(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(account.getId()))
+                .andExpect(jsonPath("$.accountNumber").value("123456789012"))
+                .andExpect(jsonPath("$.accountType").value("SAVINGS"))
+                .andExpect(jsonPath("$.balance").value(200.00));
     }
 }
