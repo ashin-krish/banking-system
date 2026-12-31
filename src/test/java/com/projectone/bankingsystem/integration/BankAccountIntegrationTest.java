@@ -1,6 +1,7 @@
 package com.projectone.bankingsystem.integration;
 
 import com.projectone.bankingsystem.dto.CreateBankAccountDto;
+import com.projectone.bankingsystem.dto.DepositRequestDto;
 import com.projectone.bankingsystem.entity.BankAccount;
 import com.projectone.bankingsystem.entity.Customer;
 import com.projectone.bankingsystem.enums.AccountType;
@@ -116,5 +117,22 @@ class BankAccountIntegrationTest
                 .andExpect(jsonPath("$.totalElements").value(2))
                 .andExpect(jsonPath("$.content[*].accountNumber",
                         hasItems("123456789012", "987654321098")));
+    }
+
+    @Test
+    void depositMoney_WhenSuccessful_UpdatesBalanceAndReturnsAccount() throws Exception
+    {
+        DepositRequestDto request = new DepositRequestDto(account.getId(), new BigDecimal("25.50"));
+
+        mockMvc.perform(post("/api/bankAccount/depositMoney")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(account.getId()))
+                .andExpect(jsonPath("$.balance").value(225.50));
+
+        assertEquals(new BigDecimal("225.50"),
+                bankAccountRepo.findById(account.getId()).orElseThrow().getBalance());
+        assertEquals(1, transactionRepo.count());
     }
 }
