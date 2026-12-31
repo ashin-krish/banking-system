@@ -20,6 +20,7 @@ import tools.jackson.databind.ObjectMapper;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+import static org.hamcrest.Matchers.hasItems;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -102,5 +103,18 @@ class BankAccountIntegrationTest
                 .andExpect(jsonPath("$.accountNumber").value("123456789012"))
                 .andExpect(jsonPath("$.accountType").value("SAVINGS"))
                 .andExpect(jsonPath("$.balance").value(200.00));
+    }
+
+    @Test
+    void getBankAccountsByCustomerId_WhenSuccessful_ReturnsCustomerAccounts() throws Exception
+    {
+        mockMvc.perform(get("/api/bankAccount/getAllAccountwithCustomerId/id/" + customer.getId())
+                        .param("page", "0")
+                        .param("size", "10")
+                        .accept(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElements").value(2))
+                .andExpect(jsonPath("$.content[*].accountNumber",
+                        hasItems("123456789012", "987654321098")));
     }
 }
