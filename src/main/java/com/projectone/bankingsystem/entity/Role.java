@@ -36,4 +36,12 @@ public class Role {
     public void setAppUsers(Set<AppUser> appUsers) {
         this.appUsers = appUsers;
     }
+
+    public @NotBlank @Size(min = 8, max = 20) String getName() {
+        return name;
+    }
+
+    public void setName(@NotBlank @Size(min = 8, max = 20) String name) {
+        this.name = name;
+    }
 }
