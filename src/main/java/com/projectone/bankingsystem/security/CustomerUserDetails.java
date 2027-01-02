@@ -21,7 +21,6 @@ public class CustomerUserDetails implements UserDetails
     }
 
 
-
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities()
     {
@@ -33,13 +32,17 @@ public class CustomerUserDetails implements UserDetails
     }
 
     @Override
-    public @Nullable String getPassword() {
-        return "";
+    public @Nullable String getPassword()
+    {
+       return user.getPassword();
+
     }
 
     @Override
-    public String getUsername() {
-        return "";
+    public String getUsername()
+    {
+     return user.getUserName();
+
     }
 
     @Override
