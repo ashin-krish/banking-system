@@ -22,9 +22,9 @@ public class CustomerUserDetailService implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException
     {
-        AppUser appUser = appUserRepo.findByUserName(username).orElseThrow(() -> new CustomerNotFoundException("No Customer Exist"));
+        AppUser appUser = appUserRepo.findByUserName(username).orElseThrow(() -> new UsernameNotFoundException("No Customer Exist"));
 
-        return
+        return new CustomerUserDetails(appUser);
 
     }
 }
